@@ -1,5 +1,6 @@
 package com.extantape.mobsquad.coax;
 
+import com.extantape.mobsquad.Words;
 import com.extantape.mobsquad.Squads;
 import com.extantape.mobsquad.model.Critter;
 import com.extantape.mobsquad.model.Levels;
@@ -91,8 +92,8 @@ public final class Coaxing implements Listener, Runnable {
             : mob.isInsideVehicle() || !mob.getPassengers().isEmpty() ? "That " + what + "'s busy."
             : on(mob) != null ? "Somebody's already coaxing that " + what + "."
             : !squads.tierOpen(p, puzzle.species().tier) ? "A " + what + " is a " + puzzle.species().tier.title
-                + " critter. You can coax one " + squads.tierWhen(puzzle.species().tier) + "."
-            : squads.get(p) == null ? "Your Bunkhouse list can't be read right now. Ask an admin to check the server log."
+                + " " + Words.MOBBIT + ". You can coax one " + squads.tierWhen(puzzle.species().tier) + "."
+            : squads.get(p) == null ? "Your " + Words.WAYHAVEN + " list can't be read right now. Ask an admin to check the server log."
             : puzzle.refuse(p, mob);
         if (refusal != null) {
             say(p, refusal, NamedTextColor.YELLOW);
@@ -159,7 +160,7 @@ public final class Coaxing implements Listener, Runnable {
         at.getWorld().spawnParticle(Particle.HEART, at.clone().add(0, 0.6, 0), 6, 0.4, 0.3, 0.4);
         p.playSound(at, Sound.ENTITY_PLAYER_LEVELUP, 0.6f, 1.4f);
         String what = puzzle.species().title().toLowerCase(java.util.Locale.ROOT);
-        say(p, "You coaxed " + (what.matches("^[aeiou].*") ? "an " : "a ") + what + "! It's waiting in your Bunkhouse.", NamedTextColor.GREEN);
+        say(p, "You coaxed " + (what.matches("^[aeiou].*") ? "an " : "a ") + what + "! It's waiting in your " + Words.WAYHAVEN + ".", NamedTextColor.GREEN);
         squads.addWranglin(p, squads.settings().coaxXp());
     }
 

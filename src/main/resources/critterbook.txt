@@ -1,4 +1,4 @@
-# The Critterbook: every mob in Minecraft Java Edition, numbered in the order each first appeared in Java Edition,
+# The Mobdex: every mob in Minecraft Java Edition, numbered in the order each first appeared in Java Edition,
 # from the history sections of the Minecraft Wiki (checked 2026-11-15). Mobs added in the same version are numbered
 # in the order of their first snapshot, then alphabetically. Numbers never change; new mobs get the next numbers.
 # Format: number, the mob's entity id, and after # the Java version it first appeared in.

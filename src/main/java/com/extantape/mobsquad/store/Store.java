@@ -1,5 +1,6 @@
 package com.extantape.mobsquad.store;
 
+import com.extantape.mobsquad.Words;
 import com.extantape.mobsquad.model.Coats;
 import com.extantape.mobsquad.model.Critter;
 import com.extantape.mobsquad.model.Species;
@@ -98,7 +99,7 @@ public final class Store {
 
     public void save(Wrangler w) throws IOException {
         Files.createDirectories(dir);
-        StringBuilder sb = new StringBuilder("# MobSquad: one player's critters. Plain text; don't edit it while the server is running.\n");
+        StringBuilder sb = new StringBuilder("# MobSquad: one player's " + Words.MOBBITS + ". Plain text; don't edit it while the server is running.\n");
         sb.append("wranglin ").append(w.wranglinXp).append('\n');
         for (Critter c : w.critters)
             sb.append("critter ").append(c.id()).append(' ').append(c.species().id()).append(' ').append(c.level()).append(' ')

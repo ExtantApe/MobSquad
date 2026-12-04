@@ -1,5 +1,6 @@
 package com.extantape.mobsquad.hook;
 
+import com.extantape.mobsquad.Words;
 import dev.aurelium.auraskills.api.AuraSkillsApi;
 import dev.aurelium.auraskills.api.item.ItemContext;
 import dev.aurelium.auraskills.api.registry.NamespacedId;
@@ -33,7 +34,7 @@ public final class AuraSkillsWranglin implements WranglinSkill {
         NamespacedRegistry registry = api.useRegistry("mobsquad", dir);
         CustomSkill skill = CustomSkill.builder(NamespacedId.of("mobsquad", "wranglin"))
             .displayName("Wranglin'")
-            .description("Coax mobs into critters. Higher levels let more critters out at once and open new tiers of mobs.")
+            .description("Coax mobs into " + Words.MOBBITS + ". Higher levels let more " + Words.MOBBITS + " out at once and open new tiers of mobs.")
             .item(ItemContext.builder().material("lead").pos("4,5").build())
             .build();
         registry.registerSkill(skill);

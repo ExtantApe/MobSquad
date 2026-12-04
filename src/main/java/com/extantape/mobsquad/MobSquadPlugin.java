@@ -197,7 +197,7 @@ public final class MobSquadPlugin extends JavaPlugin {
                         }).executes(this::page))))
                 .then(Commands.literal("reload").requires(src -> src.getSender().hasPermission("mobsquad.admin")).executes(this::reload))
                 .build(),
-            "Your critters, the dinnerbell, and admin tools for Bunkhouses.", List.of("ms")));
+            "Your " + Words.MOBBITS + ", the dinnerbell, and admin tools for " + Words.WAYHAVENS + ".", List.of("ms")));
     }
 
     @Override
@@ -236,26 +236,26 @@ public final class MobSquadPlugin extends JavaPlugin {
     }
 
     private int help(CommandContext<CommandSourceStack> c) {
-        say(c, "MobSquad: coax a mob and it waits in your Bunkhouse. Right-click a Bunkhouse to send critters out and call them back.", NamedTextColor.GOLD);
-        say(c, "/mobsquad list shows your critters. /mobsquad dinnerbell gives you a bell that calls them all home.", NamedTextColor.GRAY);
-        say(c, "/mobsquad hints tells you how to coax each critter. Vittles perk up a tuckered-out critter on the spot.", NamedTextColor.GRAY);
-        say(c, "/mobsquad journal opens La Ménagerie, with a page for every critter you've met.", NamedTextColor.GRAY);
+        say(c, "MobSquad: coax a mob and it waits in your " + Words.WAYHAVEN + ". Right-click a " + Words.WAYHAVEN + " to send " + Words.MOBBITS + " out and call them back.", NamedTextColor.GOLD);
+        say(c, "/mobsquad list shows your " + Words.MOBBITS + ". /mobsquad dinnerbell gives you a bell that calls them all home.", NamedTextColor.GRAY);
+        say(c, "/mobsquad hints tells you how to coax each " + Words.MOBBIT + ". Vittles perk up a tuckered-out " + Words.MOBBIT + " on the spot.", NamedTextColor.GRAY);
+        say(c, "/mobsquad journal opens La Ménagerie, with a page for every " + Words.MOBBIT + " you've met.", NamedTextColor.GRAY);
         return Command.SINGLE_SUCCESS;
     }
 
     private int list(CommandContext<CommandSourceStack> c) {
         if (!(c.getSource().getExecutor() instanceof Player p)) {
-            say(c, "Only a player has critters.", NamedTextColor.YELLOW);
+            say(c, "Only a player has " + Words.MOBBITS + ".", NamedTextColor.YELLOW);
             return 0;
         }
         Wrangler w = squads.get(p);
         if (w == null) {
-            say(c, "Your Bunkhouse list can't be read right now. Ask an admin to check the server log.", NamedTextColor.RED);
+            say(c, "Your " + Words.WAYHAVEN + " list can't be read right now. Ask an admin to check the server log.", NamedTextColor.RED);
             return 0;
         }
         int level = squads.wranglinLevel(p);
         say(c, "Wranglin' level " + level + ", up to " + Levels.posse(level) + " out at once. " + w.critters.size()
-            + (w.critters.size() == 1 ? " critter:" : " critters" + (w.critters.isEmpty() ? "." : ":")), NamedTextColor.GOLD);
+            + (w.critters.size() == 1 ? " " + Words.MOBBIT + ":" : " " + Words.MOBBITS + (w.critters.isEmpty() ? "." : ":")), NamedTextColor.GOLD);
         long now = System.currentTimeMillis();
         for (Critter cr : w.critters) {
             String state = squads.posse().isOut(cr.id()) ? "out" : cr.resting(now) ? "resting" : "ready";
@@ -294,7 +294,7 @@ public final class MobSquadPlugin extends JavaPlugin {
             return 0;
         }
         for (var left : p.getInventory().addItem(dinnerbell.make()).values()) p.getWorld().dropItem(p.getLocation(), left);
-        say(c, "Here's your dinnerbell. Right-click it to call your critters home.", NamedTextColor.GREEN);
+        say(c, "Here's your dinnerbell. Right-click it to call your " + Words.MOBBITS + " home.", NamedTextColor.GREEN);
         return Command.SINGLE_SUCCESS;
     }
 
@@ -306,7 +306,7 @@ public final class MobSquadPlugin extends JavaPlugin {
             return 0;
         }
         for (var left : p.getInventory().addItem(dinnerbell.make()).values()) p.getWorld().dropItem(p.getLocation(), left);
-        p.sendMessage(Component.text("Ranger Juniper gave you a dinnerbell. Right-click it to call your critters home.", NamedTextColor.GREEN));
+        p.sendMessage(Component.text("Ranger Juniper gave you a dinnerbell. Right-click it to call your " + Words.MOBBITS + " home.", NamedTextColor.GREEN));
         say(c, "[MobSquad] gave " + p.getName() + " a dinnerbell.", NamedTextColor.GREEN);
         return Command.SINGLE_SUCCESS;
     }
@@ -337,12 +337,12 @@ public final class MobSquadPlugin extends JavaPlugin {
             return 0;
         }
         if (add == bunkhouses.is(b)) {
-            say(c, add ? "That vault is already a Bunkhouse." : "That vault isn't a Bunkhouse.", NamedTextColor.YELLOW);
+            say(c, add ? "That vault is already a " + Words.WAYHAVEN + "." : "That vault isn't a " + Words.WAYHAVEN + ".", NamedTextColor.YELLOW);
             return 0;
         }
         if (add) bunkhouses.mark(b);
         else bunkhouses.unmark(b);
-        say(c, add ? "That vault is a Bunkhouse now. Players right-click it to see their own critters." : "That vault is a plain vault again.", NamedTextColor.GREEN);
+        say(c, add ? "That vault is a " + Words.WAYHAVEN + " now. Players right-click it to see their own " + Words.MOBBITS + "." : "That vault is a plain vault again.", NamedTextColor.GREEN);
         return Command.SINGLE_SUCCESS;
     }
 
@@ -376,17 +376,17 @@ public final class MobSquadPlugin extends JavaPlugin {
         String vault = "The vault at " + BunkhouseSpot.where(world, x, y, z);
         boolean is = bunkhouses.is(found.vault());
         if (what == BunkhouseDo.CHECK) {
-            say(c, vault + (is ? " is a Bunkhouse." : " isn't a Bunkhouse."), is ? NamedTextColor.GREEN : NamedTextColor.YELLOW);
+            say(c, vault + (is ? " is a " + Words.WAYHAVEN + "." : " isn't a " + Words.WAYHAVEN + "."), is ? NamedTextColor.GREEN : NamedTextColor.YELLOW);
             return is ? Command.SINGLE_SUCCESS : 0;
         }
         boolean add = what == BunkhouseDo.ADD;
         if (add == is) {
-            say(c, vault + (add ? " is already a Bunkhouse." : " isn't a Bunkhouse."), NamedTextColor.YELLOW);
+            say(c, vault + (add ? " is already a " + Words.WAYHAVEN + "." : " isn't a " + Words.WAYHAVEN + "."), NamedTextColor.YELLOW);
             return 0;
         }
         if (add) bunkhouses.mark(found.vault());
         else bunkhouses.unmark(found.vault());
-        say(c, vault + (add ? " is a Bunkhouse now." : " is a plain vault again."), NamedTextColor.GREEN);
+        say(c, vault + (add ? " is a " + Words.WAYHAVEN + " now." : " is a plain vault again."), NamedTextColor.GREEN);
         return Command.SINGLE_SUCCESS;
     }
 
@@ -395,7 +395,7 @@ public final class MobSquadPlugin extends JavaPlugin {
         Player p = c.getArgument("player", PlayerSelectorArgumentResolver.class).resolve(c.getSource()).getFirst();
         Wrangler w = squads.get(p);
         if (w == null) {
-            say(c, p.getName() + "'s Bunkhouse list can't be read right now; see the server log.", NamedTextColor.RED);
+            say(c, p.getName() + "'s " + Words.WAYHAVEN + " list can't be read right now; see the server log.", NamedTextColor.RED);
             return 0;
         }
         boolean changed = start ? w.roundup.start() : w.roundup.stop();
@@ -407,12 +407,12 @@ public final class MobSquadPlugin extends JavaPlugin {
     private int give(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         Species s = Species.byId(c.getArgument("critter", String.class));
         if (s == null) {
-            say(c, "No such critter. Press Tab for the list.", NamedTextColor.YELLOW);
+            say(c, "No such " + Words.MOBBIT + ". Press Tab for the list.", NamedTextColor.YELLOW);
             return 0;
         }
         Player p = c.getArgument("player", PlayerSelectorArgumentResolver.class).resolve(c.getSource()).getFirst();
         if (squads.get(p) == null) {
-            say(c, p.getName() + "'s Bunkhouse list can't be read right now; see the server log.", NamedTextColor.RED);
+            say(c, p.getName() + "'s " + Words.WAYHAVEN + " list can't be read right now; see the server log.", NamedTextColor.RED);
             return 0;
         }
         squads.add(p, Critter.fresh(s));
@@ -431,7 +431,7 @@ public final class MobSquadPlugin extends JavaPlugin {
         Player p = c.getArgument("player", PlayerSelectorArgumentResolver.class).resolve(c.getSource()).getFirst();
         Wrangler w = squads.get(p);
         if (w == null) {
-            say(c, p.getName() + "'s Bunkhouse list can't be read right now; see the server log.", NamedTextColor.RED);
+            say(c, p.getName() + "'s " + Words.WAYHAVEN + " list can't be read right now; see the server log.", NamedTextColor.RED);
             return 0;
         }
         w.wranglinXp = c.getArgument("amount", Integer.class);
@@ -445,13 +445,13 @@ public final class MobSquadPlugin extends JavaPlugin {
     private int level(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         Species s = Species.byId(c.getArgument("critter", String.class));
         if (s == null) {
-            say(c, "No such critter. Press Tab for the list.", NamedTextColor.YELLOW);
+            say(c, "No such " + Words.MOBBIT + ". Press Tab for the list.", NamedTextColor.YELLOW);
             return 0;
         }
         Player p = c.getArgument("player", PlayerSelectorArgumentResolver.class).resolve(c.getSource()).getFirst();
         Wrangler w = squads.get(p);
         if (w == null) {
-            say(c, p.getName() + "'s Bunkhouse list can't be read right now; see the server log.", NamedTextColor.RED);
+            say(c, p.getName() + "'s " + Words.WAYHAVEN + " list can't be read right now; see the server log.", NamedTextColor.RED);
             return 0;
         }
         int level = c.getArgument("level", Integer.class), n = 0;
@@ -474,7 +474,7 @@ public final class MobSquadPlugin extends JavaPlugin {
         Player p = c.getArgument("player", PlayerSelectorArgumentResolver.class).resolve(c.getSource()).getFirst();
         Wrangler w = squads.get(p);
         if (w == null) {
-            say(c, p.getName() + "'s Bunkhouse list can't be read right now; see the server log.", NamedTextColor.RED);
+            say(c, p.getName() + "'s " + Words.WAYHAVEN + " list can't be read right now; see the server log.", NamedTextColor.RED);
             return 0;
         }
         String kind = c.getArgument("critter", String.class);
@@ -508,7 +508,7 @@ public final class MobSquadPlugin extends JavaPlugin {
         Player p = c.getArgument("player", PlayerSelectorArgumentResolver.class).resolve(c.getSource()).getFirst();
         Wrangler w = squads.get(p);
         if (w == null) {
-            say(c, p.getName() + "'s Bunkhouse list can't be read right now; see the server log.", NamedTextColor.RED);
+            say(c, p.getName() + "'s " + Words.WAYHAVEN + " list can't be read right now; see the server log.", NamedTextColor.RED);
             return 0;
         }
         String name = c.getArgument("tier", String.class);
@@ -529,7 +529,7 @@ public final class MobSquadPlugin extends JavaPlugin {
         say(c, "[MobSquad] " + p.getName() + (open ? " has the " : " no longer has the ") + t.title + " tier from a quest"
             + (changed ? "" : " (no change)") + "." + note, NamedTextColor.GREEN);
         if (open && changed && mode != com.extantape.mobsquad.model.Unlocks.Mode.LEVEL)
-            p.sendMessage(Component.text("The " + t.title + " tier is open! You can coax " + t.title + " critters now. La Ménagerie, your critter journal, says how.", NamedTextColor.GOLD));
+            p.sendMessage(Component.text("The " + t.title + " tier is open! You can coax " + t.title + " " + Words.MOBBITS + " now. La Ménagerie, your " + Words.MOBBIT + " journal, says how.", NamedTextColor.GOLD));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -539,11 +539,11 @@ public final class MobSquadPlugin extends JavaPlugin {
         Wrangler w = squads.get(p);
         Species s = Species.byId(c.getArgument("critter", String.class));
         if (w == null) {
-            say(c, p.getName() + "'s Bunkhouse list can't be read right now; see the server log.", NamedTextColor.RED);
+            say(c, p.getName() + "'s " + Words.WAYHAVEN + " list can't be read right now; see the server log.", NamedTextColor.RED);
             return 0;
         }
         if (s == null) {
-            say(c, "\"" + c.getArgument("critter", String.class) + "\" isn't a critter.", NamedTextColor.YELLOW);
+            say(c, "\"" + c.getArgument("critter", String.class) + "\" isn't a " + Words.MOBBIT + ".", NamedTextColor.YELLOW);
             return 0;
         }
         boolean had = w.pages.contains(s);

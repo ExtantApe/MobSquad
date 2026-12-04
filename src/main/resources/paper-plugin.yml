@@ -2,7 +2,7 @@ name: MobSquad
 version: '${version}'
 main: com.extantape.mobsquad.MobSquadPlugin
 api-version: '26.1'
-description: "Coax mobs into critters that follow you, fight only hostile mobs and rest in a Bunkhouse. Gotta coax em all... Pokemob!"
+description: "Coax mobs into Mobbits that follow you, fight only hostile mobs and rest in a Wayhaven. Gotta coax em all... Pokemob!"
 website: https://github.com/ExtantApe/MobSquad
 # Optional: with AuraSkills installed, Wranglin' is an AuraSkills skill. With PlaceholderAPI, quests can check
 # %mobsquad_...% placeholders.
@@ -19,10 +19,10 @@ dependencies:
 # Commands are registered with Brigadier in code, so there is no commands section.
 permissions:
   mobsquad.use:
-    description: Coax critters, use Bunkhouses and the dinnerbell.
+    description: Coax Mobbits, use Wayhavens and the dinnerbell.
     default: true
   mobsquad.admin:
-    description: Mark Bunkhouses and use /mobsquad admin commands.
+    description: Mark Wayhavens and use /mobsquad admin commands.
     default: op
   auraskills.skill.wranglin:
     description: Earn Wranglin' in AuraSkills. AuraSkills checks this for each skill but doesn't declare it for skills other plugins add, so MobSquad does.

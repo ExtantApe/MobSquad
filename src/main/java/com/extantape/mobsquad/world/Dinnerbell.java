@@ -1,5 +1,6 @@
 package com.extantape.mobsquad.world;
 
+import com.extantape.mobsquad.Words;
 import com.extantape.mobsquad.Squads;
 import java.util.List;
 import net.kyori.adventure.text.Component;
@@ -32,7 +33,7 @@ public final class Dinnerbell implements Listener {
         ItemStack it = new ItemStack(Material.WARPED_FUNGUS_ON_A_STICK);
         it.editMeta(meta -> {
             meta.displayName(BunkhouseMenu.line("Dinnerbell", NamedTextColor.GOLD));
-            meta.lore(List.of(BunkhouseMenu.line("Right-click to call your critters home.", NamedTextColor.GRAY)));
+            meta.lore(List.of(BunkhouseMenu.line("Right-click to call your " + Words.MOBBITS + " home.", NamedTextColor.GRAY)));
             meta.setMaxStackSize(1);
             meta.getPersistentDataContainer().set(key, PersistentDataType.BYTE, (byte) 1);
         });
@@ -53,6 +54,6 @@ public final class Dinnerbell implements Listener {
         Player p = event.getPlayer();
         int n = squads.posse().recall(p.getUniqueId()); // a sidekick stays
         p.playSound(p.getLocation(), Sound.BLOCK_BELL_USE, 0.8f, 1.2f);
-        p.sendMessage(Component.text(n == 0 ? "Nobody's out with you." : n == 1 ? "Your critter is headed home." : "All " + n + " critters are headed home.", NamedTextColor.GREEN));
+        p.sendMessage(Component.text(n == 0 ? "Nobody's out with you." : n == 1 ? "Your " + Words.MOBBIT + " is headed home." : "All " + n + " " + Words.MOBBITS + " are headed home.", NamedTextColor.GREEN));
     }
 }

@@ -1,5 +1,6 @@
 package com.extantape.mobsquad.world;
 
+import com.extantape.mobsquad.Words;
 import com.extantape.mobsquad.Squads;
 import com.extantape.mobsquad.model.CoatData;
 import com.extantape.mobsquad.model.Coats;
@@ -129,8 +130,8 @@ public final class Journal implements Runnable, Listener {
             h.inventory.setItem(i, icon(s, w));
         }
         h.inventory.setItem(INFO_SLOT, BunkhouseMenu.item(Material.WRITTEN_BOOK, Component.text("La Ménagerie", NamedTextColor.GOLD), List.of(
-            BunkhouseMenu.line("You've met " + w.pages.size() + " of " + order.size() + " critters.", NamedTextColor.GRAY),
-            BunkhouseMenu.line("Get close to a critter, or coax one, to open its page.", NamedTextColor.GRAY),
+            BunkhouseMenu.line("You've met " + w.pages.size() + " of " + order.size() + " " + Words.MOBBITS + ".", NamedTextColor.GRAY),
+            BunkhouseMenu.line("Get close to a " + Words.MOBBIT + ", or coax one, to open its page.", NamedTextColor.GRAY),
             BunkhouseMenu.line("Numbers follow the order each mob first came to Minecraft.", NamedTextColor.GRAY))));
         p.openInventory(h.inventory);
     }
@@ -143,8 +144,8 @@ public final class Journal implements Runnable, Listener {
         Material egg = Material.matchMaterial(s.entity + "_SPAWN_EGG");
         long have = w.critters.stream().filter(c -> c.species() == s).count();
         return BunkhouseMenu.item(egg == null ? Material.EGG : egg, Component.text("No. " + n + "  " + s.title(), NamedTextColor.WHITE), List.of(
-            BunkhouseMenu.line(s.tier.title + " critter", NamedTextColor.GRAY),
-            BunkhouseMenu.line(have == 0 ? "None in your Bunkhouse yet" : have + " in your Bunkhouse", NamedTextColor.GRAY),
+            BunkhouseMenu.line(s.tier.title + " " + Words.MOBBIT, NamedTextColor.GRAY),
+            BunkhouseMenu.line(have == 0 ? "None in your " + Words.WAYHAVEN + " yet" : have + " in your " + Words.WAYHAVEN, NamedTextColor.GRAY),
             BunkhouseMenu.line("Click to read its page.", NamedTextColor.GRAY)));
     }
 
@@ -154,7 +155,7 @@ public final class Journal implements Runnable, Listener {
         Component first = Component.text()
             .append(Component.text("No. " + n + "\n", NamedTextColor.DARK_GRAY))
             .append(Component.text(s.title() + "\n", NamedTextColor.BLACK, TextDecoration.BOLD))
-            .append(Component.text(s.tier.title + " critter\n\n", NamedTextColor.DARK_GRAY))
+            .append(Component.text(s.tier.title + " " + Words.MOBBIT + "\n\n", NamedTextColor.DARK_GRAY))
             .append(Component.text(VOICE.get(s), NamedTextColor.BLACK, TextDecoration.ITALIC))
             .build();
         Component coax = Component.text()

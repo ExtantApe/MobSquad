@@ -6,12 +6,12 @@
 #
 # coats: a plain name (up to 24 characters), a glow color (one of Minecraft's 16 team colors: red, gold, yellow,
 #   green, dark_green, aqua, dark_aqua, blue, dark_blue, dark_purple, light_purple, white, gray, dark_gray,
-#   dark_red, black) and a particle (a key such as flame; leave it out for none). Critters without real variants
+#   dark_red, black) and a particle (a key such as flame; leave it out for none). Mobbits without real variants
 #   glow in the color and leave a light trail of the particle. The name always goes with the color in menus and
 #   chat, so no one has to tell colors apart.
 # variants: for wolves, cats, pigs, cows, chickens and frogs, the real variant each coat wears, by coat number.
-#   A coat left out wears the critter's normal look.
-# glow-too: critters from that list that also glow in the coat's color and leave its trail. Pigs, cows, chickens and
+#   A coat left out wears the Mobbit's normal look.
+# glow-too: Mobbits from that list that also glow in the coat's color and leave its trail. Pigs, cows, chickens and
 #   frogs have only three looks, so the glow tells one coat from the next. Wolves and cats have enough looks without it.
 
 coats:
