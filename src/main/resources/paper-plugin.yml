@@ -1,11 +1,11 @@
-name: MobSquad
+name: Mobbits
 version: '${version}'
-main: com.extantape.mobsquad.MobSquadPlugin
+main: com.extantape.mobbits.MobbitsPlugin
 api-version: '26.1'
-description: "Coax mobs into Mobbits that follow you, fight only hostile mobs and rest in a Wayhaven. Gotta coax em all... Pokemob!"
-website: https://github.com/ExtantApe/MobSquad
+description: "Coax mobs into Mobbits that follow you, fight only hostile mobs and rest in a Wayhaven. They never hurt players or change blocks."
+website: https://github.com/ExtantApe/Mobbits
 # Optional: with AuraSkills installed, Wranglin' is an AuraSkills skill. With PlaceholderAPI, quests can check
-# %mobsquad_...% placeholders.
+# %mobbits_...% placeholders.
 dependencies:
   server:
     AuraSkills:
@@ -18,12 +18,12 @@ dependencies:
       join-classpath: true
 # Commands are registered with Brigadier in code, so there is no commands section.
 permissions:
-  mobsquad.use:
+  mobbits.use:
     description: Coax Mobbits, use Wayhavens and the dinnerbell.
     default: true
-  mobsquad.admin:
-    description: Mark Wayhavens and use /mobsquad admin commands.
+  mobbits.admin:
+    description: Mark Wayhavens and use /mobbits admin commands.
     default: op
   auraskills.skill.wranglin:
-    description: Earn Wranglin' in AuraSkills. AuraSkills checks this for each skill but doesn't declare it for skills other plugins add, so MobSquad does.
+    description: Earn Wranglin' in AuraSkills. AuraSkills checks this for each skill but doesn't declare it for skills other plugins add, so Mobbits does.
     default: true

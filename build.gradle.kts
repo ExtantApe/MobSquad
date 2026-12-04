@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "com.extantape"
-version = "0.13.1"
+version = "0.14.0"
 
 java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(25))
@@ -50,5 +50,5 @@ tasks.test {
 }
 
 tasks.jar {
-    archiveBaseName.set("MobSquad")
+    archiveBaseName.set("Mobbits")
 }

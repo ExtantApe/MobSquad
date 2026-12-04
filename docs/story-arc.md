@@ -1,6 +1,6 @@
-# The Ten Winds: a MobSquad story arc (draft, revised after Trust and Safety)
+# The Ten Winds: a Mobbits story arc (draft, revised after Trust and Safety)
 
-Written by the narrative and systems designer, 2026-11-24, after a Trust and Safety review. The owner's picks (D289, 2026-11-24) adopted it as drafted with the safety changes, and MobSquad 0.11.0 builds it. Where the build differs from this text, `docs/decisions.md` says how. Sections 6 and 8 list things that were unverified when this was written; 0.11.0 verified them against BetonQuest 3.3.0-DEV-61, and the results are in the decisions file and the changelog.
+Written by the narrative and systems designer, 2026-11-24, after a Trust and Safety review. The owner's picks (D289, 2026-11-24) adopted it as drafted with the safety changes, and Mobbits 0.11.0 builds it. Where the build differs from this text, `docs/decisions.md` says how. Sections 6 and 8 list things that were unverified when this was written; 0.11.0 verified them against BetonQuest 3.3.0-DEV-61, and the results are in the decisions file and the changelog.
 
 Related decisions: D284 (players don't type commands, `ops/decisions/games.md`) and D287 (Waycave circles in Posse, `ops/decisions/minecraft-plugins.md`).
 
@@ -33,7 +33,7 @@ Shared spots: the wind-signs, landmarks and meadow sit in the world, and in `nin
 **5. The Ten Winds** (magic world, after Yonder)
 - **Goal:** walk into three wind-rings in the magic world. Each ring wakes for a wrangler who owns a Mobbit at the right level.
 - **Where:** `magic` for adults, `ninos_magic` for kids. Each world has its own rings. No kid is sent to the adult world.
-- **Tie-in:** three gates, one per coat. Ring one needs a Mobbit at level 10 (Ember), ring two at 20 (Marigold), ring three at 30 (Sunbeam). The gates read `%mobsquad_best_<critter>%`, which checks what the player owns, not whether a Mobbit is out, so no coated Mobbit has to be visible for a ring to open.
+- **Tie-in:** three gates, one per coat. Ring one needs a Mobbit at level 10 (Ember), ring two at 20 (Marigold), ring three at 30 (Sunbeam). The gates read `%mobbits_best_<mobbit>%`, which checks what the player owns, not whether a Mobbit is out, so no coated Mobbit has to be visible for a ring to open.
 - **Reward:** each wind lights one journal line: the coat's name and a line from the wind. No items with power.
 - **Effects:** the ring lighting and the wind waking are sent only to that player. Nothing is broadcast, and there are no world particles other players can see.
 
@@ -74,8 +74,8 @@ Kid or adult fails closed. The adult version shows only when a player is positiv
 | Fighter | Hostile-mob kill objective, as in chapter 6 | Fighters get "Holding the Line" and a wind-line about the fight. Adults 15 kills, kids 8. |
 | Explorer | Landmark objectives (location) | Explorers get the Far Meadow and a trail-book line. Adults 4 landmarks, kids 3. |
 | Caretaker | Berries or seeds handed in at a post | Caretakers get the berries step in the Wind-Signs chapter and a line about the Mobbit's mood. |
-| Level and coat | `%mobsquad_level%`, `%mobsquad_best_<critter>%` | Ring gates in chapter 5 only. Nothing else depends on level. |
-| Tier | `%mobsquad_tier_<tier>%` | Chapter 8 waits for the three tiers. A player with a tier by level still does its chapter. |
+| Level and coat | `%mobbits_level%`, `%mobbits_best_<mobbit>%` | Ring gates in chapter 5 only. Nothing else depends on level. |
+| Tier | `%mobbits_tier_<tier>%` | Chapter 8 waits for the three tiers. A player with a tier by level still does its chapter. |
 | Chapters done | Journal tags (`*_done`) | Each chapter's text changes once the earlier ones are done. |
 | Play style | The four signals above | The largest count wins. A tie gets the Ranger's "all of the above" line. |
 
@@ -127,18 +127,18 @@ Nobody types a command in any part of this arc. Every step happens by:
 - standing in a wind-ring or at a landmark (BetonQuest location conditions and objectives);
 - ringing the dinnerbell.
 
-Commands stay admin-only. The existing `/mobsquad unlock` and `page` lines run from BetonQuest's action system as console commands, never typed by a player.
+Commands stay admin-only. The existing `/mobbits unlock` and `page` lines run from BetonQuest's action system as console commands, never typed by a player.
 
 **Unverified, to check on the 3.3-DEV build:**
 - BetonQuest conversations work by click only. Nothing in the arc asks a player to type.
 - Typed text never goes to public chat.
-- The MobSquad menu offers the dinnerbell without a command. The arc depends on this, so it's unverified until a bot test shows it.
+- The Mobbits menu offers the dinnerbell without a command. The arc depends on this, so it's unverified until a bot test shows it.
 
 ## 7. Kids' safety notes for the Trust and Safety review
 
 - **No chat-based goals with other players.** No goal asks a player to say anything, and none asks them to find or meet a player.
 - **No goals that need visiting other groups' worlds.** Each kid's path stays in `ninos_survival`, `ninos_magic` and their own meadow. The adult `magic` world is never a required step for a kid.
-- **Nothing reveals other players' names or places.** The meadow sign says "the wrangler". Books carry no coordinates and no names. The journal shows only the player's own progress. MobSquad's placeholders name no one and give no place.
+- **Nothing reveals other players' names or places.** The meadow sign says "the wrangler". Books carry no coordinates and no names. The journal shows only the player's own progress. Mobbits' placeholders name no one and give no place.
 - **Fixed spots and privacy.** Rings, posts and landmarks are fixed and known, so they can draw kids together with coated Mobbits. Their effects go only to the player who triggers them.
 - **Glow in `ninos_magic`.** The 2026-11-22 decision is "same look everywhere". The outline shows through walls to anyone tracking a Mobbit, and the new fixed rings mean a kid's coated Mobbit can lead someone to a known spot. The recommendation is no-glow in `ninos_magic`. The rings don't need the glow, so either choice works.
 - **Kid-safe wording:** only the game's own mobs are scary, and nothing teases a player about their choices.
@@ -160,11 +160,11 @@ A Mobbit earns 2 experience a minute out, plus its kills (a zombie gives 20). Le
 
 **Chapter length.** Each old chapter takes about 10 to 15 minutes; each new one about 15 to 25. The whole arc is about 2 hours for a new wrangler.
 
-**Rewards next to what MobSquad already gives.** MobSquad gives levels, tiers, Mobbits, pages and coats. The arc adds story pages, journal lines and the Ranger's books. It adds no levels, no items with power, no early coats and nothing with trade value.
+**Rewards next to what Mobbits already gives.** Mobbits gives levels, tiers, Mobbits, pages and coats. The arc adds story pages, journal lines and the Ranger's books. It adds no levels, no items with power, no early coats and nothing with trade value.
 
 **Build estimate.**
 - **BetonQuest only:** conversations, journal, objectives, conditions and chapter tags. A few days to write and test, plus an admin building the rings, posts and landmarks in each world.
-- **With one small hook:** a `%mobsquad_style%`-type placeholder for a clean path choice. About a day or two of plugin work and a test pass.
+- **With one small hook:** a `%mobbits_style%`-type placeholder for a clean path choice. About a day or two of plugin work and a test pass.
 - **To verify on the 3.3-DEV build:** the BetonQuest conditions for world, the LuckPerms group and kill objectives by mob type; whether a progress objective can count placed blocks; and whether AuraSkills' placeholders are readable. If one is missing, the hook above covers it.
 
 ## 9. Open questions for the owner

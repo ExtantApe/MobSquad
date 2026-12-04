@@ -1,5 +1,5 @@
 # The Ranger's books for the Ten Winds quests. Each is written by Ranger Juniper and a quest hands it over with
-# /mobsquad book <player> <id>. A book never names the player and never gives a place.
+# /mobbits book <player> <id>. A book never names the player and never gives a place.
 trail:
   title: The Ranger's Trail Book
   pages:

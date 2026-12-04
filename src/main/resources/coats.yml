@@ -1,7 +1,7 @@
-# MobSquad spirit coats: a new coat every 10 levels, coat 1 at level 10 up to coat 10 at level 100.
+# Mobbits spirit coats: a new coat every 10 levels, coat 1 at level 10 up to coat 10 at level 100.
 # Coats show only in the worlds listed under spirit-coats.worlds in config.yml.
 #
-# To change one, copy this file into plugins/MobSquad and edit it there. Any entry you leave out or get wrong keeps
+# To change one, copy this file into plugins/Mobbits and edit it there. Any entry you leave out or get wrong keeps
 # the built-in one, and the log says which line was skipped.
 #
 # coats: a plain name (up to 24 characters), a glow color (one of Minecraft's 16 team colors: red, gold, yellow,

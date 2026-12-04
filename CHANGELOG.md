@@ -1,11 +1,22 @@
 # Changelog
 
-## Unreleased
+## 0.14.0
 
-- **New words for players (D456, D457).** A critter is now a **Mobbit**, the Bunkhouse is a **Wayhaven** and the Critterbook is the **Mobdex**, in chat, menus, lore, admin replies, the Ranger's lines and books, `paper-plugin.yml`, the config comments and the README. The words live in `Words.java`, so another rename is one edit there plus the quest package and the docs.
-- **Nothing a server relies on changes.** The admin command is still `/mobsquad bunkhouse`, the argument is still `<critter>`, `%mobsquad_critters%` and the other placeholders keep their names, and so do permissions, config keys, BetonQuest ids, the player files and `critterbook.txt`. Marked Wayhavens stay marked.
-- **Upgrading:** MobSquad never overwrites the BetonQuest copy of `package.yml`, so a server keeps the old quest words until that file is replaced by hand (keep your Ranger lines and spots, as for 0.13.0).
-- Tested: unit tests (`./gradlew build`, 101 passing). A new `WordsTest` fails if a Java string or a shipped resource shows an old word, and the live-chapters test now allows exactly this word swap in old lines and nothing else. The bot suite's expected strings were updated but the suite wasn't run: no Paper server was started for this change. Not tested: any bot run on 26.1.2, 26.2 or 26.3; a real game client; a child reading the new words.
+- **MobSquad is now Mobbits (D461, D463).** The plugin, its jar (`Mobbits-0.14.0.jar`), data folder (`plugins/Mobbits`), command (`/mobbits`), permissions (`mobbits.use`, `mobbits.admin`), PlaceholderAPI prefix (`%mobbits_...%`), BetonQuest package (`mobbits`, so actions are `mobbits>...`), AuraSkills skill (`mobbits/wranglin`) and Java package (`com.extantape.mobbits`) all take the new name. The `/ms` alias is gone and no old name is kept as an alias (D194).
+- **New words for players (D456, D457).** A critter is now a **Mobbit**, the Bunkhouse is a **Wayhaven** and the Critterbook is the **Mobdex**, in chat, menus, lore, admin replies, the Ranger's lines and books, `paper-plugin.yml`, the config comments and the README. The ids follow the words this time: `/mobbits wayhaven`, the `<mobbit>` argument, `%mobbits_mobbits%`, `%mobbits_has_<mobbit>%` and the rest. The words live in `Words.java`.
+- **The plugin description is plain.** The tagline borrowed from a creature-collecting game is gone from `paper-plugin.yml` and the README.
+- **API version 3.** `MobbitsApi`, `MobbitInfo`, `MobbitStats`, `mobbits()` and `hasMobbitOut()` replace the old names. MobbitMoshpit 0.3.0 is built against it; other plugins need a rebuild.
+- **Nothing a player has is lost.** Paper names a plugin's saved keys after the plugin, so marks and items from 0.13.x carry the old name. Mobbits still reads them: marked Wayhavens stay marked (and move to the new key the next time a chunk's marks change), dinnerbells, vittles and speedy eggs keep working and get the new keys when their owner joins, and a Mobbit left in the world by a 0.13.x crash is still cleared when its chunk loads. That reading lives in `OldKeys`, the one place the old name is allowed in code, and can go in a later version. The player files keep their `critter` line word, so 0.14.0 reads 0.13.x files unchanged and a rollback can still read them.
+- **Upgrading from 0.13.x:** the server renames its files and settings once, before the first start. The checklist is in the README under Upgrading from 0.13.x. In short, with the server stopped and a backup taken:
+  - `plugins/MobSquad` to `plugins/Mobbits`, and delete `plugins/Mobbits/quests/mobsquad`
+  - permissions `mobsquad.use` to `mobbits.use`, `mobsquad.admin` to `mobbits.admin`
+  - commands `/mobsquad` and `/ms` to `/mobbits` (there is no short command now), `bunkhouse` to `wayhaven`
+  - placeholders `%mobsquad_` to `%mobbits_`, with `critters`, `critter` and `bunkhouse` in a name becoming `mobbits`, `mobbit` and `wayhaven`
+  - BetonQuest `QuestPackages/mobsquad` to `QuestPackages/mobbits` with the new `package.yml`, and `mobsquad>` actions to `mobbits>`; then `scripts/move-quest-progress.sh <server folder>` moves players' stored progress (tags, points, journal, objectives) after backing up BetonQuest's database
+  - AuraSkills `mobsquad/wranglin` to `mobbits/wranglin` in `plugins/Mobbits/auraskills/skills.yml`
+  - Waycave's `cave.hostile-mobs-from`: `mobsquad` to `mobbits`
+  - MobShowdown to MobbitMoshpit 0.3.0, swapped at the same time
+- Tested: 109 unit tests; the default bot suite on Paper 26.3 (148 checks), 26.2 and 26.1.2 (252 each), with the new upgrade section; the BetonQuest progress script's rehearsal on 26.2 (11). Not tested: the story, AuraSkills, LevelledMobs and Multiverse runs, the progress script on 26.1.2, 26.3 or a MySQL database, and anything in a real game client.
 
 ## 0.13.1
 

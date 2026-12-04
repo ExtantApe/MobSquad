@@ -1,21 +1,21 @@
 // Test harness: throwaway Paper servers in fresh temp folders on 127.0.0.1:25631, driven from the console,
 // with mineflayer bots as players. It never copies or touches a real server: every server is built here
-// from downloaded jars, on a flat world with made-up names. Everything it makes lives under MS_TEST_WORK.
+// from downloaded jars, on a flat world with made-up names. Everything it makes lives under MB_TEST_WORK.
 import { spawn } from 'node:child_process'
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import mineflayer from 'mineflayer'
 
 export const HOST = '127.0.0.1'
-export const PORT = Number(process.env.MS_TEST_PORT ?? 25631) // MobSquad's test port; MS_TEST_PORT overrides it
-export const WORK = process.env.MS_TEST_WORK
-export const JARS = process.env.MS_TEST_JARS
-export const JAVA = process.env.MS_TEST_JAVA ?? 'java'
-if (!WORK || !JARS) throw new Error('Set MS_TEST_WORK (an empty temp folder) and MS_TEST_JARS (from test/fetch-jars.mjs)')
+export const PORT = Number(process.env.MB_TEST_PORT ?? 25631) // Mobbits' test port; MB_TEST_PORT overrides it
+export const WORK = process.env.MB_TEST_WORK
+export const JARS = process.env.MB_TEST_JARS
+export const JAVA = process.env.MB_TEST_JAVA ?? 'java'
+if (!WORK || !JARS) throw new Error('Set MB_TEST_WORK (an empty temp folder) and MB_TEST_JARS (from test/fetch-jars.mjs)')
 
 const ROOT = new URL('../', import.meta.url).pathname
 const LIBS = path.join(ROOT, 'build/libs')
-const built = existsSync(LIBS) ? readdirSync(LIBS).filter(f => /^MobSquad-.*\.jar$/.test(f)) : []
+const built = existsSync(LIBS) ? readdirSync(LIBS).filter(f => /^Mobbits-.*\.jar$/.test(f)) : []
 if (built.length !== 1) throw new Error(`Run ./gradlew clean build first: expected one jar in build/libs, found ${built.length}`)
 export const JAR = path.join(LIBS, built[0])
 export const DEFAULT_CONFIG = path.join(ROOT, 'src/main/resources/config.yml')
@@ -31,7 +31,7 @@ export async function until(fn, ms = 10000, step = 100) {
 // ---------- results ----------
 let passed = 0; const failures = []
 export function check(name, ok, detail = '') {
-  if (ok) { passed++; console.log('  ok   ' + name + (process.env.MS_TEST_DETAIL && detail ? '  (' + detail + ')' : '')) }
+  if (ok) { passed++; console.log('  ok   ' + name + (process.env.MB_TEST_DETAIL && detail ? '  (' + detail + ')' : '')) }
   else { failures.push(name); console.log('  FAIL ' + name + (detail ? '\n         ' + String(detail).slice(0, 800) : '')) }
   return ok
 }
@@ -97,7 +97,7 @@ export class Server {
       buf += d.toString()
       let i; while ((i = buf.indexOf('\n')) >= 0) {
         const line = buf.slice(0, i).replace(/\x1b\[[0-9;]*m/g, ''); buf = buf.slice(i + 1)
-        this.log.push(line); this.all.push(line); if (process.env.MS_TEST_VERBOSE) console.log('    | ' + line)
+        this.log.push(line); this.all.push(line); if (process.env.MB_TEST_VERBOSE) console.log('    | ' + line)
       }
     }
     this.proc.stdout.on('data', onData); this.proc.stderr.on('data', onData)
@@ -112,7 +112,7 @@ export class Server {
   mark() { return this.log.length }
   since(mark) { return this.log.slice(mark) }
   async waitLog(re, ms = 10000, from = 0) { return until(() => this.log.slice(from).some(l => re.test(l)), ms) }
-  exceptions() { return this.all.filter(l => /at com\.extantape\.mobsquad|MobSquad.*(Exception|Error occurred)|\[MobSquad\] .*(SEVERE|ERROR)/i.test(l)) }
+  exceptions() { return this.all.filter(l => /at com\.extantape\.mobbits|Mobbits.*(Exception|Error occurred)|\[Mobbits\] .*(SEVERE|ERROR)/i.test(l)) }
   async stop() {
     if (!this.proc || this.proc.exitCode !== null) return
     this.cmd('stop')

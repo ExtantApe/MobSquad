@@ -1,1 +1,1 @@
-rootProject.name = "MobSquad"
+rootProject.name = "Mobbits"
