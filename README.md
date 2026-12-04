@@ -44,6 +44,24 @@ Coax mobs into Mobbits for Paper: they follow you, fight only hostile mobs, and 
 - **The dinnerbell.** Ring it and every Mobbit out with you heads home.
 - **Plain files.** One text file per player in `plugins/Mobbits/players`. A Mobbit out in the world is never saved with the world, so after a restart, a crash or the player leaving, it's back in the Wayhaven exactly once.
 
+## Works with
+
+**Requires**
+
+Requires nothing else.
+
+**Works with**
+
+None of these are needed for Mobbits to work.
+
+- **AuraSkills**: shows Wranglin' as one of its skills, with Mobbits' level.
+- **PlaceholderAPI**: adds `%mobbits_...%` placeholders for scoreboards, holograms and quest conditions.
+- **BetonQuest**: runs the quest chapters Mobbits ships. An admin copies the package in.
+
+**Required by**
+
+MobbitMoshpit.
+
 ## Install or build
 
 Paper 26.1 or newer, Java 25. Drop `Mobbits-<version>.jar` into `plugins` and restart. To build it yourself: `./gradlew build`, and the jar is in `build/libs`.
