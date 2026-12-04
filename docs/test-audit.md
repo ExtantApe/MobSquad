@@ -15,7 +15,9 @@ Kept by this repo's owning session, per `~/Code/CLAUDE.md`, "Test self-audits". 
 | The API is version 3 | unit `ApiTest` |
 | The live quest package's ids survive the rename | unit `Season1Test` compares the 0.12.0 package through the rename; bot `season1` installs it with the ids renamed |
 
-Gaps skipped: players' stored BetonQuest progress under the old package name. BetonQuest owns that data, and moving it belongs in the install rehearsal on a server copy (plan step 6).
+| Players' BetonQuest progress moves to the new package after a backup; the script refuses while the server runs and refuses a second run | bot `test/quest-move.mjs` (tag, points, journal entry and objective, before and after a restart) |
+
+Gaps added: `test/quest-move.mjs`, after the owner chose to move progress with a script (2026-12-04). Gaps skipped: the same move on a MySQL BetonQuest database, which the script doesn't handle and the README says needs doing by hand.
 
 ## 2026-12-04: the Mobbit, Wayhaven and Mobdex words (D456, D457)
 

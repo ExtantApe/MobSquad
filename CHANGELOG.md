@@ -10,13 +10,13 @@
 - **Upgrading from 0.13.x:** the server renames its files and settings once, before the first start. The checklist is in the README under Upgrading from 0.13.x. In short, with the server stopped and a backup taken:
   - `plugins/MobSquad` to `plugins/Mobbits`, and delete `plugins/Mobbits/quests/mobsquad`
   - permissions `mobsquad.use` to `mobbits.use`, `mobsquad.admin` to `mobbits.admin`
-  - commands `/mobsquad` and `/ms` to `/mobbits`, `bunkhouse` to `wayhaven`
+  - commands `/mobsquad` and `/ms` to `/mobbits` (there is no short command now), `bunkhouse` to `wayhaven`
   - placeholders `%mobsquad_` to `%mobbits_`, with `critters`, `critter` and `bunkhouse` in a name becoming `mobbits`, `mobbit` and `wayhaven`
-  - BetonQuest `QuestPackages/mobsquad` to `QuestPackages/mobbits` with the new `package.yml`, and `mobsquad>` actions to `mobbits>`; players' stored BetonQuest progress also carries the package name, and moving it is untested
+  - BetonQuest `QuestPackages/mobsquad` to `QuestPackages/mobbits` with the new `package.yml`, and `mobsquad>` actions to `mobbits>`; then `scripts/move-quest-progress.sh <server folder>` moves players' stored progress (tags, points, journal, objectives) after backing up BetonQuest's database
   - AuraSkills `mobsquad/wranglin` to `mobbits/wranglin` in `plugins/Mobbits/auraskills/skills.yml`
   - Waycave's `cave.hostile-mobs-from`: `mobsquad` to `mobbits`
   - MobShowdown to MobbitMoshpit 0.3.0, swapped at the same time
-- Tested: 109 unit tests; the default bot suite on Paper 26.3 (148 checks) and 26.1.2 (252), with the new upgrade section; on 26.2 only the upgrade section (12), since the full run stopped on a Paper library download. Not tested: the story, AuraSkills, LevelledMobs and Multiverse runs, moving players' BetonQuest progress, and anything in a real game client.
+- Tested: 109 unit tests; the default bot suite on Paper 26.3 (148 checks), 26.2 and 26.1.2 (252 each), with the new upgrade section; the BetonQuest progress script's rehearsal on 26.2 (11). Not tested: the story, AuraSkills, LevelledMobs and Multiverse runs, the progress script on 26.1.2, 26.3 or a MySQL database, and anything in a real game client.
 
 ## 0.13.1
 
