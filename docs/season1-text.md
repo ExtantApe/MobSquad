@@ -54,4 +54,4 @@ Every player-facing line that 0.13.0 adds. No existing line changed its words. T
 
 ## Admin and console lines (not seen by kids)
 
-`The vault at X Y Z in W is a Wayhaven now.`, `... is already a Wayhaven.`, `... is a Wayhaven.`, `... isn't a Wayhaven.`, `... is a plain vault again.`, `There's no vault at X Y Z in W.` (with `That height is outside the world.` or `That part of the world hasn't been made yet.`), `There's no world called W loaded.` and `[MobSquad] <player>'s Round-up is on.` or `off.`
+`The vault at X Y Z in W is a Wayhaven now.`, `... is already a Wayhaven.`, `... is a Wayhaven.`, `... isn't a Wayhaven.`, `... is a plain vault again.`, `There's no vault at X Y Z in W.` (with `That height is outside the world.` or `That part of the world hasn't been made yet.`), `There's no world called W loaded.` and `[Mobbits] <player>'s Round-up is on.` or `off.`

@@ -1,4 +1,4 @@
-// MobSquad acceptance suite. Usage: node suite.mjs <26.1.2|26.2|26.3> [only=section,section]
+// Mobbits acceptance suite. Usage: node suite.mjs <26.1.2|26.2|26.3> [only=section,section]
 // Builds a throwaway server on a flat world from downloaded jars and drives it with bots.
 //
 // What's real and what isn't:
@@ -17,21 +17,21 @@ import { bot, check, DEFAULT_CONFIG, freshServer, jar, quit, section, Server, sl
 const MC = process.argv[2]
 if (!['26.1.2', '26.2', '26.3'].includes(MC)) throw new Error('usage: node suite.mjs <26.1.2|26.2|26.3> [only=a,b]')
 const ONLY = (process.argv.find(a => a.startsWith('only=')) || '').slice(5).split(',').filter(Boolean)
-// MS_TEST_AURA=1 adds AuraSkills, so Wranglin' is an AuraSkills skill; run it with only=aura (and coax for coaxing XP).
-const AURA = !!process.env.MS_TEST_AURA
-// Spirit coats: run with only=bunkhouse,coats (the menu part needs the Wayhaven from the first section).
-// MS_TEST_MV=1 adds Multiverse-Core and Multiverse-Inventories; run it with only=bunkhouse,groups
-const MV = !!process.env.MS_TEST_MV
-// MS_TEST_BQ=1 adds BetonQuest and runs the quest chapters; run it with only=chapters, and only=winds (below) on its
+// MB_TEST_AURA=1 adds AuraSkills, so Wranglin' is an AuraSkills skill; run it with only=aura (and coax for coaxing XP).
+const AURA = !!process.env.MB_TEST_AURA
+// Spirit coats: run with only=wayhaven,coats (the menu part needs the Wayhaven from the first section).
+// MB_TEST_MV=1 adds Multiverse-Core and Multiverse-Inventories; run it with only=wayhaven,groups
+const MV = !!process.env.MB_TEST_MV
+// MB_TEST_BQ=1 adds BetonQuest and runs the quest chapters; run it with only=chapters, and only=winds (below) on its
 // own run, because the chapters section ends by restarting the server without its bots
-const BQ = !!process.env.MS_TEST_BQ
-// MS_TEST_BQ=1 with only=season1 plays Season 1: a chapter started on the 0.12.0 package and finished on this one, the
+const BQ = !!process.env.MB_TEST_BQ
+// MB_TEST_BQ=1 with only=season1 plays Season 1: a chapter started on the 0.12.0 package and finished on this one, the
 // small rewards and the Round-up finale. Sending a Mobbit out needs the Wayhaven menu, so on 26.3 the finale stops
 // after the coax, and its finishing actions are run by command.
-// MS_TEST_LP=1 adds LuckPerms as well, for the Ten Winds (kid or adult by group); run it with MS_TEST_BQ=1 and only=winds
-const LP = !!process.env.MS_TEST_LP
-// MS_TEST_LM=1 adds LevelledMobs 4.5.3.2 with its default rules, which level every mob; run it with only=bunkhouse,levelledmobs
-const LM = !!process.env.MS_TEST_LM
+// MB_TEST_LP=1 adds LuckPerms as well, for the Ten Winds (kid or adult by group); run it with MB_TEST_BQ=1 and only=winds
+const LP = !!process.env.MB_TEST_LP
+// MB_TEST_LM=1 adds LevelledMobs 4.5.3.2 with its default rules, which level every mob; run it with only=wayhaven,levelledmobs
+const LM = !!process.env.MB_TEST_LM
 const want = n => (ONLY.length === 0 && n !== 'aura' && n !== 'groups' && n !== 'chapters' && n !== 'winds' && n !== 'season1' && n !== 'levelledmobs') || ONLY.includes(n)
 const PHYSICS = MC !== '26.3'
 const MENU = PHYSICS
@@ -40,9 +40,9 @@ const Y = -60
 
 const dir = freshServer('suite-' + MC, { paper: jar(`paper-${MC}.jar`),
   plugins: [jar('ViaVersion.jar'), jar('ViaBackwards.jar'), jar('GriefPrevention.jar'), jar('PlaceholderAPI.jar'), ...(BQ ? [jar('BetonQuest.jar')] : []), ...(LP ? [jar('LuckPerms.jar')] : []), ...(LM ? [jar('LevelledMobs.jar')] : []), ...(AURA ? [jar('AuraSkills.jar')] : []), ...(MV ? [jar('Multiverse-Core.jar'), jar('Multiverse-Inventories.jar')] : [])], props: { difficulty: 'easy' } })
-const s = new Server({ dir, jvm: ['-Dmobsquad.test.sneak-tag=true'] }) // a tagged player counts as crouching; see Puzzles.crouching
-const cfgFile = path.join(dir, 'plugins/MobSquad/config.yml')
-const playersDir = path.join(dir, 'plugins/MobSquad/players')
+const s = new Server({ dir, jvm: ['-Dmobbits.test.sneak-tag=true'] }) // a tagged player counts as crouching; see Puzzles.crouching
+const cfgFile = path.join(dir, 'plugins/Mobbits/config.yml')
+const playersDir = path.join(dir, 'plugins/Mobbits/players')
 const baseConfig = readFileSync(DEFAULT_CONFIG, 'utf8')
 async function config(changes = {}) {
   let text = baseConfig
@@ -52,10 +52,10 @@ async function config(changes = {}) {
     text = text.replace(re, `${k}: ${v}`)
   }
   writeFileSync(cfgFile, text)
-  const out = (await s.ask('mobsquad reload', 800)).join(' ')
+  const out = (await s.ask('mobbits reload', 800)).join(' ')
   if (!/reloaded/.test(out)) throw new Error('reload failed: ' + out)
 }
-/** A player's MobSquad file, read straight off the disk. */
+/** A player's Mobbits file, read straight off the disk. */
 function file(name) {
   if (!existsSync(playersDir)) return ''
   for (const f of readdirSync(playersDir, { withFileTypes: true }).filter(e => e.isFile() && e.name.endsWith('.txt'))) {
@@ -64,7 +64,7 @@ function file(name) {
   }
   return ''
 }
-const critterLines = name => file(name).split('\n').filter(l => l.startsWith('critter '))
+const mobbitLines = name => file(name).split('\n').filter(l => l.startsWith('critter '))
 const uuids = {}, intIds = {}
 async function uuidOf(name) {
   const out = (await s.ask(`data get entity ${name} UUID`, 400)).join(' ')
@@ -84,9 +84,9 @@ async function health(selector) {
   return m ? +m[1] : null
 }
 
-console.log(`MobSquad suite on Paper ${MC}, bots ${PHYSICS ? 'with' : 'without'} physics, in ${dir}`)
+console.log(`Mobbits suite on Paper ${MC}, bots ${PHYSICS ? 'with' : 'without'} physics, in ${dir}`)
 await s.start()
-check('MobSquad enabled', s.log.some(l => /Enabling MobSquad/.test(l)))
+check('Mobbits enabled', s.log.some(l => /Enabling Mobbits/.test(l)))
 for (const g of ['doDaylightCycle false', 'advance_time false', 'doMobSpawning false', 'spawn_mobs false', 'doWeatherCycle false'])
   await s.ask('gamerule ' + g, 150)
 await s.ask('time set noon', 200)
@@ -94,7 +94,7 @@ await config({ 'recovery-minutes': 5 })
 
 let me = await bot('Wrangler', { physics: PHYSICS })
 let other = await bot('Neighbor', { physics: PHYSICS })
-if (process.env.MS_TEST_HURT) me.on('health', () => { if (me.health < 20) console.log(`    [hurt] health ${me.health}; server: ${s.log.slice(-3).join(' / ').slice(0, 300)}`) })
+if (process.env.MB_TEST_HURT) me.on('health', () => { if (me.health < 20) console.log(`    [hurt] health ${me.health}; server: ${s.log.slice(-3).join(' / ').slice(0, 300)}`) })
 await uuidOf('Wrangler'); await uuidOf('Neighbor')
 await s.ask('gamemode survival Wrangler'); await s.ask('gamemode survival Neighbor')
 
@@ -116,7 +116,7 @@ async function hold(b, name, item, count = 16) {
   await b.equip(b.inventory.items().find(i => i.name === item), 'hand')
 }
 function entity(b, pred) { return Object.values(b.entities).find(pred) }
-async function openBunkhouse(b, at) {
+async function openWayhaven(b, at) {
   const block = b.blockAt(at)
   const opened = new Promise((ok, fail) => { b.once('windowOpen', ok); setTimeout(() => fail(new Error('no menu')), 6000) })
   await b.activateBlock(block)
@@ -127,24 +127,24 @@ async function closeMenu(b) { if (b.currentWindow) b.closeWindow(b.currentWindow
 
 // ---------- Wayhaven ----------
 const vault = new Vec3(X, Y, Z + 3)
-if (want('bunkhouse')) {
+if (want('wayhaven')) {
   section('Wayhavens')
   await s.ask(`setblock ${vault.x} ${vault.y} ${vault.z} minecraft:vault`, 300)
   await s.ask('op Wrangler', 300)
   await stand(me, 'Wrangler', X, Z, 0, 20) // facing south, at the vault
   let from = me.chatLog.length
-  me.chat('/mobsquad bunkhouse add')
+  me.chat('/mobbits wayhaven add')
   check('an admin marks a vault as a Wayhaven', await waitSaid(me, /Wayhaven now/, 5000, from), me.chatLog.slice(from).join(' | '))
   from = me.chatLog.length
-  me.chat('/mobsquad bunkhouse add')
+  me.chat('/mobbits wayhaven add')
   check('marking it twice says so', await waitSaid(me, /already a Wayhaven/, 5000, from))
   await s.ask('deop Wrangler', 300)
   from = other.chatLog.length
-  other.chat('/mobsquad bunkhouse add')
+  other.chat('/mobbits wayhaven add')
   await sleep(1200)
-  check('a player without mobsquad.admin can\'t mark one', !said(other, /Wayhaven now/, from), other.chatLog.slice(from).join(' | '))
+  check('a player without mobbits.admin can\'t mark one', !said(other, /Wayhaven now/, from), other.chatLog.slice(from).join(' | '))
   if (MENU) {
-  const w = await openBunkhouse(me, vault)
+  const w = await openWayhaven(me, vault)
   check('right-clicking a Wayhaven opens the menu', /Wayhaven/.test(JSON.stringify(w.title)), JSON.stringify(w.title))
   check('a new player\'s Wayhaven is empty', egg(w, 0) === undefined, egg(w, 0))
   check('the menu has the info book and the call-back bell', egg(w, 49) === 'book' && egg(w, 53) === 'bell', `${egg(w, 49)} ${egg(w, 53)}`)
@@ -156,32 +156,32 @@ if (want('bunkhouse')) {
   const run = async (c, ms = 900) => (await s.ask(c, ms)).join(' ')
   const c2 = new Vec3(X + 8, Y, Z + 3), at2 = `${c2.x} ${c2.y} ${c2.z}`
   await s.ask(`setblock ${at2} minecraft:vault`, 300)
-  let out = await run(`mobsquad bunkhouse check ${at2} testworld`)
+  let out = await run(`mobbits wayhaven check ${at2} testworld`)
   check('console check: a plain vault is not a Wayhaven', out.includes(`The vault at ${at2} in testworld isn't a Wayhaven.`), out)
-  out = await run(`mobsquad bunkhouse add ${at2} testworld`)
+  out = await run(`mobbits wayhaven add ${at2} testworld`)
   check('the console marks a vault by its coordinates and world', out.includes(`The vault at ${at2} in testworld is a Wayhaven now.`), out)
-  out = await run(`mobsquad bunkhouse add ${at2} testworld`)
+  out = await run(`mobbits wayhaven add ${at2} testworld`)
   check('a second add says already', /is already a Wayhaven/.test(out), out)
-  out = await run(`mobsquad bunkhouse check ${at2}`)
+  out = await run(`mobbits wayhaven check ${at2}`)
   check('with no world named, the console means the main world', out.includes(`${at2} in testworld is a Wayhaven.`), out)
-  out = await run(`execute in minecraft:the_nether run mobsquad bunkhouse check ${at2}`, 2500)
+  out = await run(`execute in minecraft:the_nether run mobbits wayhaven check ${at2}`, 2500)
   check('with no world named, execute in decides it', /no vault at .* in testworld_nether|no vault at .* in .*nether|hasn't been made yet/.test(out), out)
-  out = await run(`mobsquad bunkhouse add ${at2} minecraft:the_nether`, 2500)
+  out = await run(`mobbits wayhaven add ${at2} minecraft:the_nether`, 2500)
   check('a world can be named by its key, and a spot there with no vault is refused', /no vault at/.test(out) && !/Wayhaven now/.test(out), out)
-  out = await run(`mobsquad bunkhouse add ${at2} nowhere`)
+  out = await run(`mobbits wayhaven add ${at2} nowhere`)
   check('an unknown world is refused', /no world called nowhere/.test(out), out)
-  out = await run(`mobsquad bunkhouse add ${c2.x + 1} ${c2.y} ${c2.z} testworld`)
+  out = await run(`mobbits wayhaven add ${c2.x + 1} ${c2.y} ${c2.z} testworld`)
   check('add refuses a spot that is not a vault (air)', /no vault at/.test(out) && !/Wayhaven now/.test(out), out)
   await s.ask(`setblock ${c2.x + 2} ${c2.y} ${c2.z} minecraft:chest`, 300)
-  out = await run(`mobsquad bunkhouse add ${c2.x + 2} ${c2.y} ${c2.z} testworld`)
+  out = await run(`mobbits wayhaven add ${c2.x + 2} ${c2.y} ${c2.z} testworld`)
   check('add refuses a chest', /no vault at/.test(out), out)
   for (const verb of ['check', 'remove']) {
-    out = await run(`mobsquad bunkhouse ${verb} ${c2.x + 2} ${c2.y} ${c2.z} testworld`)
+    out = await run(`mobbits wayhaven ${verb} ${c2.x + 2} ${c2.y} ${c2.z} testworld`)
     check(`${verb} refuses a chest too`, /no vault at/.test(out), out)
   }
-  out = await run(`mobsquad bunkhouse add ${c2.x} 5000 ${c2.z} testworld`)
+  out = await run(`mobbits wayhaven add ${c2.x} 5000 ${c2.z} testworld`)
   check('a height outside the world is refused', /outside the world/.test(out), out)
-  out = await run('mobsquad bunkhouse add 900000 -60 900000 testworld')
+  out = await run('mobbits wayhaven add 900000 -60 900000 testworld')
   check('a spot in a part of the world that was never made is refused', /hasn't been made yet/.test(out), out)
   out = await run('execute if loaded 900000 -60 900000')
   check('and it was not loaded by asking', /Test failed/.test(out), out)
@@ -195,19 +195,19 @@ if (want('bunkhouse')) {
   await s.ask(`forceload remove ${far.x} ${far.z}`, 500)
   const gone = await until(async () => /failed/.test(await run(`execute if loaded ${farAt}`, 300)), 60000, 1000)
   check('its chunk unloads', gone)
-  out = await run(`mobsquad bunkhouse add ${farAt} testworld`, 1500)
+  out = await run(`mobbits wayhaven add ${farAt} testworld`, 1500)
   check('add loads an unloaded chunk and marks the vault', out.includes(`${farAt} in testworld is a Wayhaven now.`), out)
   await until(async () => /failed/.test(await run(`execute if loaded ${farAt}`, 300)), 60000, 1000)
 
   // players: refused without the permission; an admin may leave the world off
   from = other.chatLog.length
-  for (const verb of ['add', 'remove', 'check']) other.chat(`/mobsquad bunkhouse ${verb} ${at2} testworld`)
+  for (const verb of ['add', 'remove', 'check']) other.chat(`/mobbits wayhaven ${verb} ${at2} testworld`)
   await sleep(2000)
-  check('a player without mobsquad.admin is refused add, remove and check', !said(other, /is a Wayhaven|plain vault|already|isn't a Wayhaven/, from), other.chatLog.slice(from).join(' | '))
-  check('and the mark is still there', /in testworld is a Wayhaven\./.test(await run(`mobsquad bunkhouse check ${at2} testworld`)))
+  check('a player without mobbits.admin is refused add, remove and check', !said(other, /is a Wayhaven|plain vault|already|isn't a Wayhaven/, from), other.chatLog.slice(from).join(' | '))
+  check('and the mark is still there', /in testworld is a Wayhaven\./.test(await run(`mobbits wayhaven check ${at2} testworld`)))
   await s.ask('op Wrangler', 300)
   from = me.chatLog.length
-  me.chat(`/mobsquad bunkhouse check ${at2}`)
+  me.chat(`/mobbits wayhaven check ${at2}`)
   check('an admin in game can leave the world off: it means theirs', await waitSaid(me, /in testworld is a Wayhaven\./, 5000, from), me.chatLog.slice(from).join(' | '))
   await s.ask('deop Wrangler', 300)
 
@@ -217,10 +217,10 @@ if (want('bunkhouse')) {
   await s.start()
   me = await bot('Wrangler', { physics: PHYSICS }); other = await bot('Neighbor', { physics: PHYSICS })
   await s.ask('gamemode survival Wrangler'); await s.ask('gamemode survival Neighbor')
-  check('after a restart the console-marked vault is still a Wayhaven', /in testworld is a Wayhaven\./.test(await run(`mobsquad bunkhouse check ${at2} testworld`, 1500)))
-  out = await run(`mobsquad bunkhouse check ${farAt} testworld`, 1500)
+  check('after a restart the console-marked vault is still a Wayhaven', /in testworld is a Wayhaven\./.test(await run(`mobbits wayhaven check ${at2} testworld`, 1500)))
+  out = await run(`mobbits wayhaven check ${farAt} testworld`, 1500)
   check('so is the one marked in an unloaded chunk', out.includes(`${farAt} in testworld is a Wayhaven.`), out)
-  check('and the vault marked by looking at it', /in testworld is a Wayhaven\./.test(await run(`mobsquad bunkhouse check ${vault.x} ${vault.y} ${vault.z} testworld`)))
+  check('and the vault marked by looking at it', /in testworld is a Wayhaven\./.test(await run(`mobbits wayhaven check ${vault.x} ${vault.y} ${vault.z} testworld`)))
   if (MENU) {
     // inside someone else's claim, with no trust: the menu still opens, and shows only the clicker's own Mobbits
     await stand(me, 'Wrangler', c2.x, c2.z - 3, 0, 20)
@@ -234,7 +234,7 @@ if (want('bunkhouse')) {
     await stand(other, 'Neighbor', c2.x, c2.z - 2, 0, 20)
     const nf = other.chatLog.length
     let inClaim = null
-    try { inClaim = await openBunkhouse(other, c2) } catch (e) { inClaim = null }
+    try { inClaim = await openWayhaven(other, c2) } catch (e) { inClaim = null }
     check('a player with no trust opens a console-marked Wayhaven inside someone\'s claim', !!inClaim && /Wayhaven/.test(JSON.stringify(inClaim.title)), other.chatLog.slice(nf).join(' | '))
     await closeMenu(other)
     cf = me.chatLog.length
@@ -242,11 +242,11 @@ if (want('bunkhouse')) {
     await sleep(1000)
     await s.ask('clear Wrangler', 200)
   }
-  out = await run(`mobsquad bunkhouse remove ${at2} testworld`)
+  out = await run(`mobbits wayhaven remove ${at2} testworld`)
   check('the console unmarks it', out.includes(`The vault at ${at2} in testworld is a plain vault again.`), out)
-  out = await run(`mobsquad bunkhouse remove ${at2} testworld`)
+  out = await run(`mobbits wayhaven remove ${at2} testworld`)
   check('a second remove says it is not one', /isn't a Wayhaven/.test(out), out)
-  await run(`mobsquad bunkhouse remove ${farAt} testworld`, 1500)
+  await run(`mobbits wayhaven remove ${farAt} testworld`, 1500)
 }
 
 // ---------- coaxing a chicken ----------
@@ -274,7 +274,7 @@ if (want('coax')) {
   await walk('Wrangler', cx, cz, 14)
   check('walking it ten blocks coaxes it', await waitSaid(me, /You coaxed a chicken/, 6000, from), me.chatLog.slice(from).join(' | '))
   check('the coaxed chicken leaves the world', await s.count('@e[type=chicken]') === 0)
-  check('it\'s saved in the player\'s own file', critterLines('Wrangler').length === 1 && /chicken/.test(critterLines('Wrangler')[0]), file('Wrangler'))
+  check('it\'s saved in the player\'s own file', mobbitLines('Wrangler').length === 1 && /chicken/.test(mobbitLines('Wrangler')[0]), file('Wrangler'))
   check('coaxing earns Wranglin\' experience', /wranglin 100/.test(file('Wrangler')), file('Wrangler'))
 
   // a chicken with a name belongs to someone
@@ -301,7 +301,7 @@ if (want('coax')) {
   await waitSaid(me, /interested/, 4000, from)
   await s.ask(`tp Wrangler ${cx + 30.5} ${Y} ${cz + 0.5}`, 300)
   check('leaving the chicken behind ends the trail', await waitSaid(me, /wandered off/, 4000, from), me.chatLog.slice(from).join(' | '))
-  check('a failed trail coaxes nothing', critterLines('Wrangler').length === 1)
+  check('a failed trail coaxes nothing', mobbitLines('Wrangler').length === 1)
 
   if (PHYSICS) {
     await stand(me, 'Wrangler', cx, cz)
@@ -338,10 +338,10 @@ else if (want('posse')) {
   section('Sending Mobbits out')
   // Chunks made for a fresh world can hold wild chickens, which the counts below would include.
   await s.ask('kill @e[type=chicken]', 400)
-  if (critterLines('Wrangler').length === 0) await s.ask('mobsquad give Wrangler chicken', 400)
+  if (mobbitLines('Wrangler').length === 0) await s.ask('mobbits give Wrangler chicken', 400)
   await s.ask(`clear Wrangler`, 200)
   await stand(me, 'Wrangler', X, Z, 0, 20)
-  let w = await openBunkhouse(me, vault)
+  let w = await openWayhaven(me, vault)
   check('the coaxed chicken is in the Wayhaven', egg(w, 0) === 'chicken_spawn_egg', egg(w, 0))
   let from = me.chatLog.length
   await me.clickWindow(0, 0, 0)
@@ -353,26 +353,26 @@ else if (want('posse')) {
 
   await s.ask('clear Neighbor', 200)
   await stand(other, 'Neighbor', X + 1, Z, 0, 20)
-  const o = await openBunkhouse(other, vault)
+  const o = await openWayhaven(other, vault)
   check('another player sees only their own Wayhaven', egg(o, 0) === undefined, egg(o, 0))
   await closeMenu(other)
 
-  await s.ask('mobsquad give Wrangler chicken', 400)
-  w = await openBunkhouse(me, vault)
+  await s.ask('mobbits give Wrangler chicken', 400)
+  w = await openWayhaven(me, vault)
   from = me.chatLog.length
   await me.clickWindow(1, 0, 0)
   check('at Wranglin\' level 1 only one Mobbit goes out', await waitSaid(me, /1 Mobbit out at once/, 4000, from), me.chatLog.slice(from).join(' | '))
   await closeMenu(me)
-  await s.ask('mobsquad xp Wrangler 2250', 400)
-  w = await openBunkhouse(me, vault)
+  await s.ask('mobbits xp Wrangler 2250', 400)
+  w = await openWayhaven(me, vault)
   from = me.chatLog.length
   await me.clickWindow(1, 0, 0)
   check('at level 10 a second one goes out', await waitSaid(me, /out with you/, 4000, from), me.chatLog.slice(from).join(' | '))
   check('two chickens are out', await s.count('@e[type=chicken,name=Chicken]') === 2)
   await closeMenu(me)
 
-  await s.ask('mobsquad give Wrangler creeper', 400)
-  w = await openBunkhouse(me, vault)
+  await s.ask('mobbits give Wrangler creeper', 400)
+  w = await openWayhaven(me, vault)
   from = me.chatLog.length
   await me.clickWindow(2, 0, 0)
   check('a Yonder Mobbit waits for Wranglin\' level 25', await waitSaid(me, /level 25/, 4000, from), me.chatLog.slice(from).join(' | '))
@@ -388,37 +388,37 @@ else if (want('posse')) {
 
   section('Calling back')
   await stand(me, 'Wrangler', X, Z, 0, 20)
-  w = await openBunkhouse(me, vault)
+  w = await openWayhaven(me, vault)
   from = me.chatLog.length
   await me.clickWindow(53, 0, 0)
   check('the bell in the menu calls everyone back', await waitSaid(me, /Everyone's back/, 4000, from), me.chatLog.slice(from).join(' | '))
   check('no Mobbit is left in the world', await s.count('@e[type=chicken,name=Chicken]') === 0)
   await closeMenu(me)
 
-  w = await openBunkhouse(me, vault); await me.clickWindow(0, 0, 0); await closeMenu(me)
+  w = await openWayhaven(me, vault); await me.clickWindow(0, 0, 0); await closeMenu(me)
   from = me.chatLog.length
-  me.chat('/mobsquad dinnerbell')
+  me.chat('/mobbits dinnerbell')
   await until(() => me.inventory.items().some(i => i.name === 'warped_fungus_on_a_stick'), 4000)
   await me.equip(me.inventory.items().find(i => i.name === 'warped_fungus_on_a_stick'), 'hand')
   me.activateItem()
   check('the dinnerbell calls Mobbits home', await waitSaid(me, /headed home/, 4000, from), me.chatLog.slice(from).join(' | '))
   check('nothing is left out after the dinnerbell', await s.count('@e[type=chicken,name=Chicken]') === 0)
   from = me.chatLog.length
-  me.chat('/mobsquad list')
-  check('/mobsquad list shows the Mobbits', await waitSaid(me, /3 Mobbits/, 4000, from), me.chatLog.slice(from).join(' | '))
+  me.chat('/mobbits list')
+  check('/mobbits list shows the Mobbits', await waitSaid(me, /3 Mobbits/, 4000, from), me.chatLog.slice(from).join(' | '))
 }
 
 // ---------- safety ----------
 if (!MENU) skip('safety')
 else if (want('safety')) {
   section('Safety')
-  await s.ask('mobsquad xp Wrangler 15000', 400) // level 25: three out, Yonder unlocked
-  for (const k of ['creeper', 'skeleton']) if (!critterLines('Wrangler').some(l => l.includes(' ' + k + ' '))) await s.ask(`mobsquad give Wrangler ${k}`, 400)
+  await s.ask('mobbits xp Wrangler 15000', 400) // level 25: three out, Yonder unlocked
+  for (const k of ['creeper', 'skeleton']) if (!mobbitLines('Wrangler').some(l => l.includes(' ' + k + ' '))) await s.ask(`mobbits give Wrangler ${k}`, 400)
   await s.ask('clear Wrangler', 200)
   await stand(me, 'Wrangler', X, Z, 0, 20)
-  const lines = critterLines('Wrangler')
+  const lines = mobbitLines('Wrangler')
   const slotOf = k => lines.findIndex(l => l.includes(' ' + k + ' '))
-  let w = await openBunkhouse(me, vault)
+  let w = await openWayhaven(me, vault)
   await me.clickWindow(slotOf('creeper'), 0, 0); await sleep(300)
   await me.clickWindow(slotOf('skeleton'), 0, 0); await sleep(300)
   await closeMenu(me)
@@ -450,9 +450,9 @@ else if (want('safety')) {
   check('a Mobbit out of health is tuckered out', await waitSaid(me, /tuckered out/, 4000, from), me.chatLog.slice(from).join(' | '))
   check('it goes back to the Wayhaven', await s.count('@e[type=skeleton]') === 0)
   check('it drops nothing', await s.count('@e[type=item]') === 0 && await s.count('@e[type=experience_orb]') === 0)
-  const sline = critterLines('Wrangler').find(l => l.includes(' skeleton '))
+  const sline = mobbitLines('Wrangler').find(l => l.includes(' skeleton '))
   check('its rest is saved', sline && +sline.split(' ')[5] > Date.now(), sline)
-  w = await openBunkhouse(me, vault)
+  w = await openWayhaven(me, vault)
   from = me.chatLog.length
   await me.clickWindow(slotOf('skeleton'), 0, 0)
   check('a resting Mobbit can\'t go out', await waitSaid(me, /still resting/, 4000, from), me.chatLog.slice(from).join(' | '))
@@ -465,7 +465,7 @@ if (want('puzzles')) {
   section('Coaxing the other launch Mobbits')
   await s.ask('gamemode survival Wrangler', 200)
   const px = X - 40, pz = Z - 40
-  const count = k => critterLines('Wrangler').filter(l => l.includes(' ' + k + ' ')).length
+  const count = k => mobbitLines('Wrangler').filter(l => l.includes(' ' + k + ' ')).length
   async function fresh(type, nbt = '', at = [px + 2.5, Y, pz + 0.5]) {
     await s.ask(`kill @e[type=${type}]`, 300)
     await until(() => !entity(me, e => e.name === type), 3000)
@@ -483,13 +483,13 @@ if (want('puzzles')) {
     return { mob, from }
   }
 
-  await s.ask('mobsquad xp Wrangler 0', 300)
+  await s.ask('mobbits xp Wrangler 0', 300)
   let { from } = await attempt('creeper', 'gunpowder', '{NoAI:0b}')
   check('a Yonder mob needs Wranglin\' level 25 to coax', await waitSaid(me, /from Wranglin' level 25/, 4000, from), me.chatLog.slice(from).join(' | '))
-  await s.ask('mobsquad xp Wrangler 40000', 300) // level 40: every tier
+  await s.ask('mobbits xp Wrangler 40000', 300) // level 40: every tier
 
   // the creeper standoff
-  await s.ask('tag Wrangler add mobsquad-test-sneak', 200)
+  await s.ask('tag Wrangler add mobbits-test-sneak', 200)
   await sleep(300)
   ;({ from } = await attempt('creeper', 'gunpowder', ''))
   check('gunpowder starts the creeper standoff', await waitSaid(me, /Crouch while it swells/, 4000, from), me.chatLog.slice(from).join(' | '))
@@ -502,9 +502,9 @@ if (want('puzzles')) {
   check('the standoff never blows up', me.hurt === 0 && ground.includes('passed'), `hurt ${me.hurt}, ground ${ground.slice(0, 60)}`)
   ;({ from } = await attempt('creeper', 'gunpowder', ''))
   await waitSaid(me, /Crouch while it swells/, 4000, from)
-  await s.ask('tag Wrangler remove mobsquad-test-sneak', 200)
+  await s.ask('tag Wrangler remove mobbits-test-sneak', 200)
   check('standing up mid-swell starts it over', await waitSaid(me, /stood up mid-swell/, 4000, from), me.chatLog.slice(from).join(' | '))
-  await s.ask('tag Wrangler add mobsquad-test-sneak', 200)
+  await s.ask('tag Wrangler add mobbits-test-sneak', 200)
   ;({ from } = await attempt('creeper', 'gunpowder', ''))
   await waitSaid(me, /Crouch while it swells/, 4000, from)
   await sleep(500); await poke(me, cr())
@@ -514,7 +514,7 @@ if (want('puzzles')) {
   await sleep(7500)
   check('forgetting the gunpowder starts it over', said(me, /didn't give it gunpowder/, from), me.chatLog.slice(from).join(' | '))
   check('a creeper left after a failed standoff hasn\'t gone off', me.hurt === 0, `hurt ${me.hurt}`)
-  await s.ask('tag Wrangler remove mobsquad-test-sneak', 200)
+  await s.ask('tag Wrangler remove mobbits-test-sneak', 200)
   await s.ask('kill @e[type=creeper]', 300)
 
   // the enderman: facing away from it the whole time
@@ -549,11 +549,11 @@ if (want('puzzles')) {
   check('four iron ingots and a poppy coax a golem a player built', await waitSaid(me, /You coaxed an iron golem/, 4000, from), me.chatLog.slice(from).join(' | '))
 
   // the fox: crouched the whole time
-  await s.ask('tag Wrangler add mobsquad-test-sneak', 200); await sleep(300)
+  await s.ask('tag Wrangler add mobbits-test-sneak', 200); await sleep(300)
   ;({ from } = await attempt('fox', 'sweet_berries', '{NoAI:1b}'))
   check('crouching with berries starts the fox\'s puzzle', await waitSaid(me, /Stay crouched/, 4000, from), me.chatLog.slice(from).join(' | '))
   check('staying crouched for 15 seconds coaxes the fox', await waitSaid(me, /You coaxed a fox/, 20000, from), me.chatLog.slice(from).join(' | '))
-  await s.ask('tag Wrangler remove mobsquad-test-sneak', 200); await sleep(300)
+  await s.ask('tag Wrangler remove mobbits-test-sneak', 200); await sleep(300)
   ;({ from } = await attempt('fox', 'sweet_berries', '{NoAI:1b}'))
   check('a fox won\'t listen unless you crouch', await waitSaid(me, /Crouch first/, 4000, from), me.chatLog.slice(from).join(' | '))
 
@@ -591,26 +591,26 @@ if (want('puzzles')) {
   for (const k of ['creeper', 'enderman', 'skeleton', 'iron_golem', 'fox', 'bee', 'allay', 'axolotl'])
     check(`a coaxed ${k.replace('_', ' ')} is saved`, count(k) >= 1, file('Wrangler'))
   from = me.chatLog.length
-  me.chat('/mobsquad hints')
-  check('/mobsquad hints lists every Mobbit', await until(() => me.chatLog.slice(from).filter(l => /^\s+\w/.test(l)).length >= 9, 4000), me.chatLog.slice(from).join(' | '))
+  me.chat('/mobbits hints')
+  check('/mobbits hints lists every Mobbit', await until(() => me.chatLog.slice(from).filter(l => /^\s+\w/.test(l)).length >= 9, 4000), me.chatLog.slice(from).join(' | '))
 }
 
 // ---------- fighting ----------
 if (!MENU) skip('fighting')
 else if (want('fighting')) {
   section('Fighting hostile mobs only')
-  await s.ask('mobsquad xp Wrangler 40000', 300)
+  await s.ask('mobbits xp Wrangler 40000', 300)
   await s.ask('gamemode creative Wrangler', 300) // so hostile mobs leave the player alone and the Mobbits pick the fight
   await s.ask('clear Wrangler', 200)
   await s.ask('gamemode creative Neighbor', 300)
   await stand(other, 'Neighbor', X - 20, Z + 20)
-  for (const k of ['iron_golem', 'skeleton', 'allay']) await s.ask(`mobsquad give Wrangler ${k}`, 300) // fresh ones, none resting
+  for (const k of ['iron_golem', 'skeleton', 'allay']) await s.ask(`mobbits give Wrangler ${k}`, 300) // fresh ones, none resting
   await stand(me, 'Wrangler', X, Z, 0, 20)
-  const lines = critterLines('Wrangler')
+  const lines = mobbitLines('Wrangler')
   const slot = k => lines.map(l => l.includes(' ' + k + ' ')).lastIndexOf(true)
   const fx = X + 4, fz = Z - 4
   await s.ask('kill @e[type=!player]', 400)
-  let w = await openBunkhouse(me, vault); await me.clickWindow(slot('iron_golem'), 0, 0); await sleep(300); await closeMenu(me)
+  let w = await openWayhaven(me, vault); await me.clickWindow(slot('iron_golem'), 0, 0); await sleep(300); await closeMenu(me)
   await s.ask(`summon cow ${fx} ${Y} ${fz}`, 200)
   await s.ask(`summon villager ${fx + 1} ${Y} ${fz}`, 200)
   await s.ask(`summon husk ${fx - 2} ${Y} ${fz} {CustomName:"Gerald",PersistenceRequired:1b,NoAI:1b}`, 200)
@@ -627,7 +627,7 @@ else if (want('fighting')) {
   check('it leaves a named husk alone unless it starts something', await s.count('@e[type=husk,name=Gerald]') === 1)
   check('it leaves a neutral enderman alone', await full('@e[type=enderman,limit=1]', 40))
   check('it leaves another player\'s pet alone', await full('@e[type=wolf,limit=1]', 8) || await full('@e[type=wolf,limit=1]', 40))
-  w = await openBunkhouse(me, vault); await me.clickWindow(53, 0, 0); await sleep(300)
+  w = await openWayhaven(me, vault); await me.clickWindow(53, 0, 0); await sleep(300)
   await s.ask('kill @e[type=!player]', 400)
   await me.clickWindow(slot('skeleton'), 0, 0); await sleep(300); await closeMenu(me)
   await stand(other, 'Neighbor', X + 3, Z - 5) // near the fight, beside the line of fire
@@ -637,13 +637,13 @@ else if (want('fighting')) {
   const shot = await until(async () => await s.count('@e[type=husk,tag=foe]') === 0, 30000, 500)
   check('a skeleton Mobbit shoots a hostile husk down', shot, `skeletons ${await s.count('@e[type=skeleton]')}, foe health ${await health('@e[type=husk,tag=foe,limit=1]')}, hand ${(await s.ask('data get entity @e[type=skeleton,limit=1] equipment.mainhand.id', 300)).join(' ').slice(-40)}`)
   check('its arrows never hurt a player nearby', other.hurt === 0, `health ${other.health}`)
-  w = await openBunkhouse(me, vault); await me.clickWindow(53, 0, 0); await sleep(300)
+  w = await openWayhaven(me, vault); await me.clickWindow(53, 0, 0); await sleep(300)
   await s.ask('kill @e[type=!player]', 400)
   await me.clickWindow(slot('allay'), 0, 0); await sleep(300); await closeMenu(me)
   await s.ask(`summon husk ${X + 3} ${Y} ${Z - 3} {Tags:["foe"],PersistenceRequired:1b}`, 600)
   await sleep(6000)
   check('the allay never fights', await full('@e[type=husk,tag=foe,limit=1]', 20))
-  w = await openBunkhouse(me, vault); await me.clickWindow(53, 0, 0); await sleep(300); await closeMenu(me)
+  w = await openWayhaven(me, vault); await me.clickWindow(53, 0, 0); await sleep(300); await closeMenu(me)
   await s.ask('kill @e[type=!player]', 400)
   await s.ask('gamemode survival Wrangler', 300)
 }
@@ -652,28 +652,28 @@ else if (want('fighting')) {
 if (!MENU) skip('specials')
 else if (want('specials')) {
   section('Levels and specials')
-  await s.ask('mobsquad xp Wrangler 40000', 300)
+  await s.ask('mobbits xp Wrangler 40000', 300)
   await s.ask('gamemode survival Wrangler', 200)
   await s.ask('clear Wrangler', 200)
   await s.ask('effect clear Wrangler', 200)
   await s.ask('gamemode creative Neighbor', 200)
   await stand(other, 'Neighbor', X - 20, Z + 20)
   for (const g of ['randomTickSpeed 0', 'random_tick_speed 0']) await s.ask('gamerule ' + g, 150) // only the bee grows crops here
-  for (const k of ['chicken', 'axolotl', 'bee', 'fox', 'allay', 'creeper', 'enderman', 'iron_golem']) await s.ask(`mobsquad give Wrangler ${k}`, 250)
-  const slotOf = k => critterLines('Wrangler').map(l => l.split(' ')[2] === k).lastIndexOf(true)
-  const lineOf = k => critterLines('Wrangler')[slotOf(k)] || ''
+  for (const k of ['chicken', 'axolotl', 'bee', 'fox', 'allay', 'creeper', 'enderman', 'iron_golem']) await s.ask(`mobbits give Wrangler ${k}`, 250)
+  const slotOf = k => mobbitLines('Wrangler').map(l => l.split(' ')[2] === k).lastIndexOf(true)
+  const lineOf = k => mobbitLines('Wrangler')[slotOf(k)] || ''
   const effects = async sel => (await s.ask(`data get entity ${sel} active_effects`, 400)).join(' ')
   const attr = async (sel, a) => { const m = (await s.ask(`attribute ${sel} minecraft:${a} get`, 400)).join(' ').match(/is ([\d.]+)/); return m ? +m[1] : null }
   async function sendOnly(kind) {
     await stand(me, 'Wrangler', X, Z, 0, 20)
-    await openBunkhouse(me, vault); await me.clickWindow(53, 0, 0); await sleep(300)
+    await openWayhaven(me, vault); await me.clickWindow(53, 0, 0); await sleep(300)
     await s.ask('kill @e[type=!player]', 400)
     await me.clickWindow(slotOf(kind), 0, 0); await sleep(500); await closeMenu(me)
     await until(async () => await s.count(`@e[type=${kind}]`) === 1, 4000, 250)
   }
 
   // levels and stats
-  let out = (await s.ask('mobsquad level Wrangler chicken 50', 400)).join(' ')
+  let out = (await s.ask('mobbits level Wrangler chicken 50', 400)).join(' ')
   check('an admin can set a Mobbit\'s level', /set \d+ of Wrangler's chickens? to level 50/.test(out), out)
   check('the level and its experience are saved', lineOf('chicken').split(' ').slice(3, 5).join(' ') === '50 24010', lineOf('chicken'))
   await sendOnly('chicken')
@@ -787,8 +787,8 @@ else if (want('specials')) {
   await s.ask(`tp Neighbor ${X - 20} ${Y} ${Z + 20}`, 300)
 
   // the later parts of four specials, from level 25
-  await s.ask('mobsquad give Wrangler skeleton', 250)
-  for (const k of ['chicken', 'bee', 'fox', 'skeleton']) await s.ask(`mobsquad level Wrangler ${k} 25`, 250)
+  await s.ask('mobbits give Wrangler skeleton', 250)
+  for (const k of ['chicken', 'bee', 'fox', 'skeleton']) await s.ask(`mobbits level Wrangler ${k} 25`, 250)
   await sendOnly('bee')
   await s.ask(`summon husk ${X + 3} ${Y} ${Z - 3} {Tags:["foe"],PersistenceRequired:1b,NoAI:1b}`, 300)
   check('from level 25 the bee\'s sting makes a hostile mob glow', await until(async () => /glowing/.test(await effects('@e[tag=foe,limit=1]')), 15000, 500))
@@ -833,7 +833,7 @@ else if (want('specials')) {
   const lost = 20 - meAfter, took = golemBefore - golemAfter
   // easy difficulty makes a 4-point mob hit 3; the golem takes a quarter of it. Natural regen can blur the player's own number.
   check('the iron golem takes a quarter of a hit meant for you', lost > 0 && lost <= 2.26 && Math.abs(took - 0.75) < 0.01, `you lost ${lost}, golem took ${took}`)
-  await openBunkhouse(me, vault); await me.clickWindow(53, 0, 0); await sleep(300); await closeMenu(me)
+  await openWayhaven(me, vault); await me.clickWindow(53, 0, 0); await sleep(300); await closeMenu(me)
   await s.ask('kill @e[type=!player]', 400)
   for (const g of ['randomTickSpeed 3', 'random_tick_speed 3']) await s.ask('gamerule ' + g, 150)
 }
@@ -850,11 +850,11 @@ if (want('journal')) {
   await s.ask(`kill @e[type=!player,x=${JX},y=${Y},z=${JZ},distance=..40]`, 300)
   async function journal() {
     const opened = new Promise((ok, fail) => { scout.once('windowOpen', ok); setTimeout(() => fail(new Error('no journal')), 6000) })
-    scout.chat('/mobsquad journal')
+    scout.chat('/mobbits journal')
     return opened
   }
   let w = await journal()
-  check('/mobsquad journal opens La Ménagerie', JSON.stringify(w.title).includes('nagerie'), JSON.stringify(w.title))
+  check('/mobbits journal opens La Ménagerie', JSON.stringify(w.title).includes('nagerie'), JSON.stringify(w.title))
   check('a new player\'s pages are all locked', [0, 1, 2, 3, 4, 5, 6, 7, 8].every(i => egg(w, i) === 'gray_dye'), [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => egg(w, i)).join(','))
   check('it lists the Mobbits in Mobdex order, creeper first', /No\. 1 /.test(JSON.stringify(w.slots[0]?.customName ?? '')) && /No\. 75 /.test(JSON.stringify(w.slots[8]?.customName ?? '')), `${JSON.stringify(w.slots[0]?.customName)} / ${JSON.stringify(w.slots[8]?.customName)}`)
   await closeMenu(scout)
@@ -873,7 +873,7 @@ if (want('journal')) {
   await s.ask(`fill ${JX + 3} ${Y} ${JZ - 6} ${JX + 3} ${Y + 3} ${JZ - 2} air`, 300)
   check('once it\'s in sight, it is', await waitSaid(scout, /No\. 1, the creeper!/, 6000, from), scout.chatLog.slice(from).join(' | '))
   from = scout.chatLog.length
-  await s.ask('mobsquad give Scout bee', 400)
+  await s.ask('mobbits give Scout bee', 400)
   check('getting a Mobbit opens its page', await waitSaid(scout, /No\. 63, the bee!/, 4000, from), scout.chatLog.slice(from).join(' | '))
   w = await journal()
   const order = ['creeper', 'skeleton', 'chicken', 'enderman', 'iron_golem', 'fox', 'bee', 'axolotl', 'allay']
@@ -894,7 +894,7 @@ if (want('journal')) {
   if (MENU) {
     await s.ask('gamemode survival Scout', 200)
     await stand(scout, 'Scout', X - 2, Z, 0, 20)
-    const bw = await openBunkhouse(scout, vault)
+    const bw = await openWayhaven(scout, vault)
     const jopened = new Promise((ok) => { scout.once('windowOpen', ww => ok(ww)); setTimeout(() => ok(null), 5000) })
     await scout.clickWindow(45, 0, 0)
     const jw = await jopened
@@ -915,15 +915,15 @@ if (want('sidekick')) {
   await stand(buddy, 'Buddy', X - 3, Z, 0, 20)
   await s.ask(`kill @e[type=!player,x=${X},y=${Y},z=${Z},distance=..30]`, 300)
   await s.ask('kill @e[type=bee]', 200); await s.ask('kill @e[type=chicken]', 200) // wild ones left by the coaxing section (name= matches them too)
-  for (const k of ['bee', 'chicken']) await s.ask(`mobsquad give Buddy ${k}`, 250)
+  for (const k of ['bee', 'chicken']) await s.ask(`mobbits give Buddy ${k}`, 250)
   const near = async (kind) => s.count(`@e[type=${kind},name=${kind === 'bee' ? 'Bee' : 'Chicken'},x=${X - 3},y=${Y},z=${Z},distance=..12]`) // Mobbits carry their name; wild ones from coaxing don't
-  let out = (await s.ask('mobsquad sidekick Buddy bee', 400)).join(' ')
+  let out = (await s.ask('mobbits sidekick Buddy bee', 400)).join(' ')
   check('an admin can make a Mobbit someone\'s sidekick', /is Buddy's sidekick now/.test(out), out)
   check('the sidekick comes out on its own', await until(async () => await near('bee') === 1, 5000, 300))
   check('it\'s saved', /^sidekick /m.test(file('Buddy')), file('Buddy'))
   if (MENU) {
-    await openBunkhouse(buddy, vault)
-    const lines = critterLines('Buddy'), slot = k => lines.map(l => l.split(' ')[2] === k).indexOf(true)
+    await openWayhaven(buddy, vault)
+    const lines = mobbitLines('Buddy'), slot = k => lines.map(l => l.split(' ')[2] === k).indexOf(true)
     let from = buddy.chatLog.length
     await buddy.clickWindow(slot('chicken'), 0, 0); await sleep(500)
     check('it doesn\'t count toward the posse', await waitSaid(buddy, /is out with you/, 3000, from), buddy.chatLog.slice(from).join(' | '))
@@ -933,7 +933,7 @@ if (want('sidekick')) {
     await buddy.clickWindow(53, 0, 0); await sleep(600); await closeMenu(buddy)
     check('the call-back bell leaves it out', await near('bee') === 1 && await near('chicken') === 0)
   }
-  buddy.chat('/mobsquad dinnerbell')
+  buddy.chat('/mobbits dinnerbell')
   await until(() => buddy.inventory.items().some(i => i.name === 'warped_fungus_on_a_stick'), 4000)
   const bell = buddy.inventory.items().find(i => i.name === 'warped_fungus_on_a_stick')
   if (bell) {
@@ -951,7 +951,7 @@ if (want('sidekick')) {
   await s.ask(`damage @e[type=bee,name=Bee,x=${X - 3},y=${Y},z=${Z},distance=..12,limit=1] 500 minecraft:generic`, 600)
   check('tuckered out, it rests', await waitSaid(buddy, /tuckered out/, 4000, from))
   check('and comes back on its own once rested', await until(async () => await near('bee') === 1, 6000, 300))
-  out = (await s.ask('mobsquad sidekick Buddy none', 400)).join(' ')
+  out = (await s.ask('mobbits sidekick Buddy none', 400)).join(' ')
   check('an admin can clear it', /has no sidekick now/.test(out), out)
   await buddy.equip(buddy.inventory.items().find(i => i.name === 'warped_fungus_on_a_stick'), 'hand'); buddy.activateItem(); await sleep(600); buddy.deactivateItem()
   check('then the dinnerbell calls it home like anyone', await until(async () => await near('bee') === 0, 3000, 300))
@@ -966,7 +966,7 @@ if (want('coats')) {
   const CX = X + 40, CZ = Z - 40
   const writeWorlds = async (list, noGlow = '') => {
     writeFileSync(cfgFile, baseConfig.replace(/^  worlds: .*$/m, `  worlds: [${list}]`).replace(/^  no-glow-worlds: .*$/m, `  no-glow-worlds: [${noGlow}]`))
-    const out = (await s.ask('mobsquad reload', 900)).join(' ')
+    const out = (await s.ask('mobbits reload', 900)).join(' ')
     if (!/reloaded/.test(out)) throw new Error('reload failed: ' + out)
   }
   const coater = await bot('Coater', { physics: PHYSICS })
@@ -976,9 +976,9 @@ if (want('coats')) {
   await stand(coater, 'Coater', CX, CZ, 0, 20)
   await s.ask(`kill @e[type=!player,x=${CX},y=${Y},z=${CZ},distance=..40]`, 300)
   await s.ask('kill @e[type=bee]', 200); await s.ask('kill @e[type=chicken]', 200)
-  await s.ask('mobsquad xp Coater 100000', 300) // every tier is open, so any Mobbit may go out
-  await s.ask('mobsquad give Coater chicken', 300)
-  await s.ask('mobsquad give Coater bee', 300)
+  await s.ask('mobbits xp Coater 100000', 300) // every tier is open, so any Mobbit may go out
+  await s.ask('mobbits give Coater chicken', 300)
+  await s.ask('mobbits give Coater bee', 300)
   // count the particle packets each bot is sent
   let packets = 0, farPackets = 0
   coater._client.on('packet', (d, m) => { if (/particle/.test(m.name)) packets++ })
@@ -986,13 +986,13 @@ if (want('coats')) {
   const variantOf = async () => ((await s.ask(`data get entity ${sel('chicken', ',limit=1')} variant`, 400)).join(' ').match(/entity data: "?([\w:]+)"?/) || [])[1]
   const glows = async k => (await s.count(sel(k, ',nbt={Glowing:1b}'))) > 0
   const teamOf = async (k, n) => (await s.count(sel(k, `,team=ms_coat_${n}`))) > 0
-  const level = async (k, n) => { await s.ask(`mobsquad level Coater ${k} ${n}`, 400) }
+  const level = async (k, n) => { await s.ask(`mobbits level Coater ${k} ${n}`, 400) }
   const trail = async (ms = 3000) => { const m = packets; await sleep(ms); return packets - m }
 
   await level('chicken', 45); await level('bee', 45)
-  await s.ask('mobsquad sidekick Coater chicken', 300)
+  await s.ask('mobbits sidekick Coater chicken', 300)
   check('the chicken comes out as the sidekick', await until(async () => (await s.count(sel('chicken'))) === 1, 6000, 300))
-  await s.ask('mobsquad sidekick Coater bee', 300)
+  await s.ask('mobbits sidekick Coater bee', 300)
   check('and the bee', await until(async () => (await s.count(sel('bee'))) === 1, 6000, 300))
   const plain = await variantOf()
   check('by default no world is magic, so a level 45 chicken looks as it spawned', !!plain, plain)
@@ -1010,7 +1010,7 @@ if (want('coats')) {
   await writeWorlds('testworld')
   check('taking it off the no-glow list brings the outline back', await until(async () => (await glows('bee')) && (await glows('chicken')), 3000, 200))
   const n = await trail(3000)
-  check('the bee\'s and chicken\'s trails are a few particles a second each, not a flood', n >= 4 && n <= 40, `${n} packets in 3 s for two critters`)
+  check('the bee\'s and chicken\'s trails are a few particles a second each, not a flood', n >= 4 && n <= 40, `${n} packets in 3 s for two mobbits`)
   await level('chicken', 100)
   check('level 100 earns coat 10 and the chicken wears it', await until(async () => (await variantOf()) === 'minecraft:cold', 3000, 200), await variantOf())
   await level('bee', 100)
@@ -1064,19 +1064,19 @@ if (want('coats')) {
     await quit(coater); await sleep(1500)
     const picker = await bot('Picker', { physics: PHYSICS })
     await uuidOf('Picker')
-    await s.ask('mobsquad xp Picker 100000', 300)
-    await s.ask('mobsquad give Picker chicken', 300)
-    await s.ask('mobsquad give Picker bee', 300)
-    await s.ask('mobsquad level Picker bee 45', 300)
-    await s.ask('mobsquad sidekick Picker bee', 300)
+    await s.ask('mobbits xp Picker 100000', 300)
+    await s.ask('mobbits give Picker chicken', 300)
+    await s.ask('mobbits give Picker bee', 300)
+    await s.ask('mobbits level Picker bee 45', 300)
+    await s.ask('mobbits sidekick Picker bee', 300)
     await stand(picker, 'Picker', X, Z, 0, 20)
     await until(async () => (await s.count(sel('bee'))) === 1 && await glows('bee'), 8000, 300)
-    const nbefore = critterLines('Picker').length
-    check('both Mobbits are saved with a coat field', critterLines('Picker').every(l => l.split(' ').length === 9 && l.split(' ')[8] === '0'), critterLines('Picker').join(' | '))
-    const lines = critterLines('Picker'), slot = k => lines.map(l => l.split(' ')[2] === k).indexOf(true)
+    const nbefore = mobbitLines('Picker').length
+    check('both Mobbits are saved with a coat field', mobbitLines('Picker').every(l => l.split(' ').length === 9 && l.split(' ')[8] === '0'), mobbitLines('Picker').join(' | '))
+    const lines = mobbitLines('Picker'), slot = k => lines.map(l => l.split(' ')[2] === k).indexOf(true)
     await s.ask('gamemode survival Picker', 200)
     await until(() => picker.blockAt(vault)?.name === 'vault', 15000, 300) // the chunks load after the teleport
-    await openBunkhouse(picker, vault)
+    await openWayhaven(picker, vault)
     const opened = new Promise(ok => { picker.once('windowOpen', w => ok(w)); setTimeout(() => ok(null), 5000) })
     await picker.clickWindow(slot('bee'), 1, 0) // right-click
     const cw = await opened
@@ -1087,14 +1087,14 @@ if (want('coats')) {
         [10, 13, 14, 23].map(nameOf).join(' | '))
       check('locked coats are a pane and earned ones a dye', cw.slots[14]?.name === 'gray_stained_glass_pane' && cw.slots[10]?.name === 'red_dye' && cw.slots[13]?.name === 'lime_dye', [10, 13, 14].map(i => cw.slots[i]?.name).join(','))
       await picker.clickWindow(14, 0, 0); await sleep(500) // a locked coat
-      check('a locked coat can\'t be picked', critterLines('Picker')[slot('bee')].split(' ')[8] === '0' && await teamOf('bee', 4), critterLines('Picker').join(' | '))
+      check('a locked coat can\'t be picked', mobbitLines('Picker')[slot('bee')].split(' ')[8] === '0' && await teamOf('bee', 4), mobbitLines('Picker').join(' | '))
       let from = picker.chatLog.length
       await picker.clickWindow(11, 0, 0) // coat 2, Marigold
       check('picking an earned coat says so', await waitSaid(picker, /wears Marigold/, 3000, from), picker.chatLog.slice(from).join(' | '))
-      check('the choice is saved with the Mobbit', await until(() => critterLines('Picker')[slot('bee')]?.split(' ')[8] === '2', 3000, 200), critterLines('Picker').join(' | '))
+      check('the choice is saved with the Mobbit', await until(() => mobbitLines('Picker')[slot('bee')]?.split(' ')[8] === '2', 3000, 200), mobbitLines('Picker').join(' | '))
       check('and the bee changes to it', await until(() => teamOf('bee', 2), 3000, 200) && !(await teamOf('bee', 4)))
       await picker.clickWindow(25, 0, 0); await sleep(500) // newest
-      check('"Newest coat" goes back to the newest', await until(() => teamOf('bee', 4), 3000, 200) && critterLines('Picker')[slot('bee')].split(' ')[8] === '0')
+      check('"Newest coat" goes back to the newest', await until(() => teamOf('bee', 4), 3000, 200) && mobbitLines('Picker')[slot('bee')].split(' ')[8] === '0')
       check('nothing can be taken out of the coat menu', !picker.inventory.items().some(i => /dye|pane|nether_star/.test(i.name)), JSON.stringify(picker.inventory.items().map(i => i.name)))
       await picker.clickWindow(11, 0, 0); await sleep(400)
       const back = new Promise(ok => { picker.once('windowOpen', w => ok(w)); setTimeout(() => ok(null), 5000) })
@@ -1102,17 +1102,17 @@ if (want('coats')) {
       const bw = await back
       check('Back returns to the Wayhaven', bw && /Wayhaven/.test(JSON.stringify(bw.title)), bw && JSON.stringify(bw.title))
       // a young Mobbit has no coats to pick
-      await s.ask('mobsquad level Picker bee 5', 400)
+      await s.ask('mobbits level Picker bee 5', 400)
       from = picker.chatLog.length
       await picker.clickWindow(slot('bee'), 1, 0)
       check('a Mobbit under level 10 says when its first coat comes', await waitSaid(picker, /first spirit coat at level 10/, 3000, from), picker.chatLog.slice(from).join(' | '))
     }
     await closeMenu(picker)
-    check('no other lines were lost or changed', critterLines('Picker').length === nbefore)
-    await s.ask('mobsquad sidekick Picker none', 300)
+    check('no other lines were lost or changed', mobbitLines('Picker').length === nbefore)
+    await s.ask('mobbits sidekick Picker none', 300)
     await quit(picker)
   } else console.log(`\n# picking a coat in the menu: skipped on ${MC}, where the bots can't use a block`)
-  await s.ask('mobsquad sidekick Coater none', 300)
+  await s.ask('mobbits sidekick Coater none', 300)
   await s.ask(`kill @e[type=!player,x=${CX},y=${Y},z=${CZ},distance=..40]`, 300)
   await s.ask(`forceload remove ${CX - 16} ${CZ - 16} ${CX + 16} ${CZ + 16}`, 300)
   await s.ask('team list', 300)
@@ -1132,7 +1132,7 @@ if (want('groups') && MV) {
   const tv = await bot('Traveler', { physics: PHYSICS })
   await uuidOf('Traveler')
   await s.ask('gamemode survival Traveler', 200); await s.ask('clear Traveler', 200)
-  await s.ask('mobsquad xp Traveler 40000', 300)
+  await s.ask('mobbits xp Traveler 40000', 300)
   await stand(tv, 'Traveler', X, Z, 0, 20)
   await s.ask('give Traveler diamond 1', 300); await sleep(500)
   let out = await tp('Traveler', 'elsewhere')
@@ -1142,23 +1142,23 @@ if (want('groups') && MV) {
   await stand(tv, 'Traveler', X, Z, 0, 20)
   check('and give them back', await until(() => tv.inventory.items().some(i => i.name === 'diamond'), 4000))
   await s.ask('clear Traveler', 200)
-  for (const k of ['chicken', 'enderman', 'bee']) await s.ask(`mobsquad give Traveler ${k}`, 250)
-  await s.ask('mobsquad sidekick Traveler bee', 400)
+  for (const k of ['chicken', 'enderman', 'bee']) await s.ask(`mobbits give Traveler ${k}`, 250)
+  await s.ask('mobbits sidekick Traveler bee', 400)
   check('the sidekick comes out', await until(async () => await countIn('testworld', '@e[type=bee,name=Bee]') === 1, 5000, 300))
-  const lines = critterLines('Traveler'), slot = k => lines.map(l => l.split(' ')[2] === k).indexOf(true)
-  await openBunkhouse(tv, vault); await tv.clickWindow(slot('chicken'), 0, 0); await sleep(500); await closeMenu(tv)
+  const lines = mobbitLines('Traveler'), slot = k => lines.map(l => l.split(' ')[2] === k).indexOf(true)
+  await openWayhaven(tv, vault); await tv.clickWindow(slot('chicken'), 0, 0); await sleep(500); await closeMenu(tv)
   check('a Mobbit goes out from the Wayhaven', await until(async () => await countIn('testworld', '@e[type=chicken,name=Chicken]') === 1, 4000, 250))
   out = await tp('Traveler', 'elsewhere')
   const where = async () => `tp: ${out.slice(0, 120)}; dim ${(await s.ask('data get entity Traveler Dimension', 400)).join(' ').slice(-40)}; chickens ${await countIn('testworld', '@e[type=chicken,name=Chicken]')}/${await countIn('elsewhere', '@e[type=chicken,name=Chicken]')}, bees ${await countIn('testworld', '@e[type=bee,name=Bee]')}/${await countIn('elsewhere', '@e[type=bee,name=Bee]')}`
   check('crossing to another group sends a Mobbit home, in neither world', await countIn('testworld', '@e[type=chicken,name=Chicken]') === 0 && await countIn('elsewhere', '@e[type=chicken,name=Chicken]') === 0, await where())
   check('the sidekick comes along, one copy', await until(async () => await countIn('elsewhere', '@e[type=bee,name=Bee]') === 1, 5000, 300) && await countIn('testworld', '@e[type=bee,name=Bee]') === 0, await where())
   check('no Mobbit turns into an item on the way', !tv.inventory.items().some(i => /spawn_egg|egg|lead/.test(i.name)), tv.inventory.items().map(i => i.name).join(','))
-  check('the Mobbits are still in the Wayhaven file, once each', ['chicken', 'enderman', 'bee'].every(k => critterLines('Traveler').filter(l => l.split(' ')[2] === k).length === 1), critterLines('Traveler').join(' / '))
+  check('the Mobbits are still in the Wayhaven file, once each', ['chicken', 'enderman', 'bee'].every(k => mobbitLines('Traveler').filter(l => l.split(' ')[2] === k).length === 1), mobbitLines('Traveler').join(' / '))
   await tp('Traveler', 'testworld')
   await stand(tv, 'Traveler', X, Z, 0, 20)
   check('coming back, the sidekick returns and the other Mobbit stays home', await until(async () => await countIn('testworld', '@e[type=bee,name=Bee]') === 1, 5000, 300) && await countIn('testworld', '@e[type=chicken,name=Chicken]') === 0 && await countIn('elsewhere', '@e[type=bee,name=Bee]') === 0, await where())
   // the enderman's fetched block stays in the world it came from
-  await openBunkhouse(tv, vault); await tv.clickWindow(slot('enderman'), 0, 0); await sleep(500); await closeMenu(tv)
+  await openWayhaven(tv, vault); await tv.clickWindow(slot('enderman'), 0, 0); await sleep(500); await closeMenu(tv)
   await until(async () => await countIn('testworld', '@e[type=enderman,name=Enderman]') === 1, 4000, 250)
   const at = new Vec3(X + 3, Y, Z)
   await s.ask(`setblock ${at.x} ${at.y} ${at.z} pumpkin`, 300)
@@ -1176,17 +1176,17 @@ if (want('groups') && MV) {
 // ---------- AuraSkills ----------
 if (want('aura') && AURA) {
   section('Wranglin\' as an AuraSkills skill')
-  check('MobSquad registers Wranglin\' with AuraSkills', s.log.some(l => /Wranglin' is an AuraSkills skill/.test(l)) && s.log.some(l => /Loaded 12 skills/.test(l)))
+  check('Mobbits registers Wranglin\' with AuraSkills', s.log.some(l => /Wranglin' is an AuraSkills skill/.test(l)) && s.log.some(l => /Loaded 12 skills/.test(l)))
   const auraFile = name => { const f = path.join(dir, 'plugins/AuraSkills/userdata', uuids[name] + '.yml'); return existsSync(f) ? readFileSync(f, 'utf8') : '' }
   // AuraSkills writes its file when a player quits, so the checks read it after a kick
-  const auraLevel = text => { const m = text.match(/mobsquad\/wranglin:\s*\n\s*level: (\d+)\s*\n\s*xp: ([\d.]+)/) || text.match(/wranglin[^\n]*\n[^\n]*?(\d+)[^\n]*\n[^\n]*?([\d.]+)/); return m ? { level: +m[1], xp: +m[2] } : null }
+  const auraLevel = text => { const m = text.match(/mobbits\/wranglin:\s*\n\s*level: (\d+)\s*\n\s*xp: ([\d.]+)/) || text.match(/wranglin[^\n]*\n[^\n]*?(\d+)[^\n]*\n[^\n]*?([\d.]+)/); return m ? { level: +m[1], xp: +m[2] } : null }
   if (want('coax')) {
-    // the coaxing section coaxed a chicken as Wrangler: 100 experience, MobSquad level 2
+    // the coaxing section coaxed a chicken as Wrangler: 100 experience, Mobbits level 2
     await s.ask('kick Wrangler', 300); await quit(me); await sleep(2500)
     const a = auraLevel(auraFile('Wrangler'))
     check('a Wranglin\' level-up from coaxing shows in AuraSkills', a && a.level === 2, auraFile('Wrangler').slice(0, 600))
   }
-  // a player with a MobSquad level from before AuraSkills sees it there
+  // a player with a Mobbits level from before AuraSkills sees it there
   const offline = name => { const h = createHash('md5').update('OfflinePlayer:' + name).digest(); h[6] = (h[6] & 0x0f) | 0x30; h[8] = (h[8] & 0x3f) | 0x80; const x = h.toString('hex'); return `${x.slice(0, 8)}-${x.slice(8, 12)}-${x.slice(12, 16)}-${x.slice(16, 20)}-${x.slice(20)}` }
   mkdirSync(playersDir, { recursive: true })
   writeFileSync(path.join(playersDir, offline('Veteran') + '.txt'), 'wranglin 15000\n') // level 25
@@ -1194,22 +1194,22 @@ if (want('aura') && AURA) {
   await uuidOf('Veteran')
   check('the test file is the one the server reads', uuids.Veteran === offline('Veteran'), uuids.Veteran)
   await sleep(5000)
-  const level = async () => { const from = vet.chatLog.length; vet.chat('/mobsquad list'); await waitSaid(vet, /Wranglin' level \d+/, 4000, from); const m = vet.chatLog.slice(from).join(' ').match(/Wranglin' level (\d+)/); return m ? +m[1] : null }
-  check('MobSquad keeps the level from its own file', await level() === 25)
-  await s.ask('skills skill setlevel Veteran mobsquad/wranglin 30', 600)
-  check('MobSquad\'s own level counts, whatever AuraSkills says', await level() === 25)
-  await s.ask('mobsquad xp Veteran 2250', 400)
-  check('/mobsquad xp sets the level', await level() === 10)
+  const level = async () => { const from = vet.chatLog.length; vet.chat('/mobbits list'); await waitSaid(vet, /Wranglin' level \d+/, 4000, from); const m = vet.chatLog.slice(from).join(' ').match(/Wranglin' level (\d+)/); return m ? +m[1] : null }
+  check('Mobbits keeps the level from its own file', await level() === 25)
+  await s.ask('skills skill setlevel Veteran mobbits/wranglin 30', 600)
+  check('Mobbits\'s own level counts, whatever AuraSkills says', await level() === 25)
+  await s.ask('mobbits xp Veteran 2250', 400)
+  check('/mobbits xp sets the level', await level() === 10)
   await s.ask('kick Veteran', 300); await quit(vet); await sleep(2500)
   const v = auraLevel(auraFile('Veteran'))
-  check('/mobsquad xp sets the AuraSkills level too (it was 30 there)', v && v.level === 10, auraFile('Veteran').slice(0, 600))
-  check('MobSquad still keeps its own count', file('Veteran').includes('wranglin 2250'), file('Veteran'))
+  check('/mobbits xp sets the AuraSkills level too (it was 30 there)', v && v.level === 10, auraFile('Veteran').slice(0, 600))
+  check('Mobbits still keeps its own count', file('Veteran').includes('wranglin 2250'), file('Veteran'))
   writeFileSync(path.join(playersDir, offline('Oldtimer') + '.txt'), 'wranglin 15000\n')
   const old = await bot('Oldtimer', { physics: PHYSICS })
   await uuidOf('Oldtimer'); await sleep(6000)
   await s.ask('kick Oldtimer', 300); await quit(old); await sleep(2500)
   const o = auraLevel(auraFile('Oldtimer'))
-  check('a MobSquad level shows in AuraSkills when they join', o && o.level === 25, auraFile('Oldtimer').slice(0, 400))
+  check('a Mobbits level shows in AuraSkills when they join', o && o.level === 25, auraFile('Oldtimer').slice(0, 400))
 }
 
 // ---------- vittles ----------
@@ -1219,30 +1219,30 @@ else if (want('vittles')) {
   await config({ 'recovery-minutes': 5 })
   await s.ask('clear Wrangler', 200)
   await stand(me, 'Wrangler', X, Z, 0, 20)
-  let w = await openBunkhouse(me, vault); await me.clickWindow(53, 0, 0); await sleep(300)
+  let w = await openWayhaven(me, vault); await me.clickWindow(53, 0, 0); await sleep(300)
   await me.clickWindow(0, 0, 0); await sleep(300); await closeMenu(me)
-  const name = critterLines('Wrangler')[0].split(' ')[6]
+  const name = mobbitLines('Wrangler')[0].split(' ')[6]
   let from = me.chatLog.length
   await s.ask(`damage @e[name=${decodeURIComponent(name)},limit=1] 500 minecraft:generic`, 600)
   check('a Mobbit is tuckered out', await waitSaid(me, /tuckered out/, 4000, from))
-  await s.ask('mobsquad vittles Wrangler 2', 400)
+  await s.ask('mobbits vittles Wrangler 2', 400)
   await until(() => me.inventory.items().some(i => i.name === 'pumpkin_pie'), 4000)
   await me.equip(me.inventory.items().find(i => i.name === 'pumpkin_pie'), 'hand')
   from = me.chatLog.length
   me.activateItem(); await sleep(300); me.deactivateItem()
   check('vittles perk it up and it comes running', await waitSaid(me, /perked right up and came running/, 4000, from), me.chatLog.slice(from).join(' | '))
-  check('its rest is cleared in the file', +critterLines('Wrangler')[0].split(' ')[5] === 0, critterLines('Wrangler')[0])
+  check('its rest is cleared in the file', +mobbitLines('Wrangler')[0].split(' ')[5] === 0, mobbitLines('Wrangler')[0])
   check('one bundle is used', me.inventory.items().find(i => i.name === 'pumpkin_pie')?.count === 1)
-  const stillTired = critterLines('Wrangler').some(l => +l.split(' ')[5] > Date.now())
+  const stillTired = mobbitLines('Wrangler').some(l => +l.split(' ')[5] > Date.now())
   from = me.chatLog.length
   me.activateItem(); await sleep(300); me.deactivateItem()
   if (stillTired) check('a second bundle perks up the next tired Mobbit', await waitSaid(me, /perked right up/, 4000, from), me.chatLog.slice(from).join(' | '))
   from = me.chatLog.length
   const left = me.inventory.items().find(i => i.name === 'pumpkin_pie')?.count ?? 0
   if (left) { me.activateItem(); await sleep(300); me.deactivateItem() }
-  else { await s.ask('mobsquad vittles Wrangler 1', 400); await until(() => me.inventory.items().some(i => i.name === 'pumpkin_pie'), 4000); await me.equip(me.inventory.items().find(i => i.name === 'pumpkin_pie'), 'hand'); me.activateItem(); await sleep(300); me.deactivateItem() }
+  else { await s.ask('mobbits vittles Wrangler 1', 400); await until(() => me.inventory.items().some(i => i.name === 'pumpkin_pie'), 4000); await me.equip(me.inventory.items().find(i => i.name === 'pumpkin_pie'), 'hand'); me.activateItem(); await sleep(300); me.deactivateItem() }
   check('with nobody tuckered out, vittles say so and stay', await waitSaid(me, /needs vittles/, 4000, from) && (me.inventory.items().find(i => i.name === 'pumpkin_pie')?.count ?? 0) >= 1, me.chatLog.slice(from).join(' | '))
-  w = await openBunkhouse(me, vault); await me.clickWindow(53, 0, 0); await sleep(300); await closeMenu(me)
+  w = await openWayhaven(me, vault); await me.clickWindow(53, 0, 0); await sleep(300); await closeMenu(me)
   await config({ 'recovery-minutes': 0 })
 }
 
@@ -1250,32 +1250,32 @@ else if (want('vittles')) {
 if (!MENU) skip('persist')
 else if (want('persist')) {
   section('Leaving and restarts')
-  await s.ask('mobsquad xp Wrangler 15000', 300)
+  await s.ask('mobbits xp Wrangler 15000', 300)
   await s.ask('clear Wrangler', 200)
   await stand(me, 'Wrangler', X, Z, 0, 20)
-  let w = await openBunkhouse(me, vault)
+  let w = await openWayhaven(me, vault)
   if (!(await s.count('@e[name=Chicken]'))) { await me.clickWindow(0, 0, 0); await sleep(300) }
   await closeMenu(me)
-  const count = critterLines('Wrangler').length
+  const count = mobbitLines('Wrangler').length
   check('a Mobbit is out before leaving', await s.count('@e[type=chicken,name=Chicken]') >= 1)
   await quit(me)
   await sleep(1000)
   check('leaving takes Mobbits out of the world', await s.count('@e[type=chicken,name=Chicken]') === 0)
   me = await bot('Wrangler', { physics: PHYSICS })
   await sleep(1000)
-  check('coming back, the Wayhaven list is whole', critterLines('Wrangler').length === count, `${critterLines('Wrangler').length} of ${count}`)
+  check('coming back, the Wayhaven list is whole', mobbitLines('Wrangler').length === count, `${mobbitLines('Wrangler').length} of ${count}`)
   check('coming back, nothing is out', await s.count('@e[type=chicken,name=Chicken]') === 0)
 
   await stand(me, 'Wrangler', X, Z, 0, 20)
-  w = await openBunkhouse(me, vault); await me.clickWindow(0, 0, 0); await sleep(300); await closeMenu(me)
+  w = await openWayhaven(me, vault); await me.clickWindow(0, 0, 0); await sleep(300); await closeMenu(me)
   await quit(me); await quit(other)
   await s.stop()
   await s.start()
   check('after a restart no Mobbit is in the world', await s.count('@e[name=Chicken]') === 0)
-  check('after a restart the list is whole', critterLines('Wrangler').length === count)
+  check('after a restart the list is whole', mobbitLines('Wrangler').length === count)
   me = await bot('Wrangler', { physics: PHYSICS })
   await stand(me, 'Wrangler', X, Z, 0, 20)
-  w = await openBunkhouse(me, vault)
+  w = await openWayhaven(me, vault)
   check('the Wayhaven still opens after a restart', egg(w, 0) === 'chicken_spawn_egg', egg(w, 0))
   await me.clickWindow(0, 0, 0); await sleep(500); await closeMenu(me)
   check('a Mobbit is out before the crash', await s.count('@e[type=chicken,name=Chicken]') === 1)
@@ -1285,11 +1285,11 @@ else if (want('persist')) {
   await stand(me, 'Wrangler', X, Z, 0, 20)
   await sleep(2000)
   check('after a crash the Mobbit isn\'t left in the world', await s.count('@e[type=chicken]') === 0)
-  check('after a crash the list is whole, with no copy', critterLines('Wrangler').length === count)
+  check('after a crash the list is whole, with no copy', mobbitLines('Wrangler').length === count)
 }
 
 
-// ---------- worlds where MobSquad is off ----------
+// ---------- worlds where Mobbits is off ----------
 if (!MENU) skip('worlds')
 else if (want('worlds')) {
   section('Disabled worlds')
@@ -1297,61 +1297,61 @@ else if (want('worlds')) {
   await stand(me, 'Wrangler', X, Z, 0, 20)
   const from = me.chatLog.length
   await me.activateBlock(me.blockAt(vault))
-  check('a Wayhaven in a disabled world says MobSquad is off', await waitSaid(me, /off in this world/, 4000, from), me.chatLog.slice(from).join(' | '))
+  check('a Wayhaven in a disabled world says Mobbits is off', await waitSaid(me, /off in this world/, 4000, from), me.chatLog.slice(from).join(' | '))
   await config({ 'recovery-minutes': 0 })
 }
 
 // ---------- quests open tiers (0.9.0, K604) ----------
 if (want('quests')) {
   section('Quests open tiers')
-  const papi = async (what) => ((await s.ask(`papi parse Wrangler %mobsquad_${what}%`, 600)).find(l => /^(true|false|\d+)$/.test(l.trim())) || '').trim()
-  await s.ask('mobsquad xp Wrangler 0', 300)
+  const papi = async (what) => ((await s.ask(`papi parse Wrangler %mobbits_${what}%`, 600)).find(l => /^(true|false|\d+)$/.test(l.trim())) || '').trim()
+  await s.ask('mobbits xp Wrangler 0', 300)
   await config({ '  tier-unlock': 'level' })
   check('the Yard is always open', await papi('tier_yard') === 'true')
   check('level mode: Yonder is shut at a low level', await papi('tier_yonder') === 'false')
-  const out = (await s.ask('mobsquad unlock Wrangler yonder', 600)).join(' ')
-  check('mobsquad unlock answers, and says level mode ignores it', /has the Yonder tier from a quest/.test(out) && /only Wranglin' level counts/.test(out), out)
+  const out = (await s.ask('mobbits unlock Wrangler yonder', 600)).join(' ')
+  check('mobbits unlock answers, and says level mode ignores it', /has the Yonder tier from a quest/.test(out) && /only Wranglin' level counts/.test(out), out)
   check('level mode: a quest alone doesn\'t open Yonder', await papi('tier_yonder') === 'false')
   check('the quest is saved in the player\'s file', /^tier yonder$/m.test(file('Wrangler')) || /^tier YONDER$/m.test(file('Wrangler')), file('Wrangler').split('\n').filter(l => l.startsWith('tier')).join(' '))
   await config({ '  tier-unlock': 'either' })
   check('either mode: the quest opens Yonder before its level', await papi('tier_yonder') === 'true')
   check('either mode: Backcountry stays shut without its quest or level', await papi('tier_backcountry') === 'false')
   await config({ '  tier-unlock': 'quest' })
-  await s.ask('mobsquad xp Wrangler 15000', 300) // level 25: Yonder's level
+  await s.ask('mobbits xp Wrangler 15000', 300) // level 25: Yonder's level
   check('quest mode: Yonder opens with its quest', await papi('tier_yonder') === 'true')
   check('quest mode: Holler stays shut without its quest, even at level 25', await papi('tier_holler') === 'false')
-  await s.ask('mobsquad lock Wrangler yonder', 600)
-  check('mobsquad lock takes it back', await papi('tier_yonder') === 'false')
+  await s.ask('mobbits lock Wrangler yonder', 600)
+  check('mobbits lock takes it back', await papi('tier_yonder') === 'false')
   await config({ '  tier-unlock': 'either' })
   check('either mode: level 25 opens Yonder without a quest', await papi('tier_yonder') === 'true')
   check('the level placeholder reads the Wranglin\' level', await papi('level') === '25')
   check('an unknown placeholder isn\'t answered', !(await papi('nonsense')))
-  const bad = (await s.ask('mobsquad unlock Wrangler yard', 600)).join(' ')
+  const bad = (await s.ask('mobbits unlock Wrangler yard', 600)).join(' ')
   check('the Yard can\'t be unlocked by a quest', /isn't a tier a quest can open/.test(bad), bad)
   await config({ '  tier-unlock': 'level' })
-  await s.ask('mobsquad xp Wrangler 0', 300)
+  await s.ask('mobbits xp Wrangler 0', 300)
 }
 
 // ---------- BetonQuest chapters (0.10.0, K725) ----------
-// Needs MS_TEST_BQ=1 (BetonQuest) and runs with only=chapters. Citizens isn't installed, so the Ranger's NPC
+// Needs MB_TEST_BQ=1 (BetonQuest) and runs with only=chapters. Citizens isn't installed, so the Ranger's NPC
 // can't be clicked; the conversation is started by an action in a test-only package, and everything else runs as a
 // player would meet it. Craft and smelt steps are completed with BetonQuest's own objective command (see craftStep).
 if (want('chapters')) {
   section('Quest chapters')
-  const papi = async what => ((await s.ask(`papi parse Wrangler %mobsquad_${what}%`, 600)).find(l => /^(true|false|\d+)$/.test(l.trim())) || '').trim()
-  const shipped = path.join(dir, 'plugins/MobSquad/quests/mobsquad/package.yml')
-  check('MobSquad puts the chapters in its own folder', existsSync(shipped))
+  const papi = async what => ((await s.ask(`papi parse Wrangler %mobbits_${what}%`, 600)).find(l => /^(true|false|\d+)$/.test(l.trim())) || '').trim()
+  const shipped = path.join(dir, 'plugins/Mobbits/quests/mobbits/package.yml')
+  check('Mobbits puts the chapters in its own folder', existsSync(shipped))
   const packs = path.join(dir, 'plugins/BetonQuest/QuestPackages')
-  mkdirSync(path.join(packs, 'mobsquad'), { recursive: true }); mkdirSync(path.join(packs, 'mobsquadtest'), { recursive: true })
-  writeFileSync(path.join(packs, 'mobsquad/package.yml'), readFileSync(shipped)) // what an admin does
-  writeFileSync(path.join(packs, 'mobsquadtest/package.yml'), 'actions:\n  talk: conversation mobsquad>ranger\n')
+  mkdirSync(path.join(packs, 'mobbits'), { recursive: true }); mkdirSync(path.join(packs, 'mobbitstest'), { recursive: true })
+  writeFileSync(path.join(packs, 'mobbits/package.yml'), readFileSync(shipped)) // what an admin does
+  writeFileSync(path.join(packs, 'mobbitstest/package.yml'), 'actions:\n  talk: conversation mobbits>ranger\n')
   const loaded = (await s.ask('betonquest reload', 2500)).join('\n')
   const bad = loaded.split('\n').filter(l => /Error|rror while|Could not|WARN/.test(l))
   check('BetonQuest loads every part of the package', /95 Actions[^\]]*69 Conditions, 2 Conversations[^\]]*9 Items, 45 Journal Entries[^\]]*40 Objectives/.test(loaded), loaded.slice(0, 600))
   check('the only load error is the Ranger\'s Citizens NPC, because Citizens isn\'t on the test server', bad.length === 1 && /Npc 'ranger'/.test(bad[0]), bad.join(' | '))
   await config({ '  tier-unlock': 'either' })
-  await s.ask('mobsquad xp Wrangler 0', 300)
-  await s.ask('mobsquad lock Wrangler holler', 300); await s.ask('mobsquad lock Wrangler yonder', 300); await s.ask('mobsquad lock Wrangler backcountry', 300)
+  await s.ask('mobbits xp Wrangler 0', 300)
+  await s.ask('mobbits lock Wrangler holler', 300); await s.ask('mobbits lock Wrangler yonder', 300); await s.ask('mobbits lock Wrangler backcountry', 300)
   await s.ask('clear Wrangler', 200)
   await s.ask(`tp Wrangler ${X + 0.5} ${Y} ${Z + 0.5} 0 10`, 300)
 
@@ -1361,7 +1361,7 @@ if (want('chapters')) {
   async function talk(pick) {
     clicks.length = 0
     const from = me.chatLog.length
-    await s.ask('betonquest action Wrangler mobsquadtest>talk', 200)
+    await s.ask('betonquest action Wrangler mobbitstest>talk', 200)
     await until(() => clicks.length > 0 || said(me, /Ranger Juniper: /, from), 8000)
     await sleep(900)
     if (pick) {
@@ -1372,10 +1372,10 @@ if (want('chapters')) {
     return me.chatLog.slice(from)
   }
   const list = async kind => (await s.ask(`betonquest ${kind} Wrangler list`, 700)).join(' ')
-  const active = async id => (await list('objective')).includes(`mobsquad>${id}`)
+  const active = async id => (await list('objective')).includes(`mobbits>${id}`)
   const waitActive = async (id, ms = 8000) => { await until(async () => await active(id), ms, 400); return active(id) }
-  const tagged = async tag => (await list('tag')).includes(`mobsquad>${tag}`)
-  const journaled = async e => (await list('journal')).includes(`mobsquad>${e}`)
+  const tagged = async tag => (await list('tag')).includes(`mobbits>${tag}`)
+  const journaled = async e => (await list('journal')).includes(`mobbits>${e}`)
   const dropAt = async (item, n) => s.ask(`execute at Wrangler run summon item ~ ~ ~ {Item:{id:"minecraft:${item}",count:${n}},PickupDelay:0}`, 300)
   const notes = []
   /**
@@ -1385,7 +1385,7 @@ if (want('chapters')) {
    */
   async function craftStep(objective) {
     check(`${objective} is the step running`, await active(objective))
-    await s.ask(`betonquest objective Wrangler complete mobsquad>${objective}`, 800)
+    await s.ask(`betonquest objective Wrangler complete mobbits>${objective}`, 800)
     notes.push(objective)
     await sleep(600)
   }
@@ -1422,7 +1422,7 @@ if (want('chapters')) {
   check('the unlock is saved in the player\'s file', /^tier (holler|HOLLER)$/m.test(file('Wrangler')))
   check('Yonder stays shut', await papi('tier_yonder') === 'false' && await papi('tier_backcountry') === 'false')
   check('the Ranger now offers Yonder', /Nice work in the Holler!/.test((await talk('Maybe later.')).join(' ')))
-  check('no objective is left running', !(await list('objective')).includes('mobsquad>'))
+  check('no objective is left running', !(await list('objective')).includes('mobbits>'))
   await config({ '  tier-unlock': 'level' })
   check('in level mode the finished chapter opens nothing', await papi('tier_holler') === 'false')
   await config({ '  tier-unlock': 'either' })
@@ -1468,7 +1468,7 @@ if (want('chapters')) {
 }
 
 // ---------- The Ten Winds (0.11.0, K725) ----------
-// Needs MS_TEST_BQ=1 and MS_TEST_LP=1 (BetonQuest and LuckPerms) and runs with only=winds. Citizens isn't installed, so the
+// Needs MB_TEST_BQ=1 and MB_TEST_LP=1 (BetonQuest and LuckPerms) and runs with only=winds. Citizens isn't installed, so the
 // Ranger's NPC can't be clicked; the conversation is started by an action in a test-only package, as in the chapters
 // section. Spots (rings, wind-signs, landmarks, the meadow) are set to made-up places in the test world. Crafting and
 // smelting steps aren't part of the Ten Winds chapters, so nothing is completed by command except the old chapters'
@@ -1476,10 +1476,10 @@ if (want('chapters')) {
 // 40-block step runs on 26.1.2 and 26.2 only.
 if (want('winds')) {
   section('The Ten Winds')
-  const papi = async what => ((await s.ask(`papi parse Wrangler %mobsquad_${what}%`, 600)).find(l => /^(true|false|\d+)$/.test(l.trim())) || '').trim()
-  const shipped = path.join(dir, 'plugins/MobSquad/quests/mobsquad/package.yml')
+  const papi = async what => ((await s.ask(`papi parse Wrangler %mobbits_${what}%`, 600)).find(l => /^(true|false|\d+)$/.test(l.trim())) || '').trim()
+  const shipped = path.join(dir, 'plugins/Mobbits/quests/mobbits/package.yml')
   const packs = path.join(dir, 'plugins/BetonQuest/QuestPackages')
-  mkdirSync(path.join(packs, 'mobsquad'), { recursive: true }); mkdirSync(path.join(packs, 'mobsquadtest'), { recursive: true })
+  mkdirSync(path.join(packs, 'mobbits'), { recursive: true }); mkdirSync(path.join(packs, 'mobbitstest'), { recursive: true })
   let pack = readFileSync(shipped, 'utf8')
   // made-up spots on a grid, 10 blocks apart, so no two spots' 6-block circles meet
   const spot = {}
@@ -1489,22 +1489,22 @@ if (want('winds')) {
   }
   check('the package ships 21 unset spots, none hardcoded to a real world', idx === 21 && !/;(world|magic|ninos_\w+|testworld);/.test(pack), String(idx))
   for (const [k, [x, z]] of Object.entries(spot)) pack = pack.replace(`  ${k}: '0;0;0;unset'`, `  ${k}: '${x};${Y};${z};testworld'`)
-  writeFileSync(path.join(packs, 'mobsquad/package.yml'), pack)
-  writeFileSync(path.join(packs, 'mobsquadtest/package.yml'), 'actions:\n  talk: conversation mobsquad>ranger\n')
+  writeFileSync(path.join(packs, 'mobbits/package.yml'), pack)
+  writeFileSync(path.join(packs, 'mobbitstest/package.yml'), 'actions:\n  talk: conversation mobbits>ranger\n')
   const loaded = (await s.ask('betonquest reload', 3500)).join('\n')
   const bad = loaded.split('\n').filter(l => /Error|rror while|Could not|WARN/.test(l))
   check('BetonQuest loads every part of the package', /2 Conversations/.test(loaded) && /40 Objectives/.test(loaded), loaded.slice(0, 700))
   check('the only load error is the Ranger\'s Citizens NPC', bad.length === 1 && /Npc 'ranger'/.test(bad[0]), bad.join(' | '))
-  await s.ask('mobsquad xp Wrangler 0', 300)
+  await s.ask('mobbits xp Wrangler 0', 300)
   await s.ask('clear Wrangler', 200); await s.ask('clear Neighbor', 200)
   await s.ask('gamemode survival Wrangler', 200); await s.ask('gamemode survival Neighbor', 200)
 
   const watch = b => { b.clicks = []; b.on('message', jm => { const c = jm.json?.click_event?.command; if (c && c.startsWith('/betonquestanswer')) b.clicks.push({ text: jm.toString(), cmd: c }) }) }
   watch(me); watch(other)
   const list = async (name, kind) => (await s.ask(`betonquest ${kind} ${name} list`, 700)).join(' ')
-  const tagged = async (name, t) => (await list(name, 'tag')).includes(`mobsquad>${t}`)
-  const journaled = async (name, e) => (await list(name, 'journal')).includes(`mobsquad>${e}`)
-  const active = async (name, o) => (await list(name, 'objective')).includes(`mobsquad>${o}`)
+  const tagged = async (name, t) => (await list(name, 'tag')).includes(`mobbits>${t}`)
+  const journaled = async (name, e) => (await list(name, 'journal')).includes(`mobbits>${e}`)
+  const active = async (name, o) => (await list(name, 'objective')).includes(`mobbits>${o}`)
   const waitTag = async (name, t, ms = 8000) => { await until(async () => await tagged(name, t), ms, 400); return tagged(name, t) }
   const waitActive = async (name, o, ms = 8000) => { await until(async () => await active(name, o), ms, 400); return active(name, o) }
   const waitJournal = async (name, e, ms = 8000) => { await until(async () => await journaled(name, e), ms, 400); return journaled(name, e) }
@@ -1520,17 +1520,17 @@ if (want('winds')) {
   async function talk(b, name, pick, keepOpen = false) {
     b.clicks.length = 0
     const from = b.chatLog.length
-    await s.ask(`betonquest action ${name} mobsquadtest>talk`, 200)
+    await s.ask(`betonquest action ${name} mobbitstest>talk`, 200)
     await until(() => b.clicks.length > 0 || b.chatLog.slice(from).some(m => /Ranger Juniper: /.test(m)), 8000)
     if (!b.chatLog.slice(from).length) { // once more, in case the first start was dropped
-      if (process.env.MS_TEST_TALK) console.log(`    [talk ${name}] no conversation started; server said: ` + s.log.slice(-6).join(' / ').slice(0, 500))
-      await s.ask(`betonquest action ${name} mobsquadtest>talk`, 200)
+      if (process.env.MB_TEST_TALK) console.log(`    [talk ${name}] no conversation started; server said: ` + s.log.slice(-6).join(' / ').slice(0, 500))
+      await s.ask(`betonquest action ${name} mobbitstest>talk`, 200)
       await until(() => b.clicks.length > 0 || b.chatLog.slice(from).some(m => /Ranger Juniper: /.test(m)), 8000)
     }
     await sleep(900)
-    if (pick && !await pickFrom(b, pick, from, 2000)) { const r = b.chatLog.slice(from).concat('NO OPTION ' + pick); if (process.env.MS_TEST_TALK) console.log(`    [talk ${name}] ` + r.join(' | ')); return r }
+    if (pick && !await pickFrom(b, pick, from, 2000)) { const r = b.chatLog.slice(from).concat('NO OPTION ' + pick); if (process.env.MB_TEST_TALK) console.log(`    [talk ${name}] ` + r.join(' | ')); return r }
     const heard = b.chatLog.slice(from)
-    if (process.env.MS_TEST_TALK) console.log(`    [talk ${name}] ` + heard.join(' | '))
+    if (process.env.MB_TEST_TALK) console.log(`    [talk ${name}] ` + heard.join(' | '))
     if (b.clicks.length > 0 && !keepOpen) await closeTalk(b, name) // the Ranger is waiting on another answer: walk away, as a player would
     return heard
   }
@@ -1554,7 +1554,7 @@ if (want('winds')) {
   const invText = async name => (await s.ask(`data get entity ${name} Inventory[{components:{"minecraft:written_book_content":{author:"Ranger Juniper"}}}]`, 600)).join(' ')
   const invAll = async name => (await s.ask(`data get entity ${name} Inventory`, 700)).join(' ')
   const sayLines = (b, from) => b.chatLog.slice(from).join(' | ')
-  const gaveTags = async name => { for (const t of ['holler_started', 'holler_done', 'yonder_started', 'yonder_done', 'backcountry_started', 'backcountry_done', 'season1_done']) await s.ask(`betonquest tag ${name} add mobsquad>${t}`, 250) }
+  const gaveTags = async name => { for (const t of ['holler_started', 'holler_done', 'yonder_started', 'yonder_done', 'backcountry_started', 'backcountry_done', 'season1_done']) await s.ask(`betonquest tag ${name} add mobbits>${t}`, 250) }
 
   // ----- the switch, and kid or adult fails closed -----
   check('no group: the player is not an adult (fails closed)', (await s.ask('lp user Wrangler permission check posse.circle.adults', 900)).join(' ').toLowerCase().match(/false|undefined/) !== null)
@@ -1562,28 +1562,28 @@ if (want('winds')) {
   let said1 = (await talk(me, 'Wrangler')).join(' | ')
   check('the new chapters stay off until an admin opens them', !/wind-sign/i.test(said1) && /Season 1 is done!/.test(said1), said1)
   // winds_open alone opens nothing, and neither do the Season switches without it
-  await s.ask('betonquest action - mobsquad>windsOpenOn', 700)
+  await s.ask('betonquest action - mobbits>windsOpenOn', 700)
   said1 = (await talk(me, 'Wrangler')).join(' | ')
   check('winds_open alone keeps Season 2 and 3 hidden', !/wind-sign|Wind-rings|Far Meadow|watch could/i.test(said1) && /Season 1 is done!/.test(said1), said1)
-  await s.ask('betonquest action - mobsquad>windsOpenOff', 700)
-  await s.ask('betonquest action - mobsquad>season2OpenOn', 700); await s.ask('betonquest action - mobsquad>season3OpenOn', 700)
+  await s.ask('betonquest action - mobbits>windsOpenOff', 700)
+  await s.ask('betonquest action - mobbits>season2OpenOn', 700); await s.ask('betonquest action - mobbits>season3OpenOn', 700)
   said1 = (await talk(me, 'Wrangler')).join(' | ')
   check('with winds_open off, both Season switches show nothing', !/wind-sign|Wind-rings|Far Meadow|watch could/i.test(said1) && /Season 1 is done!/.test(said1), said1)
   // each Season's switch opens only its own chapters
-  await s.ask('betonquest action - mobsquad>windsOpenOn', 700)
+  await s.ask('betonquest action - mobbits>windsOpenOn', 700)
   async function offered() { // every offer, by saying Maybe later until the goodbye
     const f = me.chatLog.length
     await talk(me, 'Wrangler', undefined, true)
     await closeTalk(me, 'Wrangler')
     return me.chatLog.slice(f).join(' | ')
   }
-  await s.ask('betonquest action - mobsquad>season3OpenOff', 700)
+  await s.ask('betonquest action - mobbits>season3OpenOff', 700)
   said1 = await offered()
   check('Season 2 alone offers the wind-signs, watch and meadow, and no wind-rings', /wind-sign fell over/.test(said1) && /watch could use help/.test(said1) && /Far Meadow\?/.test(said1) && !/Wind-rings sleep/.test(said1), said1)
-  await s.ask('betonquest action - mobsquad>season3OpenOn', 700); await s.ask('betonquest action - mobsquad>season2OpenOff', 700)
+  await s.ask('betonquest action - mobbits>season3OpenOn', 700); await s.ask('betonquest action - mobbits>season2OpenOff', 700)
   said1 = await offered()
   check('Season 3 alone offers the wind-rings and no Season 2 chapter', /Wind-rings sleep/.test(said1) && !/wind-sign fell|watch could use|Far Meadow\?/.test(said1), said1)
-  await s.ask('betonquest action - mobsquad>season2OpenOn', 700)
+  await s.ask('betonquest action - mobbits>season2OpenOn', 700)
   const on = 'both Season switches and winds_open are on'
   check('an admin opens the new chapters from the console', await until(async () => /wind-sign fell over/.test((await talk(me, 'Wrangler', 'Maybe later.')).join(' ')), 6000, 300), on)
 
@@ -1612,7 +1612,7 @@ if (want('winds')) {
   let inv = await invText('Wrangler')
   check('the book is by Ranger Juniper, tattered, and not a map', /Ranger Juniper/.test(inv) && /generation: 3|"?generation"?: ?3/.test(inv) && !/filled_map/.test(inv), inv.slice(0, 500))
   check('it names no player and gives no coordinates', !/Wrangler|Neighbor/.test(inv.replace(/Ranger Juniper/g, '').replace(/"?Name"?:|Wrangler's/g, '').slice(inv.indexOf('written_book'))) && !/-?\d{2,},\s?-?\d{2,}/.test(inv.slice(inv.indexOf('written_book'))), inv.slice(inv.indexOf('written_book'), inv.indexOf('written_book') + 600))
-  check('the chapter gave no level, tier or Mobbit', await papi('level') === '1' && await papi('critters') === '0')
+  check('the chapter gave no level, tier or Mobbit', await papi('level') === '1' && await papi('mobbits') === '0')
 
   // ----- chapter 5, the Ten Winds: the ring level gate -----
   await away('Wrangler')
@@ -1629,8 +1629,8 @@ if (want('winds')) {
   check('below level 10 the ring is quiet, in kid words', quiet, sayLines(me, from))
   check('no choice to wake it is offered below the gate', !me.clicks.some(c => /Wake it/.test(c.text)))
   check('the ring is still waiting, not used up', await waitActive('Wrangler', 'ringEmberKid'))
-  await s.ask('mobsquad give Wrangler chicken', 400)
-  await s.ask('mobsquad level Wrangler chicken 10', 400)
+  await s.ask('mobbits give Wrangler chicken', 400)
+  await s.ask('mobbits level Wrangler chicken 10', 400)
   check('the placeholder counts what the player owns: top is 10 with nothing out', await papi('top') === '10' && await papi('best_chicken') === '10')
   await away('Wrangler')
   from = me.chatLog.length
@@ -1646,27 +1646,27 @@ if (want('winds')) {
   from = me.chatLog.length
   await at('Wrangler', 'ringMarigoldKid')
   check('ring two needs level 20: still quiet at 10', await until(() => said(me, /Marigold wants a Mobbit that has grown\./, from), 8000) && !me.clicks.some(c => /Wake it/.test(c.text)), sayLines(me, from))
-  await s.ask('mobsquad level Wrangler chicken 20', 400)
+  await s.ask('mobbits level Wrangler chicken 20', 400)
   await away('Wrangler'); from = me.chatLog.length
   await at('Wrangler', 'ringMarigoldKid')
   check('at level 20 Marigold wakes', await until(() => me.clicks.some(c => /Wake it/.test(c.text)), 8000) && await pickFrom(me, 'Wake it', from) && await waitTag('Wrangler', 'ring_marigold_done'))
-  await s.ask('mobsquad level Wrangler chicken 30', 400)
+  await s.ask('mobbits level Wrangler chicken 30', 400)
   await away('Wrangler'); from = me.chatLog.length
   await at('Wrangler', 'ringSunbeamKid')
   check('at level 30 Sunbeam wakes and the chapter ends', await until(() => me.clicks.some(c => /Wake it/.test(c.text)), 8000) && await pickFrom(me, 'Wake it', from) && await waitTag('Wrangler', 'winds_done') && await journaled('Wrangler', 'winds_done'))
   check('a kid at the adults\' ring is not sent anywhere: nothing happens', await (async () => { await away('Wrangler'); const f = me.chatLog.length; await at('Wrangler', 'ringEmberAdult'); await sleep(1500); return !said(me, /Ember|ring/i, f) })())
-  await s.ask('mobsquad level Wrangler chicken 1', 400)
+  await s.ask('mobbits level Wrangler chicken 1', 400)
 
   // ----- an adult: posse.circle.adults from LuckPerms, the adults' rings and the 15-kill watch -----
   await away('Wrangler')
   await s.ask('lp user Neighbor permission set posse.circle.adults true', 1200)
   check('LuckPerms gives the adults\' permission to the adult', (await s.ask('lp user Neighbor permission check posse.circle.adults', 900)).join(' ').toLowerCase().includes('true'))
   await gaveTags('Neighbor')
-  await s.ask('mobsquad give Neighbor chicken', 400); await s.ask('mobsquad level Neighbor chicken 10', 400)
+  await s.ask('mobbits give Neighbor chicken', 400); await s.ask('mobbits level Neighbor chicken 10', 400)
   await sleep(500)
   check('the Ranger offers the adult the wind-signs too', /wind-sign fell over/.test((await talk(other, 'Neighbor', 'Maybe later.')).join(' ')))
   // the adult is a builder (a tag stands in for months of building): the Ranger asks for a stone or wood base, and 40 placed blocks finish it
-  await s.ask('betonquest tag Neighbor add mobsquad>style_builder', 250)
+  await s.ask('betonquest tag Neighbor add mobbits>style_builder', 250)
   if (MENU) {
     const bf = other.chatLog.length
     const said2 = (await talk(other, 'Neighbor', 'Yes, please!', true)).join(' | ')
@@ -1692,11 +1692,11 @@ if (want('winds')) {
     if (await placeAt(spots[39])) placed++
     check('the bot really placed every block by hand', placed === 40, String(placed))
     check('40 placed stone blocks finish the chapter, and the wood step is gone', await waitTag('Neighbor', 'signs_done') && !(await active('Neighbor', 'signsWood')) && !(await active('Neighbor', 'signsStone')), `${await list('Neighbor', 'objective')}`)
-    check('what a player builds is read from the game\'s own count: this adult is a builder now', (await s.ask('papi parse Neighbor %mobsquad_style%', 600)).join(' ').includes('builder'))
+    check('what a player builds is read from the game\'s own count: this adult is a builder now', (await s.ask('papi parse Neighbor %mobbits_style%', 600)).join(' ').includes('builder'))
     check('the trail book arrives for the adult too', await until(async () => /Ranger Juniper/.test(await invText('Neighbor')), 6000, 300))
     await s.ask('clear Neighbor', 200)
   } else {
-    await s.ask('betonquest tag Neighbor add mobsquad>signs_started', 250); await s.ask('betonquest tag Neighbor add mobsquad>signs_done', 250)
+    await s.ask('betonquest tag Neighbor add mobbits>signs_started', 250); await s.ask('betonquest tag Neighbor add mobbits>signs_done', 250)
     console.log('    the builder\'s 40-block step was skipped on ' + MC + ', where the bots can\'t place blocks; signs_done was added by command')
   }
   await away('Neighbor')
@@ -1710,7 +1710,7 @@ if (want('winds')) {
   await at('Neighbor', 'ringEmberAdult')
   check('the adult ring speaks in grown-up words at level 10', await until(() => other.clicks.some(c => /Wake it/.test(c.text)), 8000) && said(other, /Ember sleeps here\. It wakes for a Mobbit with a flame at its back\./, nf), sayLines(other, nf))
   check('waking it for the adult', await pickFrom(other, 'Wake it', nf) && await waitTag('Neighbor', 'ring_ember_done') && said(other, /Ember is awake\. Marigold is next\./, nf))
-  await s.ask('betonquest tag Neighbor add mobsquad>winds_done', 250) // the other two adult rings are the same code as the kids'
+  await s.ask('betonquest tag Neighbor add mobbits>winds_done', 250) // the other two adult rings are the same code as the kids'
   check('the kid beside nobody got the adult\'s ring', !(await tagged('Wrangler', 'ring_ember_done_adult')) && !said(me, /Marigold is next/, 0))
 
   // the watch: kid 8, any time; adult 15, dusk or night only
@@ -1750,15 +1750,15 @@ if (want('winds')) {
     return beaten
   }
   // the kid's eight: seven aren't enough
-  const progress = async (name, o) => (await s.ask(`papi parse ${name} %betonquest_mobsquad:objective.${o}.left%`, 500)).filter(l => !/^\[/.test(l)).join(' ')
+  const progress = async (name, o) => (await s.ask(`papi parse ${name} %betonquest_mobbits:objective.${o}.left%`, 500)).filter(l => !/^\[/.test(l)).join(' ')
   const k7 = await fight(me, 'Wrangler', 7)
-  if (process.env.MS_TEST_TALK) console.log('    [kid watch left after 7] ' + await progress('Wrangler', 'watchFightKid'))
+  if (process.env.MB_TEST_TALK) console.log('    [kid watch left after 7] ' + await progress('Wrangler', 'watchFightKid'))
   check('the bot really beat seven mobs by hand', k7 === 7, String(k7))
   check('seven are not enough for a kid: one to go', await active('Wrangler', 'watchFightKid') && !(await tagged('Wrangler', 'watch_done')) && await progress('Wrangler', 'watchFightKid') === '1', await progress('Wrangler', 'watchFightKid'))
   const cow = await fight(me, 'Wrangler', 1, 'cow')
   check('a cow beaten by hand adds nothing: only hostile mobs count', cow === 1 && await progress('Wrangler', 'watchFightKid') === '1' && !(await tagged('Wrangler', 'watch_done')), `${cow} beaten, left ${await progress('Wrangler', 'watchFightKid')}`)
   const k1 = await fight(me, 'Wrangler', 1)
-  if (process.env.MS_TEST_TALK) console.log('    [kid watch left after 8] ' + await progress('Wrangler', 'watchFightKid'))
+  if (process.env.MB_TEST_TALK) console.log('    [kid watch left after 8] ' + await progress('Wrangler', 'watchFightKid'))
   check('the eighth finishes the kid\'s watch, at midday: any time of day', k1 === 1 && await waitTag('Wrangler', 'watch_done') && await journaled('Wrangler', 'watch_done'), `${k1} beaten, ${await list('Wrangler', 'objective')}`)
   check('the watch-bell book arrives', await until(async () => /The Watch-Bell/.test(await invAll('Wrangler')), 5000, 300), (await invAll('Wrangler')).slice(0, 200))
   // the adult's fifteen: noon kills don't count
@@ -1805,7 +1805,7 @@ if (want('winds')) {
   await s.ask('clear Wrangler minecraft:warped_fungus_on_a_stick', 200); await sleep(300)
   me.activateItem(); await sleep(1500)
   check('without the bell in hand, ringing nothing in the meadow does nothing', !(await tagged('Wrangler', 'ten_winds_done')))
-  await s.ask('betonquest action Wrangler mobsquad>bellAgain', 400); await sleep(500)
+  await s.ask('betonquest action Wrangler mobbits>bellAgain', 400); await sleep(500)
   const bell = me.inventory.items().find(i => i.name === 'warped_fungus_on_a_stick')
   check('a lost bell is replaced and only one is ever held', !!bell && me.inventory.items().filter(i => i.name === 'warped_fungus_on_a_stick').length === 1)
   if (bell) await me.equip(bell, 'hand')
@@ -1820,14 +1820,14 @@ if (want('winds')) {
   // ----- every book, read straight off the server -----
   for (const id of ['trail', 'watch', 'meadow', 'finale']) {
     await s.ask('clear Wrangler minecraft:written_book', 200)
-    await s.ask(`mobsquad book Wrangler ${id}`, 500)
+    await s.ask(`mobbits book Wrangler ${id}`, 500)
     const t = await invText('Wrangler')
     const body = t.slice(t.indexOf('written_book'))
     check(`book ${id}: Ranger Juniper wrote it, it is a written book and not a map`, /Ranger Juniper/.test(body) && /written_book/.test(t) && !/filled_map/.test(t), body.slice(0, 300))
     check(`book ${id}: no player name and no coordinates`, !/Wrangler|Neighbor/.test(body.replace(/Ranger Juniper/g, '')) && !/-?\d{2,}\s*,\s*-?\d{2,}/.test(body), body.slice(0, 300))
   }
-  check('an unknown book is refused, with the list', (await s.ask('mobsquad book Wrangler nothing', 400)).join(' ').includes('No such book'))
-  check('only admins give books and bells', await (async () => { const f = me.chatLog.length; me.chat('/mobsquad book Wrangler trail'); await sleep(1200); const none = !said(me, /Ranger Juniper gave you a book/, f); me.chat('/mobsquad dinnerbell Neighbor'); await sleep(1000); return none && !(await invText('Neighbor')).includes('dinnerbell') })())
+  check('an unknown book is refused, with the list', (await s.ask('mobbits book Wrangler nothing', 400)).join(' ').includes('No such book'))
+  check('only admins give books and bells', await (async () => { const f = me.chatLog.length; me.chat('/mobbits book Wrangler trail'); await sleep(1200); const none = !said(me, /Ranger Juniper gave you a book/, f); me.chat('/mobbits dinnerbell Neighbor'); await sleep(1000); return none && !(await invText('Neighbor')).includes('dinnerbell') })())
 
   // ----- typed words stay private while a conversation is open, and nothing is typed otherwise -----
   // the adult has not finished, so the Ranger offers him the finale and waits for an answer: an open conversation
@@ -1838,9 +1838,9 @@ if (want('winds')) {
   logMark = s.mark()
   const mine = other.chatLog.length
   other.clicks.length = 0
-  await s.ask('betonquest action Neighbor mobsquadtest>talk', 200)
+  await s.ask('betonquest action Neighbor mobbitstest>talk', 200)
   await until(() => other.clicks.length > 0, 8000); await sleep(800)
-  check('the server sees the player is in the Ranger\'s conversation', (await s.ask('papi parse Neighbor %betonquest_mobsquad:condition.inTalk%', 600)).join(' ').includes('true'), sayLines(other, mine))
+  check('the server sees the player is in the Ranger\'s conversation', (await s.ask('papi parse Neighbor %betonquest_mobbits:condition.inTalk%', 600)).join(' ').includes('true'), sayLines(other, mine))
   other.chat('secret typed words')
   await sleep(1500)
   check('typed words during a conversation never reach public chat', !s.since(logMark).some(l => /secret typed words/.test(l)), s.since(logMark).filter(l => /secret/.test(l)).join(' | '))
@@ -1851,23 +1851,24 @@ if (want('winds')) {
   check('after the conversation, typed words go through again', s.since(logMark).some(l => /<Neighbor> words after the talk/.test(l)), s.since(logMark).slice(-3).join(' | '))
 
   // ----- turning the switch off stops new offers but never takes anything away -----
-  await s.ask('betonquest action - mobsquad>windsOpenOff', 700)
+  await s.ask('betonquest action - mobbits>windsOpenOff', 700)
   check('with the switch off, a finished player still has the story', await tagged('Wrangler', 'ten_winds_done') && await journaled('Wrangler', 'finale_done'))
   console.log('    completed by command, not by play: the three tier chapters\' tags (holler_done, yonder_done, backcountry_done) and signs_done for the adult')
   await s.ask('lp user Neighbor permission unset posse.circle.adults', 800)
 }
 
 // ---------- Season 1 (0.13.0, K899) ----------
-// Needs MS_TEST_BQ=1 and runs with only=season1. As in the chapters section, a console action stands in for clicking the
+// Needs MB_TEST_BQ=1 and runs with only=season1. As in the chapters section, a console action stands in for clicking the
 // Ranger, and craft steps are completed with BetonQuest's own objective command. The coax is a real one.
 if (want('season1')) {
   section('Season 1')
-  const shipped = path.join(dir, 'plugins/MobSquad/quests/mobsquad/package.yml')
+  const shipped = path.join(dir, 'plugins/Mobbits/quests/mobbits/package.yml')
   const packs = path.join(dir, 'plugins/BetonQuest/QuestPackages')
-  mkdirSync(path.join(packs, 'mobsquad'), { recursive: true }); mkdirSync(path.join(packs, 'mobsquadtest'), { recursive: true })
-  const oldPack = readFileSync(new URL('../src/test/resources/package-0.12.0.yml', import.meta.url))
-  writeFileSync(path.join(packs, 'mobsquad/package.yml'), oldPack)
-  writeFileSync(path.join(packs, 'mobsquadtest/package.yml'), 'actions:\n  talk: conversation mobsquad>ranger\n')
+  mkdirSync(path.join(packs, 'mobbits'), { recursive: true }); mkdirSync(path.join(packs, 'mobbitstest'), { recursive: true })
+  // the 0.12.0 package as a server has it after the 0.14.0 rename: its placeholders and actions moved to the new id
+  const oldPack = readFileSync(new URL('../src/test/resources/package-0.12.0.yml', import.meta.url), 'utf8').replaceAll('mobsquad', 'mobbits')
+  writeFileSync(path.join(packs, 'mobbits/package.yml'), oldPack)
+  writeFileSync(path.join(packs, 'mobbitstest/package.yml'), 'actions:\n  talk: conversation mobbits>ranger\n')
   await s.ask('betonquest reload', 3000)
   await config({ '  tier-unlock': 'either' })
   for (const n of ['Wrangler', 'Neighbor']) { await s.ask(`clear ${n}`, 200); await s.ask(`gamemode survival ${n}`, 200) }
@@ -1877,7 +1878,7 @@ if (want('season1')) {
   async function talk(b, name, pick) {
     b.clicks.length = 0
     const from = b.chatLog.length
-    await s.ask(`betonquest action ${name} mobsquadtest>talk`, 200)
+    await s.ask(`betonquest action ${name} mobbitstest>talk`, 200)
     await until(() => b.clicks.length > 0 || b.chatLog.slice(from).some(m => /Ranger Juniper: /.test(m)), 8000)
     await sleep(1100)
     if (pick) {
@@ -1895,15 +1896,15 @@ if (want('season1')) {
     return heard.join(' | ')
   }
   const list = async (name, kind) => (await s.ask(`betonquest ${kind} ${name} list`, 700)).join(' ')
-  const has = async (name, kind, id) => new RegExp(`mobsquad>${id}(?![A-Za-z0-9_])`).test(await list(name, kind))
+  const has = async (name, kind, id) => new RegExp(`mobbits>${id}(?![A-Za-z0-9_])`).test(await list(name, kind))
   const tagged = (name, x) => has(name, 'tag', x)
   const journaled = (name, x) => has(name, 'journal', x)
   const active = (name, x) => has(name, 'objective', x)
   const wait = async (fn, ms = 10000) => { await until(fn, ms, 400); return fn() }
-  const ph = async (name, what) => ((await s.ask(`papi parse ${name} %mobsquad_${what}%`, 600)).find(l => /^(?:\[[^\]]*\]:? )?(true|false)$/.test(l.trim())) || '').trim().replace(/^.*[ :]/, '')
+  const ph = async (name, what) => ((await s.ask(`papi parse ${name} %mobbits_${what}%`, 600)).find(l => /^(?:\[[^\]]*\]:? )?(true|false)$/.test(l.trim())) || '').trim().replace(/^.*[ :]/, '')
   const vittles = async name => +(((await s.ask(`clear ${name} minecraft:pumpkin_pie 0`, 600)).join(' ').match(/Found (\d+) matching/) || [0, 0])[1])
-  const foxes = () => critterLines('Wrangler').filter(l => / fox /.test(l)).length
-  const finishStep = async o => { await s.ask(`betonquest objective Wrangler complete mobsquad>${o}`, 900); await sleep(600) }
+  const foxes = () => mobbitLines('Wrangler').filter(l => / fox /.test(l)).length
+  const finishStep = async o => { await s.ask(`betonquest objective Wrangler complete mobbits>${o}`, 900); await sleep(600) }
 
   // ----- a chapter started on 0.12.0 carries on after the upgrade -----
   await stand(me, 'Wrangler', sx, sz)
@@ -1912,7 +1913,7 @@ if (want('season1')) {
   check('and gets to step 2', await wait(() => active('Wrangler', 'hollerSeeds')))
   await quit(me); await quit(other)
   await s.stop()
-  writeFileSync(path.join(packs, 'mobsquad/package.yml'), readFileSync(new URL('../src/main/resources/quests/mobsquad/package.yml', import.meta.url)))
+  writeFileSync(path.join(packs, 'mobbits/package.yml'), readFileSync(new URL('../src/main/resources/quests/mobbits/package.yml', import.meta.url)))
   await s.start()
   const loadLog = s.log.join('\n')
   check('BetonQuest loads every part of the new package', /95 Actions[^\]]*69 Conditions, 2 Conversations[^\]]*9 Items, 45 Journal Entries[^\]]*40 Objectives/.test(loadLog), loadLog.split('\n').filter(l => /Actions/.test(l)).join(' '))
@@ -1940,31 +1941,31 @@ if (want('season1')) {
   check('Season 1 is not done yet', !(await tagged('Wrangler', 'season1_done')) && foxes() === 0)
 
   // ----- the offer, with every later switch on -----
-  for (const a of ['windsOpenOn', 'season2OpenOn', 'season3OpenOn']) await s.ask(`betonquest action - mobsquad>${a}`, 500)
+  for (const a of ['windsOpenOn', 'season2OpenOn', 'season3OpenOn']) await s.ask(`betonquest action - mobbits>${a}`, 500)
   let t1 = await talk(me, 'Wrangler', 'Maybe later.')
   check('finishing Backcountry gets the finale offer, before anything later', /Ready for the Wayhaven Round-up\?/.test(t1) && !/wind-sign|Wind-rings|Far Meadow|watch could/i.test(t1), t1)
   check('saying maybe later starts nothing and offers no later chapter', !(await tagged('Wrangler', 'roundup_started')) && !/wind-sign|Wind-rings|Far Meadow/i.test(t1))
   // a second player who finished Backcountry before 0.13.0
-  for (const x of ['holler_started', 'holler_done', 'yonder_started', 'yonder_done', 'backcountry_started', 'backcountry_done']) await s.ask(`betonquest tag Neighbor add mobsquad>${x}`, 250)
+  for (const x of ['holler_started', 'holler_done', 'yonder_started', 'yonder_done', 'backcountry_started', 'backcountry_done']) await s.ask(`betonquest tag Neighbor add mobbits>${x}`, 250)
   check('a player who finished Backcountry before this version is offered it too', /Ready for the Wayhaven Round-up\?/.test(await talk(other, 'Neighbor', 'Maybe later.')))
-  for (const a of ['windsOpenOff', 'season2OpenOff', 'season3OpenOff']) await s.ask(`betonquest action - mobsquad>${a}`, 500)
+  for (const a of ['windsOpenOff', 'season2OpenOff', 'season3OpenOff']) await s.ask(`betonquest action - mobbits>${a}`, 500)
 
   // a Mobbit from before the finale doesn't count
-  await s.ask('mobsquad give Wrangler chicken', 500)
+  await s.ask('mobbits give Wrangler chicken', 500)
   t1 = await talk(me, 'Wrangler', 'Yes, please!')
   check('yes starts the finale', /Coax a new Mobbit\. Then bring it to me\./.test(t1) && await tagged('Wrangler', 'roundup_started') && await journaled('Wrangler', 'roundup_1') && await active('Wrangler', 'roundupCoax') && await active('Wrangler', 'roundupCoaxHint'), t1)
   check('step 1 is announced', said(me, /Step 1 of 3\. Coax a new Mobbit\./))
-  check('MobSquad is watching', await wait(async () => /^roundup$/m.test(file('Wrangler'))) && await ph('Wrangler', 'roundup_coaxed') === 'false', file('Wrangler'))
-  await s.ask('mobsquad give Wrangler chicken', 500)
+  check('Mobbits is watching', await wait(async () => /^roundup$/m.test(file('Wrangler'))) && await ph('Wrangler', 'roundup_coaxed') === 'false', file('Wrangler'))
+  await s.ask('mobbits give Wrangler chicken', 500)
   await sleep(2500)
   check('older and given Mobbits do not count', await ph('Wrangler', 'roundup_coaxed') === 'false' && await active('Wrangler', 'roundupCoax') && !(await active('Wrangler', 'roundupSend')))
   check('the Ranger says to coax one', /Coax a new Mobbit\. Your journal says what's next\./.test(await talk(me, 'Wrangler', 'Thanks, Ranger!')))
   // the watch is lost somehow: talking to the Ranger sets it up again
-  await s.ask('mobsquad roundup Wrangler stop', 500)
+  await s.ask('mobbits roundup Wrangler stop', 500)
   await talk(me, 'Wrangler', 'Thanks, Ranger!')
   check('if the watch is lost, talking to the Ranger restores it', await wait(async () => /^roundup$/m.test(file('Wrangler'))))
   const pf = me.chatLog.length
-  me.chat('/mobsquad roundup Wrangler stop'); await sleep(1200)
+  me.chat('/mobbits roundup Wrangler stop'); await sleep(1200)
   check('a player cannot run the roundup command', /^roundup$/m.test(file('Wrangler')) && !said(me, /Round-up is off/, pf), me.chatLog.slice(pf).join(' | '))
 
   // the 15 minute tip: its objective is completed by command, standing in for the wait
@@ -1985,8 +1986,8 @@ if (want('season1')) {
   check('the coax moves the finale to step 2', await wait(() => active('Wrangler', 'roundupSend')) && await journaled('Wrangler', 'roundup_2') && !(await journaled('Wrangler', 'roundup_1')) && !(await journaled('Wrangler', 'roundup_tip_coax')) && !(await active('Wrangler', 'roundupCoaxHint')), await list('Wrangler', 'objective'))
   check('step 2 is announced', said(me, /Step 2 of 3\. Send it out from a Wayhaven\./, cf))
   const newId = (file('Wrangler').match(/^roundup-coaxed (\S+)$/m) || [])[1]
-  check('exactly the coaxed chicken is noted', !!newId && file('Wrangler').match(/^roundup-coaxed /mg).length === 1 && critterLines('Wrangler').some(l => l.includes(newId) && / chicken /.test(l)), file('Wrangler'))
-  await s.ask('betonquest action Wrangler mobsquad>roundupCoaxTip', 500)
+  check('exactly the coaxed chicken is noted', !!newId && file('Wrangler').match(/^roundup-coaxed /mg).length === 1 && mobbitLines('Wrangler').some(l => l.includes(newId) && / chicken /.test(l)), file('Wrangler'))
+  await s.ask('betonquest action Wrangler mobbits>roundupCoaxTip', 500)
   check('no coax tip once it has been done', !(await journaled('Wrangler', 'roundup_tip_coax')))
   t1 = await talk(me, 'Wrangler', 'Thanks, Ranger!')
   check('the Ranger says to send it out', /Now send your new Mobbit out from a Wayhaven\./.test(t1) && !(await tagged('Wrangler', 'season1_done')), t1)
@@ -2002,14 +2003,14 @@ if (want('season1')) {
   check('a restart keeps the finale where it was', await wait(() => active('Wrangler', 'roundupSend')) && await ph('Wrangler', 'roundup_coaxed') === 'true' && await ph('Wrangler', 'roundup_sent') === 'false', `${await ph('Wrangler', 'roundup_coaxed')} ${await ph('Wrangler', 'roundup_sent')}`)
 
   await s.ask(`setblock ${hut.x} ${hut.y} ${hut.z} minecraft:vault`, 400)
-  check('the console marks the Season 1 Wayhaven', (await s.ask(`mobsquad bunkhouse add ${hut.x} ${hut.y} ${hut.z} testworld`, 900)).join(' ').includes('Wayhaven now'))
+  check('the console marks the Season 1 Wayhaven', (await s.ask(`mobbits wayhaven add ${hut.x} ${hut.y} ${hut.z} testworld`, 900)).join(' ').includes('Wayhaven now'))
   await s.ask('clear Wrangler minecraft:wheat_seeds', 200)
   if (MENU) {
     await stand(me, 'Wrangler', sx, sz, 0, 20)
-    const slotOf = id => critterLines('Wrangler').findIndex(l => l.includes(id))
-    const clickSlot = async slot => { const f = me.chatLog.length; await openBunkhouse(me, hut); await me.clickWindow(slot, 0, 0); await sleep(900); await closeMenu(me); return me.chatLog.slice(f).join(' | ') }
+    const slotOf = id => mobbitLines('Wrangler').findIndex(l => l.includes(id))
+    const clickSlot = async slot => { const f = me.chatLog.length; await openWayhaven(me, hut); await me.clickWindow(slot, 0, 0); await sleep(900); await closeMenu(me); return me.chatLog.slice(f).join(' | ') }
     // an older chicken going out is not it
-    const oldId = critterLines('Wrangler').map(l => l.split(' ')[1]).find(id => id !== newId)
+    const oldId = mobbitLines('Wrangler').map(l => l.split(' ')[1]).find(id => id !== newId)
     await clickSlot(slotOf(oldId))
     await sleep(2500)
     check('sending out an older Mobbit is not it', await ph('Wrangler', 'roundup_sent') === 'false' && await ph('Wrangler', 'roundup_ready') === 'false' && await active('Wrangler', 'roundupSend'))
@@ -2019,7 +2020,7 @@ if (want('season1')) {
     const sentSay = await clickSlot(slotOf(newId))
     check('the new chicken goes out from the Wayhaven', /out with you/.test(sentSay), sentSay)
     check('that moves the finale to step 3', await wait(async () => await journaled('Wrangler', 'roundup_3')) && !(await active('Wrangler', 'roundupSend')) && !(await active('Wrangler', 'roundupSendHint')) && !(await journaled('Wrangler', 'roundup_tip_send')) && said(me, /Step 3 of 3\. Bring your new Mobbit to Juniper\./, cf), await list('Wrangler', 'objective'))
-    check('MobSquad says it is ready', await ph('Wrangler', 'roundup_ready') === 'true')
+    check('Mobbits says it is ready', await ph('Wrangler', 'roundup_ready') === 'true')
     await clickSlot(slotOf(newId)) // call it back
     check('called back, it is not ready', await ph('Wrangler', 'roundup_ready') === 'false' && await ph('Wrangler', 'roundup_sent') === 'true')
     t1 = await talk(me, 'Wrangler', 'Thanks, Ranger!')
@@ -2032,13 +2033,13 @@ if (want('season1')) {
     console.log('    sending out and bringing it to Juniper skipped on ' + MC + ', where the bots can\'t use the Wayhaven; the finishing actions are run by command')
     check('coaxed but not sent: not ready, and the Ranger pays nothing', await ph('Wrangler', 'roundup_ready') === 'false' && /Now send your new Mobbit out/.test(await talk(me, 'Wrangler', 'Thanks, Ranger!')) && foxes() === 0)
     await s.ask('clear Wrangler', 200)
-    for (const a of ['roundupFinish', 'roundupKeep']) await s.ask(`betonquest action Wrangler mobsquad>${a}`, 1200)
+    for (const a of ['roundupFinish', 'roundupKeep']) await s.ask(`betonquest action Wrangler mobbits>${a}`, 1200)
   }
   check('season1_done is set', await wait(() => tagged('Wrangler', 'season1_done')))
   check('the Season reward: one mail-carrier fox', await wait(async () => foxes() === 1) && said(me, /Season 1 is done! A mail fox waits in your Wayhaven\./), file('Wrangler'))
   check('the finale\'s keepsake and two vittles', await journaled('Wrangler', 'roundup_keep') && await journaled('Wrangler', 'roundup_done') && await wait(async () => await vittles('Wrangler') === 2) && said(me, /You lit the first wind\. Here are two vittles\./), String(await vittles('Wrangler')))
-  check('no step is left running or in the journal', !(await list('Wrangler', 'objective')).includes('mobsquad>roundup') && !(await journaled('Wrangler', 'roundup_1')) && !(await journaled('Wrangler', 'roundup_2')) && !(await journaled('Wrangler', 'roundup_3')))
-  check('MobSquad stops watching', await wait(async () => !/^roundup/m.test(file('Wrangler'))), file('Wrangler'))
+  check('no step is left running or in the journal', !(await list('Wrangler', 'objective')).includes('mobbits>roundup') && !(await journaled('Wrangler', 'roundup_1')) && !(await journaled('Wrangler', 'roundup_2')) && !(await journaled('Wrangler', 'roundup_3')))
+  check('Mobbits stops watching', await wait(async () => !/^roundup/m.test(file('Wrangler'))), file('Wrangler'))
   t1 = await talk(me, 'Wrangler')
   check('then the Ranger says more is coming', /Season 1 is done! More adventures are coming soon\./.test(t1), t1)
   await talk(me, 'Wrangler')
@@ -2047,7 +2048,7 @@ if (want('season1')) {
 }
 
 // ---------- LevelledMobs (K-audit, 2026-11-28) ----------
-// Needs MS_TEST_LM=1 and runs with only=bunkhouse,levelledmobs. LevelledMobs' default rules level every mob, tamed or
+// Needs MB_TEST_LM=1 and runs with only=wayhaven,levelledmobs. LevelledMobs' default rules level every mob, tamed or
 // named, so this proves it really levels a wild mob here, then that a Mobbit sent out is left alone: no level, no extra
 // health. Sending out needs the Wayhaven menu, so on 26.3 only the wild-mob half runs.
 if (want('levelledmobs')) {
@@ -2064,29 +2065,76 @@ if (want('levelledmobs')) {
   check('without giving the zombie a real name, so coaxing and fights still treat it as wild', /no element|Found no/i.test(wildName), wildName)
   await s.ask('kill @e[tag=lmwild]', 300)
   if (MENU) {
-    await s.ask('mobsquad xp Wrangler 20000', 400)
-    await s.ask('mobsquad give Wrangler creeper', 400)
+    await s.ask('mobbits xp Wrangler 20000', 400)
+    await s.ask('mobbits give Wrangler creeper', 400)
     await s.ask('clear Wrangler', 200)
     await stand(me, 'Wrangler', X, Z, 0, 20)
-    const w = await openBunkhouse(me, vault)
+    const w = await openWayhaven(me, vault)
     let slot = -1
     for (let i = 0; i < 45; i++) if (egg(w, i) === 'creeper_spawn_egg') { slot = i; break }
     const from = me.chatLog.length
     if (slot >= 0) await me.clickWindow(slot, 0, 0)
     check('a creeper Mobbit goes out', slot >= 0 && await waitSaid(me, /out with you/, 4000, from), me.chatLog.slice(from).join(' | '))
     await closeMenu(me)
-    const critter = '@e[type=creeper,limit=1,sort=nearest,x=' + X + ',y=' + Y + ',z=' + Z + ']'
+    const mobbit = '@e[type=creeper,limit=1,sort=nearest,x=' + X + ',y=' + Y + ',z=' + Z + ']'
     await sleep(7000) // longer than LevelledMobs' 6-second recheck, so a late levelling would show
-    check('the Mobbit carries the opt-out key', (await s.ask(`data get entity ${critter} BukkitValues`, 400)).join(' ').includes('levelledmobs:nolevel'))
-    check('LevelledMobs gave the Mobbit no level', !(await lmLevel(critter)))
-    const hp = (await s.ask(`attribute ${critter} minecraft:max_health get`, 400)).join(' ')
+    check('the Mobbit carries the opt-out key', (await s.ask(`data get entity ${mobbit} BukkitValues`, 400)).join(' ').includes('levelledmobs:nolevel'))
+    check('LevelledMobs gave the Mobbit no level', !(await lmLevel(mobbit)))
+    const hp = (await s.ask(`attribute ${mobbit} minecraft:max_health get`, 400)).join(' ')
     check('its max health is a level 1 creeper\'s own 20', /is 20(\.0+)?\b/.test(hp), hp)
-    check('it keeps its own name', (await s.ask(`data get entity ${critter} CustomName`, 400)).join(' ').includes('Creeper'))
+    check('it keeps its own name', (await s.ask(`data get entity ${mobbit} CustomName`, 400)).join(' ').includes('Creeper'))
   } else console.log('    sending a Mobbit out skipped on ' + MC + ', where the bots can\'t use the Wayhaven')
 }
 
+// ---------- upgrading from 0.13.x (D461) ----------
+// Before 0.14.0 the plugin had another name, and Paper names a plugin's keys after it. Dinnerbells, vittles and speedy
+// eggs a player already has, and a stray Mobbit from back then, carry the old keys. They have to keep working, and a
+// player's items get the new keys when they join. It's all console commands and joining, so it runs on every version.
+if (want('upgrade')) {
+  section('Upgrading from 0.13.x')
+  const old = k => `{PublicBukkitValues:{"mobsquad:${k}"`
+  const ph = async what => ((await s.ask(`papi parse Wrangler %mobbits_${what}%`, 600)).find(l => /^(true|false)$/.test(l.trim())) || '').trim()
+  await s.ask('clear Wrangler', 200)
+  await s.ask(`item replace entity Wrangler weapon.mainhand with minecraft:warped_fungus_on_a_stick[custom_data=${old('dinnerbell')}:1b}}]`, 300)
+  await s.ask(`item replace entity Wrangler hotbar.1 with minecraft:pumpkin_pie[custom_data=${old('vittles')}:1b}}] 3`, 300)
+  await s.ask(`item replace entity Wrangler enderchest.0 with minecraft:egg[custom_data=${old('speedy')}:1}}]`, 300)
+  const before = (await s.ask('data get entity Wrangler Inventory', 500)).join(' ')
+  check('the old items are set up with the old keys', before.includes('mobsquad:dinnerbell') && before.includes('mobsquad:vittles'), before.slice(0, 400))
+  check('a dinnerbell from 0.13.x still counts as a dinnerbell', await ph('holding_bell') === 'true')
+  await s.ask('kick Wrangler', 300); await quit(me); await sleep(4500)
+  // GriefPrevention makes a player who's new to the server wait a minute before logging in again, so a refused rejoin waits once
+  try { me = await bot('Wrangler', { physics: PHYSICS }) } catch { await sleep(61000); me = await bot('Wrangler', { physics: PHYSICS }) }
+  await sleep(1500)
+  const inv = (await s.ask('data get entity Wrangler Inventory', 500)).join(' ')
+  const ender = (await s.ask('data get entity Wrangler EnderItems', 500)).join(' ')
+  check('joining gives the dinnerbell and the vittles the new keys', inv.includes('mobbits:dinnerbell') && inv.includes('mobbits:vittles') && !inv.includes('mobsquad:'), inv.slice(0, 400))
+  check('and the speedy egg in the ender chest', ender.includes('mobbits:speedy') && !ender.includes('mobsquad:'), ender.slice(0, 400))
+  check('the three vittles are still three', (((await s.ask('clear Wrangler minecraft:pumpkin_pie 0', 500)).join(' ').match(/Found (\d+) matching/) || [])[1]) === '3')
+  check('the rewritten dinnerbell still counts', await ph('holding_bell') === 'true')
+  await s.ask('clear Wrangler', 200)
+  await s.ask('item replace entity Wrangler enderchest.0 with minecraft:air', 200)
+
+  // a stray from 0.13.x, saved in a chunk, is removed when the chunk loads again; a plain chicken beside it stays
+  const far = new Vec3(X + 1600, Y, Z + 1600), farAt = `${far.x} ${far.y} ${far.z}`
+  const run = async (cmd, ms = 400) => (await s.ask(cmd, ms)).join(' ')
+  await s.ask(`forceload add ${far.x} ${far.z}`, 1500)
+  await until(async () => /passed/.test(await run(`execute if loaded ${farAt}`, 300)), 20000, 300)
+  await s.ask(`summon chicken ${farAt} {Tags:["oldstray"],PersistenceRequired:1b,BukkitValues:{"mobsquad:critter":"00000000-0000-0000-0000-000000000001"}}`, 400)
+  await s.ask(`summon chicken ${farAt} {Tags:["plainchicken"],PersistenceRequired:1b}`, 400)
+  check('the old stray and a plain chicken are there', await s.count('@e[tag=oldstray]') === 1 && await s.count('@e[tag=plainchicken]') === 1)
+  await s.ask(`forceload remove ${far.x} ${far.z}`, 500)
+  check('their chunk unloads', await until(async () => /failed/.test(await run(`execute if loaded ${farAt}`, 300)), 60000, 1000))
+  await s.ask(`forceload add ${far.x} ${far.z}`, 1500)
+  await until(async () => await s.count('@e[tag=plainchicken]') === 1, 20000, 500)
+  await sleep(1000)
+  check('when it loads again the plain chicken is back', await s.count('@e[tag=plainchicken]') === 1)
+  check('and the stray from 0.13.x is gone', await s.count('@e[tag=oldstray]') === 0)
+  await s.ask('kill @e[tag=plainchicken]', 300)
+  await s.ask(`forceload remove ${far.x} ${far.z}`, 300)
+}
+
 const errors = s.exceptions()
-check('no MobSquad errors in the log', errors.length === 0, errors.slice(0, 5).join('\n'))
+check('no Mobbits errors in the log', errors.length === 0, errors.slice(0, 5).join('\n'))
 await quit(me); await quit(other)
 await s.stop()
 process.exit(summary() ? 1 : 0)

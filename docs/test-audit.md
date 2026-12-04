@@ -2,6 +2,21 @@
 
 Kept by this repo's owning session, per `~/Code/CLAUDE.md`, "Test self-audits". Newest first.
 
+## 2026-12-04: the rename to Mobbits (D461, D463, 0.14.0)
+
+| Promise | Test |
+| --- | --- |
+| No old name survives in code, resources, paths, commands, permissions or placeholders | unit `WordsTest.noCodeOrResourceKeepsAnOldName` (every file and path under `src/main`), with two exceptions it names; bot suite drives only `/mobbits`, `%mobbits_...%` and `mobbits>` |
+| The only old words left are the ones saved data needs | unit `WordsTest.theTwoOldWordsAreTheOnesSavedDataUses` |
+| 0.13.x player files still read | unit `ModelTest` and `CoatTest` read `critter` lines; the bot suite reads the files it writes |
+| Marked Wayhavens from 0.13.x stay marked; a change moves them to the new key; reading writes nothing | unit `WayhavensTest` (4) |
+| 0.13.x dinnerbells, vittles and speedy eggs keep working and move to the new keys | unit `OldKeysTest` (4); bot suite `upgrade` section gives a player items with the old keys, checks the dinnerbell placeholder, rejoins and reads the inventory and ender chest |
+| A 0.13.x Mobbit left in the world is cleared when its chunk loads, and a plain mob beside it isn't | bot suite `upgrade` section |
+| The API is version 3 | unit `ApiTest` |
+| The live quest package's ids survive the rename | unit `Season1Test` compares the 0.12.0 package through the rename; bot `season1` installs it with the ids renamed |
+
+Gaps skipped: players' stored BetonQuest progress under the old package name. BetonQuest owns that data, and moving it belongs in the install rehearsal on a server copy (plan step 6).
+
 ## 2026-12-04: the Mobbit, Wayhaven and Mobdex words (D456, D457)
 
 | Promise | Test |

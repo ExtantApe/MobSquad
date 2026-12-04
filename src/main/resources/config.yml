@@ -1,6 +1,6 @@
-# MobSquad: coax mobs into Mobbits that follow you.
+# Mobbits: coax mobs into Mobbits that follow you.
 
-# Worlds where MobSquad is off, by folder name: no coaxing, and Mobbits can't be sent out there. An adventure world
+# Worlds where Mobbits is off, by folder name: no coaxing, and Mobbits can't be sent out there. An adventure world
 # can be listed here.
 disabled-worlds: []
 
@@ -22,18 +22,18 @@ spirit-coats:
 
 # Quest chapters (0.9.0, with the BetonQuest chapters in 0.10.0). How a player's tiers open:
 #   level   Wranglin' level only (how it worked before quests).
-#   either  the level, or sooner when a quest runs /mobsquad unlock <player> <tier>. The default. Without a quest plugin
+#   either  the level, or sooner when a quest runs /mobbits unlock <player> <tier>. The default. Without a quest plugin
 #           this is the same as level, so nothing is lost if BetonQuest isn't installed.
 #   quest   only a quest opens Holler, Yonder and Backcountry. Yard is always open.
-# The chapters for BetonQuest are copied to plugins/MobSquad/quests/mobsquad/ the first time MobSquad starts; the README
+# The chapters for BetonQuest are copied to plugins/Mobbits/quests/mobbits/ the first time Mobbits starts; the README
 # says how to install them. Quests (BetonQuest's command action, or any quest plugin) can also run
-# /mobsquad page <player> <critter> to open a journal page, and with PlaceholderAPI check %mobsquad_level%,
-# %mobsquad_tier_yonder%, %mobsquad_has_fox% and the others listed in the README.
+# /mobbits page <player> <mobbit> to open a journal page, and with PlaceholderAPI check %mobbits_level%,
+# %mobbits_tier_yonder%, %mobbits_has_fox% and the others listed in the README.
 quests:
   tier-unlock: either
   # BetonQuest's conversations are answered by clicking, but a player can still type, and BetonQuest sends what they type to
-  # everyone. MobSquad holds back what a player types (a bare number still answers the conversation) and tells them to click,
+  # everyone. Mobbits holds back what a player types (a bare number still answers the conversation) and tells them to click,
   # unless this PlaceholderAPI value says a clear false for them. A missing BetonQuest expansion, or a value that doesn't resolve,
   # holds chat for everyone and logs one warning. The default asks BetonQuest whether the player is talking to the Ranger.
   # Empty turns it off. Only used when PlaceholderAPI and BetonQuest are installed.
-  hold-chat-when: '%betonquest_mobsquad:condition.inTalk%'
+  hold-chat-when: '%betonquest_mobbits:condition.inTalk%'

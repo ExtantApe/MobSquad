@@ -33,4 +33,4 @@ jobs:
       - name: Attach the jar to a GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" build/libs/MobSquad-*.jar --title "MobSquad $GITHUB_REF_NAME" --notes "See CHANGELOG.md."
+        run: gh release create "$GITHUB_REF_NAME" build/libs/Mobbits-*.jar --title "Mobbits $GITHUB_REF_NAME" --notes "See CHANGELOG.md."
