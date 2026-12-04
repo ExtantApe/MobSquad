@@ -2,6 +2,17 @@
 
 Kept by this repo's owning session, per `~/Code/CLAUDE.md`, "Test self-audits". Newest first.
 
+## 2026-12-04: the Mobbit, Wayhaven and Mobdex words (D456, D457)
+
+| Promise | Test |
+| --- | --- |
+| Players see the new words in chat, menus, lore and admin replies | unit `WordsTest.noJavaStringShowsAnOldWord` (scans every string in `src/main/java`, skipping the id literals) |
+| The shipped quest package, books, plugin description and config comments use the new words | unit `WordsTest.noResourceAPlayerOrAdminReadsShowsAnOldWord` |
+| Live chapters keep every id, tag and step; only the words changed | unit `everythingTheLiveChaptersHadIsStillThereWordForWord`, now comparing old lines through the word swap |
+| Commands, placeholders and data lines keep their old ids | bot suite still drives `/mobsquad bunkhouse`, `%mobsquad_critters%` and `critter` data lines; not run for this change |
+
+Gap kept: the bot suite's string checks were updated by hand and haven't run. Skipped as overkill: a test per menu line, since the scan covers every literal.
+
 ## 2026-11-27: Season 1 and the console Bunkhouse commands (0.13.0)
 
 | Promise | Test |

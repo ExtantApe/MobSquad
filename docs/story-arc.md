@@ -6,7 +6,7 @@ Related decisions: D284 (players don't type commands, `ops/decisions/games.md`) 
 
 ## 1. Pitch
 
-Ranger Juniper's trails have been quiet since the Ten Winds went to sleep. Each wind once blew a spirit coat onto a critter's back, one color at a time. Lately fog has rolled into the magic worlds and some coats have gone gray. Juniper needs wranglers to follow the old wind-trails through the same Holler, Yonder and Backcountry as before, find where each wind is napping, and wake it with the right kind of trouble: a lit signal fire, a sign-post built by hand, a good scrap with hostile mobs, or a long walk to a far meadow. Every path ends in the meadow, where the whole herd comes home. A fox who is sure he is the Winds' mail carrier comes along for the ride.
+Ranger Juniper's trails have been quiet since the Ten Winds went to sleep. Each wind once blew a spirit coat onto a Mobbit's back, one color at a time. Lately fog has rolled into the magic worlds and some coats have gone gray. Juniper needs wranglers to follow the old wind-trails through the same Holler, Yonder and Backcountry as before, find where each wind is napping, and wake it with the right kind of trouble: a lit signal fire, a sign-post built by hand, a good scrap with hostile mobs, or a long walk to a far meadow. Every path ends in the meadow, where the whole herd comes home. A fox who is sure he is the Winds' mail carrier comes along for the ride.
 
 ## 2. The existing three chapters
 
@@ -31,14 +31,14 @@ Shared spots: the wind-signs, landmarks and meadow sit in the world, and in `nin
 - **Reward:** the Ranger's trail book, with a sketch of the nine winds. The book has no coordinates and isn't a map item.
 
 **5. The Ten Winds** (magic world, after Yonder)
-- **Goal:** walk into three wind-rings in the magic world. Each ring wakes for a wrangler who owns a critter at the right level.
+- **Goal:** walk into three wind-rings in the magic world. Each ring wakes for a wrangler who owns a Mobbit at the right level.
 - **Where:** `magic` for adults, `ninos_magic` for kids. Each world has its own rings. No kid is sent to the adult world.
-- **Tie-in:** three gates, one per coat. Ring one needs a critter at level 10 (Ember), ring two at 20 (Marigold), ring three at 30 (Sunbeam). The gates read `%mobsquad_best_<critter>%`, which checks what the player owns, not whether a critter is out, so no coated critter has to be visible for a ring to open.
+- **Tie-in:** three gates, one per coat. Ring one needs a Mobbit at level 10 (Ember), ring two at 20 (Marigold), ring three at 30 (Sunbeam). The gates read `%mobsquad_best_<critter>%`, which checks what the player owns, not whether a Mobbit is out, so no coated Mobbit has to be visible for a ring to open.
 - **Reward:** each wind lights one journal line: the coat's name and a line from the wind. No items with power.
 - **Effects:** the ring lighting and the wind waking are sent only to that player. Nothing is broadcast, and there are no world particles other players can see.
 
 **6. Holding the Line** (survival world, after Backcountry)
-- **Goal:** help the Ranger's watch by beating hostile mobs with a critter out.
+- **Goal:** help the Ranger's watch by beating hostile mobs with a Mobbit out.
   - Adults: 15 hostile mobs, at dusk or night.
   - Kids: 8 hostile mobs, any time of day, and the chapter is optional. Kids who skip it still get the Ranger's praise at the end of the arc, so nothing is locked.
 - **How it counts:** a BetonQuest kill objective, counting hostile mob types only. Not the vanilla total-mob-kills statistic, which counts everything.
@@ -53,7 +53,7 @@ Shared spots: the wind-signs, landmarks and meadow sit in the world, and in `nin
 - **Reward:** a meadow book with no coordinates. The meadow sign says "the wrangler", never a name.
 
 **8. The Herd Comes Home** (finale, survival meadow)
-- **Goal:** ring the dinnerbell in the meadow. The ringer's own critters head home, and the winds wake one at a time for that player.
+- **Goal:** ring the dinnerbell in the meadow. The ringer's own Mobbits head home, and the winds wake one at a time for that player.
 - **Where:** the meadow in the player's own survival world. Nothing needs a visit to another group's world.
 - **Tie-in:** needs the three tier chapters and at least two of the new chapters (journal tags only, no levels).
 - **Reward:** a finale book from Ranger Juniper with a line for each finished chapter, and a journal entry "The Ten Winds are awake."
@@ -73,7 +73,7 @@ Kid or adult fails closed. The adult version shows only when a player is positiv
 | Builder | Build count (verify BetonQuest can read a placed-block count; if not, the sign-post step is a fixed step) | Builders get the sign-post step and a line about the design. Goal: 40 blocks placed. |
 | Fighter | Hostile-mob kill objective, as in chapter 6 | Fighters get "Holding the Line" and a wind-line about the fight. Adults 15 kills, kids 8. |
 | Explorer | Landmark objectives (location) | Explorers get the Far Meadow and a trail-book line. Adults 4 landmarks, kids 3. |
-| Caretaker | Berries or seeds handed in at a post | Caretakers get the berries step in the Wind-Signs chapter and a line about the critter's mood. |
+| Caretaker | Berries or seeds handed in at a post | Caretakers get the berries step in the Wind-Signs chapter and a line about the Mobbit's mood. |
 | Level and coat | `%mobsquad_level%`, `%mobsquad_best_<critter>%` | Ring gates in chapter 5 only. Nothing else depends on level. |
 | Tier | `%mobsquad_tier_<tier>%` | Chapter 8 waits for the three tiers. A player with a tier by level still does its chapter. |
 | Chapters done | Journal tags (`*_done`) | Each chapter's text changes once the earlier ones are done. |
@@ -95,7 +95,7 @@ Each is a short NPC conversation (BetonQuest `tellraw` options), with the player
 - Wind-ring book: "Ember sleeps here. It likes a friend with a flame on its back."
 - Choices: "Wake it." or "Later, maybe."
 - Player: "Wake it." The light and the wind show only to this player. The journal gets: "Ember is awake."
-- Below level 10: "The ring is quiet. Ember wants a critter that has grown a little."
+- Below level 10: "The ring is quiet. Ember wants a Mobbit that has grown a little."
 
 **Builder (survival, Wind-Signs):**
 - Juniper: "This post needs a sturdy base and a good top. Your call!"
@@ -106,7 +106,7 @@ Each is a short NPC conversation (BetonQuest `tellraw` options), with the player
 - Juniper: "The night gets noisy. Our watch needs help holding the line."
 - Choices: "I'll hold it!" or "Show me the way first."
 - Player: "I'll hold it!"
-- Juniper: "Fifteen will do it. Stay near your critter and keep your wits."
+- Juniper: "Fifteen will do it. Stay near your Mobbit and keep your wits."
 
 **Explorer (survival, The Far Meadow, adult):**
 - Juniper: "Four landmarks show the way to the meadow. Want the trail book?"
@@ -115,7 +115,7 @@ Each is a short NPC conversation (BetonQuest `tellraw` options), with the player
 - Juniper: "Good! Look for a hill, a lake, a river and flowers."
 
 **Adult in a magic world (magic, The Ten Winds):**
-- Wind-ring book: "Ember sleeps here. It wakes for a critter with a flame at its back."
+- Wind-ring book: "Ember sleeps here. It wakes for a Mobbit with a flame at its back."
 - Choices: "Wake it." or "Check the other rings first."
 - Player: "Wake it." At level 10 the gate opens and the journal gets: "Ember is awake. Marigold is next."
 
@@ -139,8 +139,8 @@ Commands stay admin-only. The existing `/mobsquad unlock` and `page` lines run f
 - **No chat-based goals with other players.** No goal asks a player to say anything, and none asks them to find or meet a player.
 - **No goals that need visiting other groups' worlds.** Each kid's path stays in `ninos_survival`, `ninos_magic` and their own meadow. The adult `magic` world is never a required step for a kid.
 - **Nothing reveals other players' names or places.** The meadow sign says "the wrangler". Books carry no coordinates and no names. The journal shows only the player's own progress. MobSquad's placeholders name no one and give no place.
-- **Fixed spots and privacy.** Rings, posts and landmarks are fixed and known, so they can draw kids together with coated critters. Their effects go only to the player who triggers them.
-- **Glow in `ninos_magic`.** The 2026-11-22 decision is "same look everywhere". The outline shows through walls to anyone tracking a critter, and the new fixed rings mean a kid's coated critter can lead someone to a known spot. The recommendation is no-glow in `ninos_magic`. The rings don't need the glow, so either choice works.
+- **Fixed spots and privacy.** Rings, posts and landmarks are fixed and known, so they can draw kids together with coated Mobbits. Their effects go only to the player who triggers them.
+- **Glow in `ninos_magic`.** The 2026-11-22 decision is "same look everywhere". The outline shows through walls to anyone tracking a Mobbit, and the new fixed rings mean a kid's coated Mobbit can lead someone to a known spot. The recommendation is no-glow in `ninos_magic`. The rings don't need the glow, so either choice works.
 - **Kid-safe wording:** only the game's own mobs are scary, and nothing teases a player about their choices.
 
 ## 8. Systems
@@ -156,11 +156,11 @@ Commands stay admin-only. The existing `/mobsquad unlock` and `page` lines run f
 | 40 (Backcountry tier) | 15,210 |
 | 100 (Starlight) | 98,010 |
 
-A critter earns 2 experience a minute out, plus its kills (a zombie gives 20). Level 10 takes about 40 zombie kills, or about 7 hours out. Coat 1 is a couple of good evenings. Coat 10 is months, so it stays a long-term goal.
+A Mobbit earns 2 experience a minute out, plus its kills (a zombie gives 20). Level 10 takes about 40 zombie kills, or about 7 hours out. Coat 1 is a couple of good evenings. Coat 10 is months, so it stays a long-term goal.
 
 **Chapter length.** Each old chapter takes about 10 to 15 minutes; each new one about 15 to 25. The whole arc is about 2 hours for a new wrangler.
 
-**Rewards next to what MobSquad already gives.** MobSquad gives levels, tiers, critters, pages and coats. The arc adds story pages, journal lines and the Ranger's books. It adds no levels, no items with power, no early coats and nothing with trade value.
+**Rewards next to what MobSquad already gives.** MobSquad gives levels, tiers, Mobbits, pages and coats. The arc adds story pages, journal lines and the Ranger's books. It adds no levels, no items with power, no early coats and nothing with trade value.
 
 **Build estimate.**
 - **BetonQuest only:** conversations, journal, objectives, conditions and chapter tags. A few days to write and test, plus an admin building the rings, posts and landmarks in each world.
@@ -178,7 +178,7 @@ Each goes in its own question dialog, recommended option first.
 2. **Kids' rewards:** are the rewards the same for kids and adults?
    - The same books and pages (Recommended): nothing gives a kid an edge.
    - Kids get a plainer book with the same reward.
-3. **Glow in `ninos_magic`:** fixed rings draw kids with coated critters to known spots. Should the glow stay there?
+3. **Glow in `ninos_magic`:** fixed rings draw kids with coated Mobbits to known spots. Should the glow stay there?
    - Add `ninos_magic` to `spirit-coats.no-glow-worlds` (Recommended, kids first): a one-line config change. The rings don't need the glow.
    - Keep the glow as decided on 2026-11-22. The rings still work, because their gates read what a player owns, not what is out.
 4. **When the arc ships:** with the `either` tier default, or as a separate go?
@@ -189,7 +189,7 @@ Each goes in its own question dialog, recommended option first.
 
 - Kid or adult fails closed. Unknown, empty or unreadable gets the kid version. A player with no group gets the kid lines (a test).
 - Posts, landmarks and the meadow are shared spots, claim-protected. Rebuilt signs and visits are per player only.
-- The dinnerbell sends home only the ringer's own critters. Its availability without a command is unverified.
+- The dinnerbell sends home only the ringer's own Mobbits. Its availability without a command is unverified.
 - Ring lighting and wind effects go only to the triggering player. Nothing is broadcast.
 - Chapter 6 for kids: any time of day, 8 hostile kills, optional, gentler lines. Counted by hostile mob type with a kill objective, not the vanilla total. The adult 15 is used everywhere.
 - Glow question re-asked with the new fact (fixed rings draw kids to known spots). Recommendation: no-glow in `ninos_magic`.

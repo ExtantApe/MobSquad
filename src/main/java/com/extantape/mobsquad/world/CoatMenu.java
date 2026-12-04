@@ -1,5 +1,6 @@
 package com.extantape.mobsquad.world;
 
+import com.extantape.mobsquad.Words;
 import com.extantape.mobsquad.Squads;
 import com.extantape.mobsquad.model.CoatData;
 import com.extantape.mobsquad.model.Coats;
@@ -109,7 +110,7 @@ public final class CoatMenu implements Listener {
             if (auto) newest.editMeta(m -> m.setEnchantmentGlintOverride(true));
             inv.setItem(NEWEST_SLOT, newest);
         }
-        inv.setItem(BACK_SLOT, BunkhouseMenu.item(Material.ARROW, Component.text("Back to the Bunkhouse", NamedTextColor.GOLD), List.of()));
+        inv.setItem(BACK_SLOT, BunkhouseMenu.item(Material.ARROW, Component.text("Back to the " + Words.WAYHAVEN, NamedTextColor.GOLD), List.of()));
     }
 
     /** A dye that matches a coat's glow color, for the menu icon. The name beside it always says which coat it is. */

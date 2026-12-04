@@ -1,6 +1,6 @@
 # MobSquad quest text, for the owner's read
 
-Every line a player can see in Ranger Juniper's quests: MobSquad 0.10.0's three chapters (Holler, Yonder, Backcountry) and the Ten Winds chapters from 0.11.0 (D289). Generated from the quest files in this branch; kids get the lines marked for kids unless the server confirms they're an adult. Notes in italics say who sees a line; a line with no note is for everyone. The lines 0.13.0 adds for Season 1 aren't repeated here: they're in [season1-text.md](season1-text.md).
+Every line a player can see in Ranger Juniper's quests: MobSquad 0.10.0's three chapters (Holler, Yonder, Backcountry) and the Ten Winds chapters from 0.11.0 (D289). Generated from the quest files in this branch; kids get the lines marked for kids unless the server confirms they're an adult. Notes in italics say who sees a line; a line with no note is for everyone. The lines 0.13.0 adds for Season 1 aren't repeated here: they're in [season1-text.md](season1-text.md). On 2026-12-04 (D456, D457) the player words changed: critter became Mobbit and Bunkhouse became Wayhaven. The lines below use the new words; nothing else in them changed.
 
 ## Ranger Juniper talking
 
@@ -15,13 +15,13 @@ Every line a player can see in Ranger Juniper's quests: MobSquad 0.10.0's three 
   - Player can click: "Maybe later."
 - **Juniper:** "Still on the Yonder job? Check your journal. It says what to do next."
   - Player can click: "Thanks, Ranger!"
-- **Juniper:** "Yonder critters are shy, so we'll get ready slow and steady. A lit fire tells the winds you're coming. Read your journal for step one."
+- **Juniper:** "Yonder Mobbits are shy, so we'll get ready slow and steady. A lit fire tells the winds you're coming. Read your journal for step one."
 - **Juniper:** "You've done fine work in Yonder! Ready for the Backcountry? The Iron Golem guards the first wind-gate."
   - Player can click: "Yes, please!"
   - Player can click: "Maybe later."
 - **Juniper:** "Still on the Backcountry job? Check your journal. It says what to do next."
   - Player can click: "Thanks, Ranger!"
-- **Juniper:** "The Backcountry is big and wild, and so is its critter. Read your journal for step one."
+- **Juniper:** "The Backcountry is big and wild, and so is its Mobbit. Read your journal for step one."
 - **Juniper:** "You've opened the Holler, Yonder and the Backcountry. I'm proud of you, wrangler!"
 - **Juniper:** "Come see me whenever you like. The trails will wait."
 - **Juniper:** "Nice work! A wind-sign fell over. Want to stand it up?"
@@ -42,7 +42,7 @@ Every line a player can see in Ranger Juniper's quests: MobSquad 0.10.0's three 
   - Player can click: "Maybe later."
 - **Juniper:** "Still looking for wind-rings? Your journal says where."
   - Player can click: "Thanks, Ranger!"
-- **Juniper:** "Three rings, three winds. Each wakes for a critter that has grown."
+- **Juniper:** "Three rings, three winds. Each wakes for a Mobbit that has grown."
 - **Juniper:** "You're brave, wrangler. Want to help the Ranger's watch?" *(fighters)*
   - Player can click: "I'll help!"
   - Player can click: "Maybe later."
@@ -77,15 +77,15 @@ Every line a player can see in Ranger Juniper's quests: MobSquad 0.10.0's three 
 - Step 1 of 3. Pick six sweet berries from a berry bush.
 - Step 2 of 3. Break tall grass to gather four seeds.
 - Step 3 of 3. Craft a note block.
-- Chapter done! Holler critters are open to you. The first wind stirs.
+- Chapter done! Holler Mobbits are open to you. The first wind stirs.
 - Step 1 of 3. Craft four arrows.
 - Step 2 of 3. Craft a target block.
 - Step 3 of 3. Craft a campfire, to make a signal fire.
-- Chapter done! Yonder critters are open to you. The signal fire is lit.
+- Chapter done! Yonder Mobbits are open to you. The signal fire is lit.
 - Step 1 of 3. Pick a poppy.
 - Step 2 of 3. Smelt four iron ingots in a furnace.
 - Step 3 of 3. Craft a pair of shears.
-- Chapter done! Backcountry critters are open to you. The Iron Golem guards the first wind-gate.
+- Chapter done! Backcountry Mobbits are open to you. The Iron Golem guards the first wind-gate.
 - Wind-Signs. Read your journal for the first step.
 - Step 1 of 1. Place 40 stone blocks for the base.
 - Step 1 of 1. Place 40 plank blocks for the base.
@@ -124,22 +124,22 @@ Every line a player can see in Ranger Juniper's quests: MobSquad 0.10.0's three 
 - Ranger Juniper says foxes can't resist sweet berries. I'm picking six from the berry bushes.
 - Berries are in my pocket. Next, I'll gather four seeds by breaking tall grass. Chickens love seeds.
 - Seeds are in my pocket. Last, I'll craft a note block. An allay will want to hear a tune.
-- The first wind stirs! Juniper says nine more nap out there. The Holler is open, and the fox will carry the news. Its page is in my Bunkhouse journal.
-- Yonder critters are shy and want a steady hand. Juniper says a lit fire tells the winds I'm coming. First, I'll craft four arrows.
+- The first wind stirs! Juniper says nine more nap out there. The Holler is open, and the fox will carry the news. Its page is in my Wayhaven journal.
+- Yonder Mobbits are shy and want a steady hand. Juniper says a lit fire tells the winds I'm coming. First, I'll craft four arrows.
 - Arrows are ready. Now I'll craft a target block to aim at.
-- Last, I'll craft a campfire for the signal fire. Yonder critters like a calm place to sit and wait.
-- The signal fire is lit! Yonder is open to me now, and the creeper page is in my Bunkhouse journal.
+- Last, I'll craft a campfire for the signal fire. Yonder Mobbits like a calm place to sit and wait.
+- The signal fire is lit! Yonder is open to me now, and the creeper page is in my Wayhaven journal.
 - The Backcountry is wild and wide. Ranger Juniper says the Iron Golem likes a poppy. I'm picking one.
 - Poppy in hand. Next, I'll smelt four iron ingots in a furnace.
 - Iron is shiny! Last, I'll craft a pair of shears for the pumpkin face.
-- The Backcountry is open to me. The Iron Golem now guards the first wind-gate, and its page is in my Bunkhouse journal.
+- The Backcountry is open to me. The Iron Golem now guards the first wind-gate, and its page is in my Wayhaven journal.
 - A wind-sign fell over. I'm placing 40 stone blocks for a base. Solid as a boulder.
 - A wind-sign fell over. I'm placing 40 plank blocks for a base. Warm as a hearth.
 - Grumpy mobs bother the wind-signs. I'll chase off five of them.
 - The wind-sign's foxes love berries. I'm picking four.
 - Three wind-signs stand in the grass. I'll visit each one.
 - The wind-sign stands again. The wind-trail is open. Juniper gave me her trail book.
-- Three wind-rings sleep in the magic world. Each wakes for a critter that has grown enough.
+- Three wind-rings sleep in the magic world. Each wakes for a Mobbit that has grown enough.
 - Ember is awake. Marigold is next.
 - Marigold is awake. Sunbeam is next.
 - Sunbeam is awake.
@@ -173,9 +173,9 @@ Every line a player can see in Ranger Juniper's quests: MobSquad 0.10.0's three 
 
 ### The Ranger's Trail Book (by Ranger Juniper)
 
-Page 1: Ten winds sleep along the old trails. Long ago each one blew a spirit coat onto a critter's back, one color at a time.
+Page 1: Ten winds sleep along the old trails. Long ago each one blew a spirit coat onto a Mobbit's back, one color at a time.
 
-Page 2: The first wind has stirred. Nine more are napping. Each wakes for a wrangler who is kind to critters and patient on the trail.
+Page 2: The first wind has stirred. Nine more are napping. Each wakes for a wrangler who is kind to Mobbits and patient on the trail.
 
 Page 3: Look for the wind-signs. They stand where the grass is soft and the sky is wide. Be kind to them, and to each other.
 
@@ -183,7 +183,7 @@ Page 3: Look for the wind-signs. They stand where the grass is soft and the sky 
 
 Page 1: A bell hangs at the Ranger's watch. It rings when the night is long and a friend is near.
 
-Page 2: Hold the line, little wrangler. Keep your critter close. The dark is only dark, and the dawn is on its way.
+Page 2: Hold the line, little wrangler. Keep your Mobbit close. The dark is only dark, and the dawn is on its way.
 
 Page 3: Thank you for standing the watch. The Ranger sleeps easier tonight.
 

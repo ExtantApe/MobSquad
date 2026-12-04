@@ -201,7 +201,7 @@ public final class Squads {
             var look = coatData.coat(coat);
             p.sendMessage(Component.text(n.name() + " earned a spirit coat: ", NamedTextColor.GOLD)
                 .append(Component.text(look.name(), com.extantape.mobsquad.model.Coats.readable(look.color())))
-                .append(Component.text(settings.coatWorlds().isEmpty() ? ". Pick it in the Bunkhouse." : ". It shows in magic worlds. Pick it in the Bunkhouse.", NamedTextColor.GOLD)));
+                .append(Component.text(settings.coatWorlds().isEmpty() ? ". Pick it in the " + Words.WAYHAVEN + "." : ". It shows in magic worlds. Pick it in the " + Words.WAYHAVEN + ".", NamedTextColor.GOLD)));
         }
         p.playSound(p.getLocation(), org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 0.6f, 1.4f);
     }
@@ -267,7 +267,7 @@ public final class Squads {
         if (c == null) return;
         w.replace(c.tuckered(System.currentTimeMillis() + settings.recoveryMinutes() * 60_000L));
         save(w);
-        p.sendMessage(Component.text(c.name() + " is tuckered out and headed back to the Bunkhouse to rest.", NamedTextColor.YELLOW));
+        p.sendMessage(Component.text(c.name() + " is tuckered out and headed back to the " + Words.WAYHAVEN + " to rest.", NamedTextColor.YELLOW));
     }
 
     public void saveAll() {

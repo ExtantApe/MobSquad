@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **New words for players (D456, D457).** A critter is now a **Mobbit**, the Bunkhouse is a **Wayhaven** and the Critterbook is the **Mobdex**, in chat, menus, lore, admin replies, the Ranger's lines and books, `paper-plugin.yml`, the config comments and the README. The words live in `Words.java`, so another rename is one edit there plus the quest package and the docs.
+- **Nothing a server relies on changes.** The admin command is still `/mobsquad bunkhouse`, the argument is still `<critter>`, `%mobsquad_critters%` and the other placeholders keep their names, and so do permissions, config keys, BetonQuest ids, the player files and `critterbook.txt`. Marked Wayhavens stay marked.
+- **Upgrading:** MobSquad never overwrites the BetonQuest copy of `package.yml`, so a server keeps the old quest words until that file is replaced by hand (keep your Ranger lines and spots, as for 0.13.0).
+- Tested: unit tests (`./gradlew build`, 101 passing). A new `WordsTest` fails if a Java string or a shipped resource shows an old word, and the live-chapters test now allows exactly this word swap in old lines and nothing else. The bot suite's expected strings were updated but the suite wasn't run: no Paper server was started for this change. Not tested: any bot run on 26.1.2, 26.2 or 26.3; a real game client; a child reading the new words.
+
 ## 0.13.1
 
 - **LevelledMobs leaves critters alone.** LevelledMobs 4 levels every mob by default, named or tamed, so a critter sent out got its own level on top of MobSquad's growth: a level 1 creeper critter came out with 34 health where it should have 20, along with LevelledMobs' extra damage and speed and a second level in its nametag. Each critter is now marked with LevelledMobs' own opt-out key, `levelledmobs:nolevel`, before it enters the world, so LevelledMobs never touches it. Nothing changes without LevelledMobs, and no LevelledMobs setting is needed. Critters are never saved with the world, so there are no old levelled critters to fix.

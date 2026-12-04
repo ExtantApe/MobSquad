@@ -1,13 +1,13 @@
 # MobSquad quest chapters for BetonQuest. Season 1 is the Holler, Yonder and Backcountry chapters, which open the tiers,
-# and its finale, the Round-up at the Bunkhouse. The Ten Winds chapters (Wind-Signs, the Ten Winds, Holding the Line, the
+# and its finale, the Round-up at the Wayhaven. The Ten Winds chapters (Wind-Signs, the Ten Winds, Holding the Line, the
 # Far Meadow and the finale) are the story that follows, and stay hidden until an admin opens them.
 #
 # Season 1 is always on. Each of its four chapters gives a keepsake and two vittles; its finale also gives a fox. The
-# Round-up watches for a newly coaxed critter that has been sent out from a Bunkhouse (/mobsquad roundup from the console
+# Round-up watches for a newly coaxed Mobbit that has been sent out from a Wayhaven (/mobsquad roundup from the console
 # and three %mobsquad_roundup_...% placeholders).
 #
 # Finishing a tier chapter runs /mobsquad unlock and /mobsquad page from the console. The Ten Winds chapters never touch a
-# level, a tier or a critter; their rewards are journal lines and the Ranger's books (/mobsquad book from the console).
+# level, a tier or a Mobbit; their rewards are journal lines and the Ranger's books (/mobsquad book from the console).
 # Nobody types a command: the Ranger's conversation, the quest journal, standing at a spot and the dinnerbell do it all.
 #
 # Install: copy this folder into plugins/BetonQuest/QuestPackages/, set the Ranger's Citizens NPC number below, then run
@@ -153,27 +153,27 @@ actions:
   hollerStart: 'run ^tag add holler_started ^objective start hollerBerries ^journal add holler_1 ^givejournal ^notify &eStep 1 of 3. Pick six sweet berries from a berry bush. io:chat sound:entity.experience_orb.pickup'
   hollerStep2: 'run ^journal delete holler_1 ^journal add holler_2 ^objective start hollerSeeds ^notify &eStep 2 of 3. Break tall grass to gather four seeds. io:chat sound:entity.experience_orb.pickup'
   hollerStep3: 'run ^journal delete holler_2 ^journal add holler_3 ^objective start hollerNoteBlock ^notify &eStep 3 of 3. Craft a note block. io:chat sound:entity.experience_orb.pickup'
-  hollerFinish: 'run ^journal delete holler_3 ^journal add holler_done ^tag add holler_done ^command mobsquad unlock %player% holler ^command mobsquad page %player% fox ^notify &6Chapter done! Holler critters are open to you. The first wind stirs. io:chat sound:ui.toast.challenge_complete'
+  hollerFinish: 'run ^journal delete holler_3 ^journal add holler_done ^tag add holler_done ^command mobsquad unlock %player% holler ^command mobsquad page %player% fox ^notify &6Chapter done! Holler Mobbits are open to you. The first wind stirs. io:chat sound:ui.toast.challenge_complete'
   yonderStart: 'run ^tag add yonder_started ^objective start yonderArrows ^journal add yonder_1 ^givejournal ^notify &eStep 1 of 3. Craft four arrows. io:chat sound:entity.experience_orb.pickup'
   yonderStep2: 'run ^journal delete yonder_1 ^journal add yonder_2 ^objective start yonderTarget ^notify &eStep 2 of 3. Craft a target block. io:chat sound:entity.experience_orb.pickup'
   yonderStep3: 'run ^journal delete yonder_2 ^journal add yonder_3 ^objective start yonderCampfire ^notify &eStep 3 of 3. Craft a campfire, to make a signal fire. io:chat sound:entity.experience_orb.pickup'
-  yonderFinish: 'run ^journal delete yonder_3 ^journal add yonder_done ^tag add yonder_done ^command mobsquad unlock %player% yonder ^command mobsquad page %player% creeper ^notify &6Chapter done! Yonder critters are open to you. The signal fire is lit. io:chat sound:ui.toast.challenge_complete'
+  yonderFinish: 'run ^journal delete yonder_3 ^journal add yonder_done ^tag add yonder_done ^command mobsquad unlock %player% yonder ^command mobsquad page %player% creeper ^notify &6Chapter done! Yonder Mobbits are open to you. The signal fire is lit. io:chat sound:ui.toast.challenge_complete'
   backcountryStart: 'run ^tag add backcountry_started ^objective start backcountryPoppy ^journal add backcountry_1 ^givejournal ^notify &eStep 1 of 3. Pick a poppy. io:chat sound:entity.experience_orb.pickup'
   backcountryStep2: 'run ^journal delete backcountry_1 ^journal add backcountry_2 ^objective start backcountryIron ^notify &eStep 2 of 3. Smelt four iron ingots in a furnace. io:chat sound:entity.experience_orb.pickup'
   backcountryStep3: 'run ^journal delete backcountry_2 ^journal add backcountry_3 ^objective start backcountryShears ^notify &eStep 3 of 3. Craft a pair of shears. io:chat sound:entity.experience_orb.pickup'
-  backcountryFinish: 'run ^journal delete backcountry_3 ^journal add backcountry_done ^tag add backcountry_done ^command mobsquad unlock %player% backcountry ^command mobsquad page %player% iron_golem ^notify &6Chapter done! Backcountry critters are open to you. The Iron Golem guards the first wind-gate. io:chat sound:ui.toast.challenge_complete'
+  backcountryFinish: 'run ^journal delete backcountry_3 ^journal add backcountry_done ^tag add backcountry_done ^command mobsquad unlock %player% backcountry ^command mobsquad page %player% iron_golem ^notify &6Chapter done! Backcountry Mobbits are open to you. The Iron Golem guards the first wind-gate. io:chat sound:ui.toast.challenge_complete'
   hollerKeep: 'run ^journal add holler_keep ^command mobsquad vittles %player% 2 ^notify &eYou kept the fox''s message. Here are two vittles. io:chat sound:entity.item.pickup'
   yonderKeep: 'run ^journal add yonder_keep ^command mobsquad vittles %player% 2 ^notify &eYou kept the signal fire. Here are two vittles. io:chat sound:entity.item.pickup'
   backcountryKeep: 'run ^journal add backcountry_keep ^command mobsquad vittles %player% 2 ^notify &eYou kept the gate-guard''s poppy. Here are two vittles. io:chat sound:entity.item.pickup'
-  roundupStart: 'run ^tag add roundup_started ^journal add roundup_1 ^givejournal ^command mobsquad roundup %player% start ^objective start roundupCoax ^objective start roundupCoaxHint ^notify &eStep 1 of 3. Coax a new critter. io:chat sound:entity.experience_orb.pickup'
+  roundupStart: 'run ^tag add roundup_started ^journal add roundup_1 ^givejournal ^command mobsquad roundup %player% start ^objective start roundupCoax ^objective start roundupCoaxHint ^notify &eStep 1 of 3. Coax a new Mobbit. io:chat sound:entity.experience_orb.pickup'
   roundupRearm: 'run ^command mobsquad roundup %player% start'
-  roundupStep2: 'run ^objective delete roundupCoaxHint ^journal delete roundup_1 ^journal delete roundup_tip_coax ^journal add roundup_2 ^objective start roundupSend ^objective start roundupSendHint ^notify &eStep 2 of 3. Send it out from a Bunkhouse. io:chat sound:entity.experience_orb.pickup'
-  roundupStep3: 'run ^objective delete roundupSendHint ^journal delete roundup_2 ^journal delete roundup_tip_send ^journal add roundup_3 ^notify &eStep 3 of 3. Bring your new critter to Juniper. io:chat sound:entity.experience_orb.pickup'
+  roundupStep2: 'run ^objective delete roundupCoaxHint ^journal delete roundup_1 ^journal delete roundup_tip_coax ^journal add roundup_2 ^objective start roundupSend ^objective start roundupSendHint ^notify &eStep 2 of 3. Send it out from a Wayhaven. io:chat sound:entity.experience_orb.pickup'
+  roundupStep3: 'run ^objective delete roundupSendHint ^journal delete roundup_2 ^journal delete roundup_tip_send ^journal add roundup_3 ^notify &eStep 3 of 3. Bring your new Mobbit to Juniper. io:chat sound:entity.experience_orb.pickup'
   roundupCoaxTip: 'if roundupCoaxed nop else roundupCoaxTipGive'
   roundupCoaxTipGive: 'run ^journal add roundup_tip_coax ^notify &eJuniper left a tip in your journal. io:chat sound:entity.experience_orb.pickup'
   roundupSendTip: 'if roundupSent nop else roundupSendTipGive'
   roundupSendTipGive: 'run ^journal add roundup_tip_send ^notify &eJuniper left a tip in your journal. io:chat sound:entity.experience_orb.pickup'
-  roundupFinish: 'run ^tag add season1_done ^objective delete roundupCoax ^objective delete roundupSend ^objective delete roundupCoaxHint ^objective delete roundupSendHint ^journal delete roundup_1 ^journal delete roundup_2 ^journal delete roundup_3 ^journal delete roundup_tip_coax ^journal delete roundup_tip_send ^journal add roundup_done ^command mobsquad roundup %player% stop ^command mobsquad give %player% fox ^notify &6Season 1 is done! A mail fox waits in your Bunkhouse. io:chat sound:ui.toast.challenge_complete'
+  roundupFinish: 'run ^tag add season1_done ^objective delete roundupCoax ^objective delete roundupSend ^objective delete roundupCoaxHint ^objective delete roundupSendHint ^journal delete roundup_1 ^journal delete roundup_2 ^journal delete roundup_3 ^journal delete roundup_tip_coax ^journal delete roundup_tip_send ^journal add roundup_done ^command mobsquad roundup %player% stop ^command mobsquad give %player% fox ^notify &6Season 1 is done! A mail fox waits in your Wayhaven. io:chat sound:ui.toast.challenge_complete'
   roundupKeep: 'run ^journal add roundup_keep ^command mobsquad vittles %player% 2 ^notify &eYou lit the first wind. Here are two vittles. io:chat sound:entity.item.pickup'
   season2OpenOn: 'globaltag add season2_open'
   season2OpenOff: 'globaltag del season2_open'
@@ -291,24 +291,24 @@ journal:
   holler_1: '&0Ranger Juniper says foxes can''t resist sweet berries. I''m picking six from the berry bushes.'
   holler_2: '&0Berries are in my pocket. Next, I''ll gather four seeds by breaking tall grass. Chickens love seeds.'
   holler_3: '&0Seeds are in my pocket. Last, I''ll craft a note block. An allay will want to hear a tune.'
-  holler_done: '&0The first wind stirs! Juniper says nine more nap out there. The Holler is open, and the fox will carry the news. Its page is in my Bunkhouse journal.'
-  yonder_1: '&0Yonder critters are shy and want a steady hand. Juniper says a lit fire tells the winds I''m coming. First, I''ll craft four arrows.'
+  holler_done: '&0The first wind stirs! Juniper says nine more nap out there. The Holler is open, and the fox will carry the news. Its page is in my Wayhaven journal.'
+  yonder_1: '&0Yonder Mobbits are shy and want a steady hand. Juniper says a lit fire tells the winds I''m coming. First, I''ll craft four arrows.'
   yonder_2: '&0Arrows are ready. Now I''ll craft a target block to aim at.'
-  yonder_3: '&0Last, I''ll craft a campfire for the signal fire. Yonder critters like a calm place to sit and wait.'
-  yonder_done: '&0The signal fire is lit! Yonder is open to me now, and the creeper page is in my Bunkhouse journal.'
+  yonder_3: '&0Last, I''ll craft a campfire for the signal fire. Yonder Mobbits like a calm place to sit and wait.'
+  yonder_done: '&0The signal fire is lit! Yonder is open to me now, and the creeper page is in my Wayhaven journal.'
   backcountry_1: '&0The Backcountry is wild and wide. Ranger Juniper says the Iron Golem likes a poppy. I''m picking one.'
   backcountry_2: '&0Poppy in hand. Next, I''ll smelt four iron ingots in a furnace.'
   backcountry_3: '&0Iron is shiny! Last, I''ll craft a pair of shears for the pumpkin face.'
-  backcountry_done: '&0The Backcountry is open to me. The Iron Golem now guards the first wind-gate, and its page is in my Bunkhouse journal.'
+  backcountry_done: '&0The Backcountry is open to me. The Iron Golem now guards the first wind-gate, and its page is in my Wayhaven journal.'
   holler_keep: '&0Keepsake from the Holler. The fox''s message.'
   yonder_keep: '&0Keepsake from Yonder. The signal fire.'
   backcountry_keep: '&0Keepsake from the Backcountry. The gate-guard''s poppy.'
-  roundup_1: '&0The Round-up begins. I''ll coax a new critter.'
-  roundup_2: '&0I coaxed one! I''ll send it out from a Bunkhouse.'
-  roundup_3: '&0My new critter is ready. I''ll bring it to Juniper.'
+  roundup_1: '&0The Round-up begins. I''ll coax a new Mobbit.'
+  roundup_2: '&0I coaxed one! I''ll send it out from a Wayhaven.'
+  roundup_3: '&0My new Mobbit is ready. I''ll bring it to Juniper.'
   roundup_tip_coax: '&0Juniper''s tip. Chickens love seeds. Walk slowly with one.'
-  roundup_tip_send: '&0Juniper''s tip. A Bunkhouse is a vault. Right-click it.'
-  roundup_done: '&0Season 1 is done! A mail-carrier fox joined my Bunkhouse.'
+  roundup_tip_send: '&0Juniper''s tip. A Wayhaven is a vault. Right-click it.'
+  roundup_done: '&0Season 1 is done! A mail-carrier fox joined my Wayhaven.'
   roundup_keep: '&0Keepsake from the Round-up. The first wind is lit.'
   signs_stone: '&0A wind-sign fell over. I''m placing 40 stone blocks for a base. Solid as a boulder.'
   signs_wood: '&0A wind-sign fell over. I''m placing 40 plank blocks for a base. Warm as a hearth.'
@@ -316,7 +316,7 @@ journal:
   signs_berries: '&0The wind-sign''s foxes love berries. I''m picking four.'
   signs_walk: '&0Three wind-signs stand in the grass. I''ll visit each one.'
   signs_done: '&0The wind-sign stands again. The wind-trail is open. Juniper gave me her trail book.'
-  winds_1: '&0Three wind-rings sleep in the magic world. Each wakes for a critter that has grown enough.'
+  winds_1: '&0Three wind-rings sleep in the magic world. Each wakes for a Mobbit that has grown enough.'
   ring_ember: '&0Ember is awake. Marigold is next.'
   ring_marigold: '&0Marigold is awake. Sunbeam is next.'
   ring_sunbeam: '&0Sunbeam is awake.'
@@ -359,7 +359,7 @@ conversations:
         conditions: 'yonderStarted,!yonderDone'
         pointers: 'okay'
       yonderStartText:
-        text: 'Yonder critters are shy, so we''ll get ready slow and steady. A lit fire tells the winds you''re coming. Read your journal for step one.'
+        text: 'Yonder Mobbits are shy, so we''ll get ready slow and steady. A lit fire tells the winds you''re coming. Read your journal for step one.'
         actions: 'yonderStart'
       backcountryOffer:
         text: 'You''ve done fine work in Yonder! Ready for the Backcountry? The Iron Golem guards the first wind-gate.'
@@ -370,29 +370,29 @@ conversations:
         conditions: 'backcountryStarted,!backcountryDone'
         pointers: 'okay'
       backcountryStartText:
-        text: 'The Backcountry is big and wild, and so is its critter. Read your journal for step one.'
+        text: 'The Backcountry is big and wild, and so is its Mobbit. Read your journal for step one.'
         actions: 'backcountryStart'
       roundupOffer:
-        text: 'You did all three! Ready for the Bunkhouse Round-up?'
+        text: 'You did all three! Ready for the Wayhaven Round-up?'
         conditions: 'backcountryDone,!roundupStarted,!season1Done'
         pointers: 'yesRoundup,laterRoundupOffer'
       roundupStartText:
-        text: 'Coax a new critter. Then bring it to me.'
+        text: 'Coax a new Mobbit. Then bring it to me.'
         actions: 'roundupStart'
       roundupReady:
         text: 'You brought it! The first wind is lit!'
         conditions: 'roundupStarted,!season1Done,roundupReady'
         actions: 'roundupFinish,roundupKeep'
       roundupAway:
-        text: 'Send your new critter out again. Then come back.'
+        text: 'Send your new Mobbit out again. Then come back.'
         conditions: 'roundupStarted,!season1Done,roundupSent'
         pointers: 'okay'
       roundupSendOn:
-        text: 'Now send your new critter out from a Bunkhouse.'
+        text: 'Now send your new Mobbit out from a Wayhaven.'
         conditions: 'roundupStarted,!season1Done,roundupCoaxed'
         pointers: 'okay'
       roundupOn:
-        text: 'Coax a new critter. Your journal says what''s next.'
+        text: 'Coax a new Mobbit. Your journal says what''s next.'
         conditions: 'roundupStarted,!season1Done'
         actions: 'roundupRearm'
         pointers: 'okay'
@@ -443,7 +443,7 @@ conversations:
         conditions: 'windsStarted,!windsDone'
         pointers: 'okay'
       windsStartText:
-        text: 'Three rings, three winds. Each wakes for a critter that has grown.'
+        text: 'Three rings, three winds. Each wakes for a Mobbit that has grown.'
         actions: 'styleEnsure,windsStart'
       watchOfferFighter:
         text: 'You''re brave, wrangler. Want to help the Ranger''s watch?'
@@ -586,7 +586,7 @@ conversations:
         conditions: 'atEmberKid,!adult,!ringEmberDone,top10'
         pointers: 'wakeEmber,laterRing'
       ringEmberKidQuiet:
-        text: 'The ring is quiet. Ember wants a critter that has grown.'
+        text: 'The ring is quiet. Ember wants a Mobbit that has grown.'
         conditions: 'atEmberKid,!adult,!ringEmberDone,!top10'
       ringEmberKidWoke:
         text: 'Ember wakes! Warm light, just for you.'
@@ -595,11 +595,11 @@ conversations:
         text: 'Ember is awake. It hums.'
         conditions: 'atEmberAdult,adult,ringEmberDone'
       ringEmberAdultAsk:
-        text: 'Ember sleeps here. It wakes for a critter with a flame at its back.'
+        text: 'Ember sleeps here. It wakes for a Mobbit with a flame at its back.'
         conditions: 'atEmberAdult,adult,!ringEmberDone,top10'
         pointers: 'wakeEmber,laterRing'
       ringEmberAdultQuiet:
-        text: 'The ring is quiet. Ember wants a critter that has grown a little more.'
+        text: 'The ring is quiet. Ember wants a Mobbit that has grown a little more.'
         conditions: 'atEmberAdult,adult,!ringEmberDone,!top10'
       ringEmberAdultWoke:
         text: 'Ember is awake. Marigold is next.'
@@ -612,7 +612,7 @@ conversations:
         conditions: 'atMarigoldKid,!adult,!ringMarigoldDone,top20'
         pointers: 'wakeMarigold,laterRing'
       ringMarigoldKidQuiet:
-        text: 'The ring is quiet. Marigold wants a critter that has grown.'
+        text: 'The ring is quiet. Marigold wants a Mobbit that has grown.'
         conditions: 'atMarigoldKid,!adult,!ringMarigoldDone,!top20'
       ringMarigoldKidWoke:
         text: 'Marigold wakes! Warm light, just for you.'
@@ -621,11 +621,11 @@ conversations:
         text: 'Marigold is awake. It hums.'
         conditions: 'atMarigoldAdult,adult,ringMarigoldDone'
       ringMarigoldAdultAsk:
-        text: 'Marigold sleeps here. It wakes for a critter that has grown tall.'
+        text: 'Marigold sleeps here. It wakes for a Mobbit that has grown tall.'
         conditions: 'atMarigoldAdult,adult,!ringMarigoldDone,top20'
         pointers: 'wakeMarigold,laterRing'
       ringMarigoldAdultQuiet:
-        text: 'The ring is quiet. Marigold wants a critter that has grown a little more.'
+        text: 'The ring is quiet. Marigold wants a Mobbit that has grown a little more.'
         conditions: 'atMarigoldAdult,adult,!ringMarigoldDone,!top20'
       ringMarigoldAdultWoke:
         text: 'Marigold is awake. Sunbeam is next.'
@@ -638,7 +638,7 @@ conversations:
         conditions: 'atSunbeamKid,!adult,!ringSunbeamDone,top30'
         pointers: 'wakeSunbeam,laterRing'
       ringSunbeamKidQuiet:
-        text: 'The ring is quiet. Sunbeam wants a critter that has grown.'
+        text: 'The ring is quiet. Sunbeam wants a Mobbit that has grown.'
         conditions: 'atSunbeamKid,!adult,!ringSunbeamDone,!top30'
       ringSunbeamKidWoke:
         text: 'Sunbeam wakes! Warm light, just for you.'
@@ -647,11 +647,11 @@ conversations:
         text: 'Sunbeam is awake. It hums.'
         conditions: 'atSunbeamAdult,adult,ringSunbeamDone'
       ringSunbeamAdultAsk:
-        text: 'Sunbeam sleeps here. It wakes for a critter that shines.'
+        text: 'Sunbeam sleeps here. It wakes for a Mobbit that shines.'
         conditions: 'atSunbeamAdult,adult,!ringSunbeamDone,top30'
         pointers: 'wakeSunbeam,laterRing'
       ringSunbeamAdultQuiet:
-        text: 'The ring is quiet. Sunbeam wants a critter that has grown a little more.'
+        text: 'The ring is quiet. Sunbeam wants a Mobbit that has grown a little more.'
         conditions: 'atSunbeamAdult,adult,!ringSunbeamDone,!top30'
       ringSunbeamAdultWoke:
         text: 'Sunbeam is awake. The fog is thinning.'

@@ -1,5 +1,6 @@
 package com.extantape.mobsquad.world;
 
+import com.extantape.mobsquad.Words;
 import com.extantape.mobsquad.Squads;
 import com.extantape.mobsquad.model.Critter;
 import com.extantape.mobsquad.model.Levels;
@@ -49,8 +50,8 @@ public final class Vittles implements Listener {
         ItemStack it = new ItemStack(Material.PUMPKIN_PIE, amount);
         it.editMeta(meta -> {
             meta.displayName(BunkhouseMenu.line("Vittles", NamedTextColor.GOLD));
-            meta.lore(List.of(BunkhouseMenu.line("Right-click to perk up a tuckered-out critter.", NamedTextColor.GRAY),
-                BunkhouseMenu.line("Critter food. Not for people.", NamedTextColor.GRAY)));
+            meta.lore(List.of(BunkhouseMenu.line("Right-click to perk up a tuckered-out " + Words.MOBBIT + ".", NamedTextColor.GRAY),
+                BunkhouseMenu.line(Words.MOBBIT + " food. Not for people.", NamedTextColor.GRAY)));
             meta.getPersistentDataContainer().set(key, PersistentDataType.BYTE, (byte) 1);
         });
         return it;
@@ -83,7 +84,7 @@ public final class Vittles implements Listener {
         Critter tired = null;
         for (Critter c : w.critters) if (c.resting(now) && (tired == null || c.tuckeredUntil() > tired.tuckeredUntil())) tired = c;
         if (tired == null) {
-            p.sendMessage(Component.text("None of your critters needs vittles right now.", NamedTextColor.YELLOW));
+            p.sendMessage(Component.text("None of your " + Words.MOBBITS + " needs vittles right now.", NamedTextColor.YELLOW));
             return;
         }
         Critter ready = tired.tuckered(0);
@@ -99,7 +100,7 @@ public final class Vittles implements Listener {
             o.mob().getWorld().spawnParticle(Particle.HAPPY_VILLAGER, o.mob().getLocation().add(0, 0.6, 0), 8, 0.4, 0.4, 0.4);
             p.sendMessage(Component.text(ready.name() + " perked right up and came running.", NamedTextColor.GREEN));
         } else {
-            p.sendMessage(Component.text(ready.name() + " perked right up. It's ready in your Bunkhouse.", NamedTextColor.GREEN));
+            p.sendMessage(Component.text(ready.name() + " perked right up. It's ready in your " + Words.WAYHAVEN + ".", NamedTextColor.GREEN));
         }
     }
 

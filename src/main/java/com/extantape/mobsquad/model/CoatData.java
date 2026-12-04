@@ -1,5 +1,6 @@
 package com.extantape.mobsquad.model;
 
+import com.extantape.mobsquad.Words;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -106,12 +107,12 @@ public final class CoatData {
         Set<String> glowToo = base.glowToo;
         if (y.contains("glow-too")) {
             if (!y.isList("glow-too")) {
-                log.warning("coats.yml: glow-too should be a list of critters, such as [pig, cow]. Skipped.");
+                log.warning("coats.yml: glow-too should be a list of " + Words.MOBBITS + ", such as [pig, cow]. Skipped.");
             } else {
                 Set<String> g = new HashSet<>();
                 for (String species : y.getStringList("glow-too")) {
                     String sp = species.strip().toLowerCase(Locale.ROOT);
-                    if (!VARIANT_SPECIES.contains(sp)) { log.warning("coats.yml: glow-too names \"" + species + "\", which isn't a critter with variants (it glows anyway). Skipped."); continue; }
+                    if (!VARIANT_SPECIES.contains(sp)) { log.warning("coats.yml: glow-too names \"" + species + "\", which isn't a " + Words.MOBBIT + " with variants (it glows anyway). Skipped."); continue; }
                     g.add(sp);
                 }
                 glowToo = Set.copyOf(g);

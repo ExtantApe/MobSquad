@@ -44,6 +44,16 @@ class Season1Test {
     /** The package 0.12.0 shipped, which is what a live server has. */
     private static YamlConfiguration before() throws Exception { return load("/package-0.12.0.yml"); }
 
+    /**
+     * The player words D456 and D457 renamed on 2026-12-04 (critter to Mobbit, Bunkhouse to Wayhaven). A live line may
+     * differ from 0.12.0 by those words and nothing else; ids, tags and steps are untouched.
+     */
+    static String renamed(String old) {
+        if (old == null) return null;
+        return old.replace("Bunkhouses", "Wayhavens").replace("Bunkhouse", "Wayhaven")
+            .replace("Critters", "Mobbits").replace("critters", "Mobbits").replace("Critter", "Mobbit").replace("critter", "Mobbit");
+    }
+
     private static List<String> keys(YamlConfiguration y, String path) { return new ArrayList<>(y.getConfigurationSection(path).getKeys(false)); }
 
     private static List<String> conditions(YamlConfiguration y, String npc) {
@@ -119,13 +129,13 @@ class Season1Test {
         for (String section : List.of("actions", "journal", "items", "conditions"))
             for (String k : keys(old, section)) {
                 if (!CHAPTERS.stream().anyMatch(k::startsWith) && !section.equals("items")) continue;
-                assertEquals(old.getString(section + "." + k), y.getString(section + "." + k), section + "." + k + " is unchanged");
+                assertEquals(renamed(old.getString(section + "." + k)), y.getString(section + "." + k), section + "." + k + " is unchanged");
                 checked++;
             }
         for (String k : keys(old, "conversations.ranger.NPC_options"))
             if (CHAPTERS.stream().anyMatch(k::startsWith) || Set.of("hello", "allDone", "bye").contains(k))
                 for (String field : List.of("text", "conditions", "pointers", "actions")) {
-                    assertEquals(old.getString("conversations.ranger.NPC_options." + k + "." + field), y.getString("conversations.ranger.NPC_options." + k + "." + field), k + " " + field);
+                    assertEquals(renamed(old.getString("conversations.ranger.NPC_options." + k + "." + field)), y.getString("conversations.ranger.NPC_options." + k + "." + field), k + " " + field);
                     checked++;
                 }
         assertTrue(checked > 60, "found them: " + checked);
@@ -227,12 +237,12 @@ class Season1Test {
     private static List<String> newWords() throws Exception {
         YamlConfiguration old = before(), y = pack();
         List<String> out = new ArrayList<>();
-        for (String j : keys(y, "journal")) if (!y.getString("journal." + j).equals(old.getString("journal." + j))) out.add(y.getString("journal." + j));
+        for (String j : keys(y, "journal")) if (!y.getString("journal." + j).equals(renamed(old.getString("journal." + j)))) out.add(y.getString("journal." + j));
         for (String conv : keys(y, "conversations"))
             for (String kind : List.of("NPC_options", "player_options"))
                 for (String id : keys(y, "conversations." + conv + "." + kind)) {
                     String p = "conversations." + conv + "." + kind + "." + id + ".text";
-                    if (!y.getString(p).equals(old.getString(p))) out.add(y.getString(p));
+                    if (!y.getString(p).equals(renamed(old.getString(p)))) out.add(y.getString(p));
                 }
         for (String a : keys(y, "actions")) {
             Matcher m = Pattern.compile("\\^notify (.*?) io:chat").matcher(y.getString("actions." + a));

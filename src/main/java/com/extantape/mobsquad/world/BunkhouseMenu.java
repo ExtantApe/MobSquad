@@ -1,5 +1,6 @@
 package com.extantape.mobsquad.world;
 
+import com.extantape.mobsquad.Words;
 import com.extantape.mobsquad.Squads;
 import com.extantape.mobsquad.model.Critter;
 import com.extantape.mobsquad.model.Levels;
@@ -87,11 +88,11 @@ public final class BunkhouseMenu implements Listener {
     public void open(Player p) {
         Wrangler w = squads.get(p);
         if (w == null) {
-            p.sendMessage(Component.text("Your Bunkhouse list can't be read right now. Ask an admin to check the server log.", NamedTextColor.RED));
+            p.sendMessage(Component.text("Your " + Words.WAYHAVEN + " list can't be read right now. Ask an admin to check the server log.", NamedTextColor.RED));
             return;
         }
         Holder h = new Holder(p.getUniqueId());
-        h.inventory = Bukkit.createInventory(h, SIZE, Component.text("Bunkhouse"));
+        h.inventory = Bukkit.createInventory(h, SIZE, Component.text(Words.WAYHAVEN));
         draw(h, w, p);
         p.openInventory(h.inventory);
     }
@@ -111,14 +112,14 @@ public final class BunkhouseMenu implements Listener {
         int max = Levels.posse(level);
         List<Component> lore = new ArrayList<>();
         lore.add(line("Wranglin' level " + level, NamedTextColor.GRAY));
-        lore.add(line(out + " of " + max + " critters out", NamedTextColor.GRAY));
-        lore.add(line(w.critters.size() + " in the Bunkhouse", NamedTextColor.GRAY));
+        lore.add(line(out + " of " + max + " " + Words.MOBBITS + " out", NamedTextColor.GRAY));
+        lore.add(line(w.critters.size() + " in the " + Words.WAYHAVEN, NamedTextColor.GRAY));
         if (w.critters.size() > CRITTER_SLOTS) lore.add(line("Only the first " + CRITTER_SLOTS + " fit on this page.", NamedTextColor.YELLOW));
-        inv.setItem(INFO_SLOT, item(Material.BOOK, Component.text(p.getName() + "'s Bunkhouse", NamedTextColor.GOLD), lore));
+        inv.setItem(INFO_SLOT, item(Material.BOOK, Component.text(p.getName() + "'s " + Words.WAYHAVEN, NamedTextColor.GOLD), lore));
         inv.setItem(CALL_BACK_SLOT, item(Material.BELL, Component.text("Call everyone back", NamedTextColor.GOLD),
-            List.of(line("Every critter out with you comes home.", NamedTextColor.GRAY))));
+            List.of(line("Every " + Words.MOBBIT + " out with you comes home.", NamedTextColor.GRAY))));
         inv.setItem(JOURNAL_SLOT, item(Material.WRITTEN_BOOK, Component.text("La Ménagerie", NamedTextColor.GOLD),
-            List.of(line("Your journal: a page for every critter you've met.", NamedTextColor.GRAY))));
+            List.of(line("Your journal: a page for every " + Words.MOBBIT + " you've met.", NamedTextColor.GRAY))));
     }
 
     static Component line(String text, NamedTextColor color) {
@@ -184,7 +185,7 @@ public final class BunkhouseMenu implements Listener {
         }
         if (slot == CALL_BACK_SLOT) {
             int n = squads.posse().recall(p.getUniqueId()); // a sidekick stays
-            p.sendMessage(Component.text(n == 0 ? "Nobody's out with you." : "Everyone's back in the Bunkhouse.", NamedTextColor.GREEN));
+            p.sendMessage(Component.text(n == 0 ? "Nobody's out with you." : "Everyone's back in the " + Words.WAYHAVEN + ".", NamedTextColor.GREEN));
         } else if (slot < h.slots.size()) {
             Critter c = w.find(h.slots.get(slot));
             if (c != null && event.isRightClick()) {
@@ -200,12 +201,12 @@ public final class BunkhouseMenu implements Listener {
 
     private void toggle(Player p, Critter c) {
         if (squads.posse().isOut(c.id()) && squads.posse().isSidekick(c.id())) {
-            p.sendMessage(Component.text(c.name() + " won't leave your side. A sidekick only uses the Bunkhouse to travel through a gate.", NamedTextColor.YELLOW));
+            p.sendMessage(Component.text(c.name() + " won't leave your side. A sidekick only uses the " + Words.WAYHAVEN + " to travel through a gate.", NamedTextColor.YELLOW));
             return;
         }
         if (squads.posse().isOut(c.id())) {
             squads.posse().back(c.id());
-            p.sendMessage(Component.text(c.name() + " is back in the Bunkhouse.", NamedTextColor.GREEN));
+            p.sendMessage(Component.text(c.name() + " is back in the " + Words.WAYHAVEN + ".", NamedTextColor.GREEN));
             return;
         }
         String refusal = whyNot(p, c);
@@ -225,10 +226,10 @@ public final class BunkhouseMenu implements Listener {
         if (c.resting(now)) return c.name() + " is still resting.";
         int level = squads.wranglinLevel(p);
         if (!squads.tierOpen(p, c.species().tier))
-            return c.name() + " is a " + c.species().tier.title + " critter. It can go out " + squads.tierWhen(c.species().tier) + ".";
+            return c.name() + " is a " + c.species().tier.title + " " + Words.MOBBIT + ". It can go out " + squads.tierWhen(c.species().tier) + ".";
         int max = Levels.posse(level);
         if (squads.posse().counted(p.getUniqueId()) >= max)
-            return "You can have " + max + (max == 1 ? " critter" : " critters") + " out at once at Wranglin' level " + level + ". Call one back first.";
+            return "You can have " + max + (max == 1 ? " " + Words.MOBBIT : " " + Words.MOBBITS) + " out at once at Wranglin' level " + level + ". Call one back first.";
         return null;
     }
 }
