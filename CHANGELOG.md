@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.14.0
+## 0.14.0 (2026-12-04)
 
 - **MobSquad is now Mobbits (D461, D463).** The plugin, its jar (`Mobbits-0.14.0.jar`), data folder (`plugins/Mobbits`), command (`/mobbits`), permissions (`mobbits.use`, `mobbits.admin`), PlaceholderAPI prefix (`%mobbits_...%`), BetonQuest package (`mobbits`, so actions are `mobbits>...`), AuraSkills skill (`mobbits/wranglin`) and Java package (`com.extantape.mobbits`) all take the new name. The `/ms` alias is gone and no old name is kept as an alias (D194).
 - **New words for players (D456, D457).** A critter is now a **Mobbit**, the Bunkhouse is a **Wayhaven** and the Critterbook is the **Mobdex**, in chat, menus, lore, admin replies, the Ranger's lines and books, `paper-plugin.yml`, the config comments and the README. The ids follow the words this time: `/mobbits wayhaven`, the `<mobbit>` argument, `%mobbits_mobbits%`, `%mobbits_has_<mobbit>%` and the rest. The words live in `Words.java`.
@@ -16,7 +16,7 @@
   - AuraSkills `mobsquad/wranglin` to `mobbits/wranglin` in `plugins/Mobbits/auraskills/skills.yml`
   - Waycave's `cave.hostile-mobs-from`: `mobsquad` to `mobbits`
   - MobShowdown to MobbitMoshpit 0.3.0, swapped at the same time
-- Tested: 109 unit tests; the default bot suite on Paper 26.3 (148 checks), 26.2 and 26.1.2 (252 each), with the new upgrade section; the BetonQuest progress script's rehearsal on 26.2 (11). Not tested: the story, AuraSkills, LevelledMobs and Multiverse runs, the progress script on 26.1.2, 26.3 or a MySQL database, and anything in a real game client.
+- Tested: 109 unit tests; the default bot suite on Paper 26.3 (148 checks), 26.2 and 26.1.2 (252 each), with the new upgrade section; the BetonQuest progress script's rehearsal on 26.2 (11). Before the rename, the new player words (1543ed3) passed 101 unit tests and the default bot suite on 26.3, 26.2 and 26.1.2 (138, 242 and 242 checks, none failed). Not tested: the story, AuraSkills, LevelledMobs and Multiverse runs, the progress script on 26.1.2, 26.3 or a MySQL database, and anything in a real game client.
 
 ## 0.13.1
 

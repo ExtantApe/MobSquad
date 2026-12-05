@@ -28,7 +28,7 @@ Gaps added: `test/quest-move.mjs`, after the owner chose to move progress with a
 | Live chapters keep every id, tag and step; only the words changed | unit `everythingTheLiveChaptersHadIsStillThereWordForWord`, now comparing old lines through the word swap |
 | Commands, placeholders and data lines keep their old ids | bot suite still drives `/mobsquad bunkhouse`, `%mobsquad_critters%` and `critter` data lines; not run for this change |
 
-Gap kept: the bot suite's string checks were updated by hand and haven't run. Skipped as overkill: a test per menu line, since the scan covers every literal.
+Gap kept: the bot suite's string checks were updated by hand and haven't run. Closed since: at 1543ed3 the default suite passed on 26.3, 26.2 and 26.1.2 (138, 242 and 242 checks, none failed), with 101 unit tests. Skipped as overkill: a test per menu line, since the scan covers every literal.
 
 ## 2026-11-27: Season 1 and the console Bunkhouse commands (0.13.0)
 
